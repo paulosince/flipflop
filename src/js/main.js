@@ -46,20 +46,17 @@ function paintFeed(state) {
   bindSlidePositions();
 }
 function bindSlidePositions() {
-  feed.querySelectorAll('[data-post-visual]').forEach((visual) => updateSlide(visual.dataset.postVisual));
+  feed.querySelectorAll('[data-deck]').forEach(deck => arrangeDeck(deck, slides.get(deck.dataset.deck) || 0));
 }
-function updateSlide(id) {
-  const post = posts.find((item) => item.id === id);
-  const visual = feed.querySelector(`[data-post-visual="${id}"]`);
-  if (!post || !visual) return;
-  const index = slides.get(id) || 0;
-  const slide = post.slides[index];
-  visual.querySelector('[data-slide-caption]').innerHTML = `${esc(slide.title)}<small>${esc(slide.subtitle)}</small>`;
-  visual.querySelector('[data-slide-label]').textContent = slide.label;
-  const deck = visual.closest('[data-deck]');
-  deck?.querySelectorAll('[data-page]').forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
-  deck?.querySelectorAll('.deck-layer').forEach((layer, i) => { layer.hidden = i >= post.slides.length - index - 1; });
-  visual.querySelector('[data-slide-count]').textContent = `${index + 1} / ${post.slides.length}`;
+function arrangeDeck(deck, index, direction = 1) {
+  const cards = [...deck.querySelector('.deck-stack').children];
+  cards.forEach((card, i) => {
+    const depth = ((i - index) * direction + cards.length) % cards.length;
+    card.style.setProperty('--depth', depth);
+    card.style.zIndex = 2 * (cards.length - depth);
+    card.inert = depth !== 0;
+  });
+  deck.querySelectorAll('[data-page]').forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
 }
 
 function applyView(state, animate = false) {
@@ -159,9 +156,7 @@ document.addEventListener('click', (event) => {
   }
   if (target.matches('[data-like]')) toggleLiked(target.dataset.like);
   if (target.matches('[data-page]')) {
-    const id = target.closest('[data-deck]').dataset.deck;
-    slides.set(id, Number(target.dataset.page));
-    updateSlide(id);
+    turnDeck(target.closest('[data-deck]'), Number(target.dataset.page));
   }
   if (target.matches('[data-play]')) togglePlayback(target.dataset.play);
   if (target.matches('[data-share]')) {
@@ -244,28 +239,61 @@ window.addEventListener('resize', scheduleAmbient);
 scheduleAmbient();
 
 let drag;
+async function turnDeck(deck, next, dx = 0) {
+  const id = deck.dataset.deck;
+  const current = slides.get(id) || 0;
+  if (deck.dataset.busy || current === next) return;
+  const stack = deck.querySelector('.deck-stack');
+  const card = stack.children[current];
+  const incoming = stack.children[next];
+  const side = Math.sign(dx) || (next > current ? -1 : 1);
+  const away = 'translateX(' + side * Math.max(stack.offsetWidth * 1.12, Math.abs(dx)) + 'px) rotate(' + side * 9 + 'deg)';
+  const start = getComputedStyle(card).transform;
+  deck.dataset.busy = '1';
+  const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 165;
+  incoming.style.zIndex = 2 * stack.children.length - 1;
+  incoming.style.setProperty('--depth', 0);
+  const out = card.animate([{transform:start},{transform:away}], {duration,fill:'forwards',easing:'ease-out'});
+  await out.finished;
+  slides.set(id, next);
+  arrangeDeck(deck, next);
+  card.style.removeProperty('transform');
+  out.cancel();
+  const rest = getComputedStyle(card).transform;
+  const back = card.animate([{transform:away},{transform:rest}], {duration, easing:'ease-out'});
+  await back.finished;
+  delete deck.dataset.busy;
+}
 feed.addEventListener('pointerdown', event => {
   const stack = event.target.closest('.deck-stack');
-  if (!stack || !event.isPrimary || event.button !== 0 || event.target.closest('button,a,.flip-back')) return;
-  drag = { stack, id: event.pointerId, x: event.clientX, y: event.clientY };
+  if (!stack || drag || stack.parentElement.dataset.busy || !event.isPrimary || event.button || event.target.closest('button,a,.flip-back')) return;
+  const deck = stack.parentElement;
+  const index = slides.get(deck.dataset.deck) || 0;
+  drag = {stack, deck, index, card:stack.children[index], id:event.pointerId, x:event.clientX, y:event.clientY};
   stack.setPointerCapture(event.pointerId);
 });
 feed.addEventListener('pointermove', event => {
   if (drag?.id !== event.pointerId) return;
   const dx = event.clientX - drag.x;
-  if (Math.abs(dx) > Math.abs(event.clientY - drag.y)) drag.stack.style.setProperty('--drag', Math.max(-80, Math.min(80, dx)) + 'px');
+  if (!drag.horizontal && Math.abs(dx) <= Math.abs(event.clientY - drag.y)) return;
+  drag.horizontal = true;
+  arrangeDeck(drag.deck, drag.index, dx > 0 ? -1 : 1);
+  drag.card.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / drag.stack.offsetWidth * 9 + 'deg)';
 });
 function endDrag(event) {
   if (drag?.id !== event.pointerId) return;
-  const {stack, x, y} = drag;
+  const {card, deck, stack, x, index, horizontal} = drag;
   drag = null;
-  stack.style.removeProperty('--drag');
   const dx = event.clientX - x;
-  if (event.type !== 'pointerup' || Math.abs(dx) < 30 || Math.abs(dx) <= Math.abs(event.clientY - y)) return;
-  const id = stack.closest('[data-deck]').dataset.deck;
-  const count = stack.parentElement.querySelectorAll('[data-page]').length;
-  slides.set(id, Math.max(0, Math.min(count - 1, (slides.get(id) || 0) - Math.sign(dx))));
-  updateSlide(id);
+  if (horizontal && event.type === 'pointerup' && Math.abs(dx) > stack.offsetWidth * .12) {
+    const next = (index - Math.sign(dx) + stack.children.length) % stack.children.length;
+    turnDeck(deck, next, dx);
+  } else {
+    const start = getComputedStyle(card).transform;
+    card.style.removeProperty('transform');
+    arrangeDeck(deck,index);
+    if (horizontal) card.animate([{transform:start},{transform:getComputedStyle(card).transform}],{duration:150,easing:'ease-out'});
+  }
 }
 feed.addEventListener('pointerup', endDrag);
 feed.addEventListener('pointercancel', endDrag);

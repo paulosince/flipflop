@@ -16,42 +16,42 @@ export const posts = [
     "avatarColor": "#daa95e",
     "category": "História",
     "time": "Índia e Vietnã",
-    "title": "O melhor cliente do criador de cobras",
-    "caption": "O efeito cobra ganhou esse nome com uma história atribuída à Índia britânica. A criação e soltura em Délhi têm comprovação incerta. O episódio de Hanói foi reconstruído pelo historiador Michael G. Vann a partir de arquivos coloniais.",
+    "title": "Quem pagou pelo criadouro de cobras?",
+    "caption": "A história que deu nome ao efeito cobra se passa em Délhi, na Índia britânica. O episódio dos criadouros tem comprovação incerta. Em Hanói, o historiador Michael G. Vann encontrou nos arquivos coloniais um caso parecido, envolvendo ratos.",
     "rights": "Entrevista com Michael G. Vann sobre os arquivos de Hanói. Capa ilustrativa gerada por IA.",
     "source": "https://journals.gmu.edu/index.php/whc/article/download/3804/2200?inline=1",
     "reverseKicker": "O efeito cobra",
-    "reverseTitle": "Por que criar aquilo que todo mundo queria eliminar?",
-    "reverseCopy": "Na história de Délhi, enquanto houvesse recompensa, uma ninhada tinha comprador. Em Hanói, os registros mostram o que a prefeitura realmente conseguia contar: caudas entregues.",
+    "reverseTitle": "De onde vem essa história?",
+    "reverseCopy": "O caso de Délhi circula como anedota. Para o caso de Hanói, há registros da campanha francesa de 1902. Na entrevista abaixo, Michael G. Vann conta como os encontrou.",
     "turnLabel": "bastidores",
     "tags": [
       "#EfeitoCobra"
     ],
     "slides": [
       {
-        "title": "O melhor cliente de quem criava cobras queria acabar com elas.",
-        "subtitle": "Conta-se que, na Délhi sob domínio britânico, o governo pagava por cada cobra morta.",
-        "label": "Délhi · a história contada · 1/5"
+        "title": "O governo queria livrar a cidade das cobras.",
+        "subtitle": "Conta-se que, em Délhi, as autoridades britânicas ofereceram dinheiro a quem entregasse uma cobra morta.",
+        "label": "Délhi · a lenda"
       },
       {
-        "title": "A primeira cobra valia a recompensa. Duas vivas valiam uma ninhada.",
-        "subtitle": "Na história, alguns moradores passaram a criar as cobras que o governo comprava.",
-        "label": "Délhi · a história contada · 2/5"
+        "title": "Por que sair à caça se dava para criá-las em casa?",
+        "subtitle": "Alguns moradores passaram a criar cobras. Quando os filhotes cresciam, eles os matavam e recebiam a recompensa.",
+        "label": "Délhi · a lenda"
       },
       {
-        "title": "Então o governo fechou o caixa.",
-        "subtitle": "Sem comprador, os criadores abriram os cestos. É assim que termina a história de Délhi. A prova desse desfecho continua incerta.",
-        "label": "Délhi · a história contada · 3/5"
+        "title": "O governo descobriu os criadouros e parou de pagar.",
+        "subtitle": "Segundo a história, os criadores soltaram as cobras que ainda tinham. A cidade acabou com mais cobras do que antes.",
+        "label": "Délhi · a lenda"
       },
       {
-        "title": "Em Hanói, a pista tinha quatro patas.",
-        "subtitle": "Em 1902, a administração colonial francesa pagava por rato morto. Para poupar a prefeitura de receber os bichos inteiros, bastava entregar a cauda.",
-        "label": "Hanói · nos arquivos · 4/5"
+        "title": "Em Hanói, bastava entregar o rabo.",
+        "subtitle": "Este caso está nos arquivos. Em 1902, as autoridades francesas queriam eliminar os ratos da cidade. Pagavam por cada cauda entregue à prefeitura.",
+        "label": "Hanói · 1902"
       },
       {
-        "title": "As caudas chegaram aos milhares.",
-        "subtitle": "Nos arredores de Hanói, começaram a aparecer ratos sem cauda. Correndo.",
-        "label": "Hanói · nos arquivos · 5/5"
+        "title": "Até que alguém viu um rato sem rabo. Vivo.",
+        "subtitle": "Os caçadores podiam cortar a cauda, receber o dinheiro e soltar o rato. Na prefeitura, a pilha de caudas continuava crescendo.",
+        "label": "Hanói · 1902"
       }
     ]
   }

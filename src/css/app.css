@@ -193,3 +193,6 @@ body{isolation:isolate}
 .deck-dots button[aria-current=true]::after {background:white;transform:scale(1.25)}
 .feed .deck + .post-header {margin-top:0}
 .feed .deck + .post-header::before {display:none}
+
+.deck-stack {display:grid}
+.feed .deck-stack .post-visual {grid-area:1/1;align-self:stretch;transform:translateY(calc(var(--depth,0)*2px)) rotate(calc(var(--depth,0)*1.7deg));user-select:none;-webkit-user-select:none}

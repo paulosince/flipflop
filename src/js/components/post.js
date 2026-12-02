@@ -2,14 +2,14 @@ const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => (
 const duration = (seconds = 0) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
 export function renderPost(post, state) {
-  const slide = post.slides[0];
+
   const saved = state.saved.includes(post.id);
   const liked = state.liked.includes(post.id);
   const note = state.notes?.[post.id] ?? '';
   const backDetails = post.rights
     ? `<p>${escapeHtml(post.rights)}</p><a href="${escapeHtml(post.source)}" target="_blank" rel="noreferrer">Abrir fonte e licença ↗</a>`
     : `<p>Uma ideia curta para guardar e retomar quando quiser.</p>`;
-  const visual = `<div class="post-visual ${post.visual}-visual" data-post-visual="${post.id}">
+  const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual" data-post-visual="${post.id}" data-index="${i}">
     <div class="flip-inner">
       <div class="flip-face flip-front">
         <div class="visual-grain"></div><div class="orb-ring"></div><div class="orb-ring ring-two"></div><div class="visual-orb"></div>
@@ -27,11 +27,10 @@ export function renderPost(post, state) {
   const carousel = post.slides.length > 1;
   const cover = carousel ? `<section class="deck" data-deck="${post.id}" aria-label="Carrossel">
     <div class="deck-stack">
-      ${post.slides.slice(1).map((_, i) => `<div class="deck-layer ${post.visual}-visual" aria-hidden="true" style="--depth:${i + 1};z-index:${-i - 1}"></div>`).join('')}
-      ${visual}
+      ${post.slides.map(visual).join("")}
     </div>
     <div class="deck-dots" aria-label="Páginas">${post.slides.map((_, i) => `<button data-page="${i}" aria-label="Página ${i + 1} de ${post.slides.length}"></button>`).join('')}</div>
-  </section>` : visual;
+  </section>` : visual(post.slides[0], 0);
   const player = post.audioUrl ? `<div class="audio-player" data-audio-card="${post.id}">
     <button class="play-button" data-play="${post.id}" aria-label="Reproduzir ${escapeHtml(post.title)}">▶</button>
     <div class="audio-info"><div class="audio-title"><span>${escapeHtml(post.title)}</span><span data-duration="${post.id}">0:00 / ${duration(post.duration)}</span></div><div class="audio-track" data-seek="${post.id}" role="slider" aria-label="Posição da faixa" aria-valuemin="0" aria-valuemax="100" tabindex="0"><div class="audio-progress" data-progress="${post.id}"></div></div></div>
