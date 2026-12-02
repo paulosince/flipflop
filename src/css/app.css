@@ -153,3 +153,14 @@ body{isolation:isolate}
 .feed .flip-trigger,.feed .visual-label {bottom:30svh}
 .feed .visual-count {top:calc(70px + env(safe-area-inset-top));bottom:auto}
 .feed .flip-back .flip-trigger {top:18%;bottom:auto}
+
+.marx-visual {--poster:url("../assets/marx.webp")}
+.einstein-visual {--poster:url("../assets/einstein.webp")}
+:is(.feed,.ambient) :is(.marx-visual,.einstein-visual) {background:#101316 var(--poster) center 32% / cover no-repeat}
+:is(.marx-visual,.einstein-visual) :is(.visual-orb,.orb-ring,.visual-grain,.visual-count) {display:none}
+.feed :is(.marx-visual,.einstein-visual) .flip-front {background:linear-gradient(0deg,#080909c9,transparent 74%)}
+.feed :is(.marx-visual,.einstein-visual) .visual-caption {align-self:end;margin:0 6% 34svh;color:#fff6e7;text-shadow:0 2px 12px #0009;font:700 clamp(40px,8vw,85px)/.99 Georgia,serif;letter-spacing:-.045em}
+.feed :is(.marx-visual,.einstein-visual) .visual-caption small {color:#fff2dd;font:600 15px/1.3 system-ui}
+.feed .post-card:has(.marx-visual) {--surface-tone:#291e18}
+.feed .post-card:has(.einstein-visual) {--surface-tone:#102130}
+.feed .post-card:has(.marx-visual,.einstein-visual) :is(.post-author,.post-author span,.post-copy,.post-copy strong,.post-meta,.post-meta a,.post-menu,.action-button:not(.liked,.saved)) {color:#f4eee6}
