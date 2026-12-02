@@ -127,7 +127,11 @@ document.addEventListener('click', (event) => {
   if (target.matches('[data-sign-out]')) signOut().then(() => showToast('Saiu da sua conta.')).catch(() => showToast('Não foi possível sair agora.'));
   if (target.matches('[data-auth-avatar]')) document.querySelector('#auth-modal').hidden = false;
   if (target.matches('#google-sign-out')) signOut().then(() => { document.querySelector('#auth-modal').hidden = true; showToast('Saiu da sua conta.'); }).catch(() => showToast('Não foi possível sair agora.'));
-  if (target.matches('[data-flip]')) target.closest('.post-card')?.classList.toggle('flipped');
+  if (target.matches('[data-flip]')) {
+    const visual = target.closest('.post-visual');
+    const open = visual.classList.toggle('show-back');
+    visual.querySelector(open ? '.flip-return' : '.flip-front [data-flip]').focus({preventScroll:true});
+  }
   if (target.matches('[data-flop]')) {
     const card = target.closest('.post-card');
     card?.classList.add('note-open');
