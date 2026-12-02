@@ -43,7 +43,6 @@ function paintFeed(state) {
   const list = visiblePosts(state);
   feed.innerHTML = list.length ? list.map((post) => renderPost(post, state)).join('') : `<div class="empty-state"><span>▱</span><h3>Seus Flops começam aqui.</h3><p>Guarde um conteúdo ou anote uma ideia para voltar a ela quando quiser.</p><button class="pill-button" data-view="home">Voltar ao Home</button></div>`;
   feed.classList.remove('is-leaving');
-  document.querySelector('#end-note').hidden = list.length === 0;
   bindSlidePositions();
 }
 function bindSlidePositions() {
@@ -62,26 +61,12 @@ function updateSlide(id) {
 
 function applyView(state, animate = false) {
   document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === state.view));
-  const titles = {
-    home: ['Seu feed, no seu ritmo.', 'Ideias, imagens e sons que merecem voltar.', 'Para você'],
-    friends: ['Um lugar para encontrar seus amigos.', 'As ideias compartilhadas por quem você gosta aparecem por aqui.', 'Amigos'],
-    flips: ['Que assunto vamos virar?', 'Escolha um tema e siga a curiosidade.', 'Conteúdos por assunto'],
-    flops: ['Seu lugar de voltar.', 'O que você guardou, comentou ou anotou para si.', 'Seus Flops'],
-    messages: ['Conversas, sem pressa.', 'Quando as mensagens chegarem, elas ficam por aqui.', 'Mensagens'],
-  }[state.view] || ['Seu feed, no seu ritmo.', 'Ideias, imagens e sons que merecem voltar.', 'Para você'];
-  document.querySelector('#view-title').textContent = titles[0];
-  document.querySelector('#view-subtitle').textContent = titles[1];
-  document.querySelector('#feed-heading').textContent = titles[2];
-  document.querySelector('#stories-heading').textContent = state.view === 'flips' ? 'Escolha um assunto para virar' : 'Flips para explorar';
   const isSocialPlaceholder = ['friends', 'messages'].includes(state.view);
-  const showTopics = ['home', 'flips'].includes(state.view);
-  document.querySelector('.stories-section').hidden = !showTopics;
+  document.querySelector('.stories-section').hidden = state.view !== 'flips';
   document.querySelector('.feed-section').hidden = isSocialPlaceholder;
   const routeState = document.querySelector('#route-state');
   routeState.hidden = !isSocialPlaceholder;
-  routeState.innerHTML = isSocialPlaceholder
-    ? `<div class="route-state-card"><span>${state.view === 'friends' ? '♧' : '♡'}</span><p>${state.view === 'friends' ? 'A área de Amigos está começando a tomar forma.' : 'A área de Mensagens está começando a tomar forma.'}</p><small>Por enquanto, o foco é encontrar conteúdo que valha a pausa.</small></div>`
-    : '';
+  routeState.replaceChildren();
   renderFeed(state, animate);
 }
 
@@ -92,7 +77,6 @@ function navigate(view) {
 }
 
 function setPostFilter(filter) {
-  document.querySelectorAll('.feed-tab').forEach((tab) => tab.classList.toggle('active', tab.dataset.filter === filter));
   setFilter(filter);
 }
 
@@ -183,13 +167,6 @@ document.addEventListener('click', (event) => {
     else if (navigator.clipboard) navigator.clipboard.writeText(post.caption).then(() => showToast('Texto copiado para compartilhar.'));
     else showToast('Compartilhamento: chegando logo.');
   }
-  if (target.matches('#shuffle-button')) {
-    const card = feed.querySelector('.post-card');
-    if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); card.animate([{ transform: 'scale(.98)' }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' }); }
-    showToast('Uma pausa boa já apareceu.');
-  }
-  if (target.matches('.search-button')) showToast('Busca: chegando logo.');
-  if (target.matches('.tiny-plus')) showToast('Coleções personalizadas: chegando logo.');
 });
 
 document.addEventListener('click', (event) => { const track = event.target.closest('[data-seek]'); if (track) seek(track.dataset.seek, event); });
@@ -218,9 +195,6 @@ function updateAuthUI(user) {
       avatar.textContent = user ? (user.name || 'f').trim().charAt(0).toUpperCase() : '☺';
     }
   });
-  document.querySelector('[data-user-name]').textContent = user?.name || 'Seu cantinho';
-  document.querySelector('[data-user-label]').textContent = user?.email || (user ? 'conta conectada' : 'entre para guardar ideias');
-  document.querySelector('[data-sign-out]').hidden = !user;
   document.querySelector('#auth-title').innerHTML = user ? 'Você já está no Flip Flop<span>.</span>' : 'Entre no Flip Flop<span>.</span>';
   document.querySelector('#google-sign-in').hidden = Boolean(user);
   document.querySelector('#google-sign-out').hidden = !user;
