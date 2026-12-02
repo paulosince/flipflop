@@ -123,7 +123,7 @@ body{isolation:isolate}
 .feed .sound-visual .flip-front {background:linear-gradient(90deg,#15182b55,transparent)}
 .feed .sound-visual .visual-caption,.feed .sound-visual .visual-caption small {color:white;text-shadow:0 2px 12px #14182e99}
 .home-feed .topbar {position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;width:min(100%,680px);margin:auto;padding-inline:18px}
-.home-feed .topbar-brand {color:white;text-shadow:0 1px 5px #15182b}
+.home-feed .topbar-brand {color:white;text-shadow:none}
 
 .app-shell,.main-content {max-width:none;width:100%;padding:0}
 .feed-section,.feed {padding:0}
@@ -234,7 +234,7 @@ body{isolation:isolate}
 }
 .topbar-brand {font-size:24px;font-weight:550;letter-spacing:-.8px}
 .topbar-brand span {position:absolute;left:50%;transform:translateX(-50%)}
-.topbar-brand .brand-mark {background:transparent;border-radius:0;object-fit:contain}
+.topbar-brand .brand-mark {transform:scale(1.2);background:transparent;border-radius:0;object-fit:contain}
 body:not(.home-feed) .main-content {padding-top:calc(64px + env(safe-area-inset-top))}
 
 html,body {overscroll-behavior-y:none}
@@ -266,3 +266,6 @@ html {background:#51473f}
 }
 
 .feed .post-card:not(:first-child) .deck .scene-image {object-position:center top}
+
+.header-account {min-height:44px;padding:0 6px;background:transparent;color:inherit;font:600 15px/1 system-ui}
+.home-feed .header-account {color:white}

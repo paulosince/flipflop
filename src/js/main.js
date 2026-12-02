@@ -159,7 +159,7 @@ document.addEventListener('click', async (event) => {
   if (target.matches('[data-auth-close]') || target.matches('#auth-modal')) document.querySelector('#auth-modal').hidden = true;
   if (target.matches('#google-sign-in')) signInWithGoogle().catch((error) => showToast(error.message || 'Não foi possível iniciar o Google agora.'));
   if (target.matches('[data-sign-out]')) signOut().then(() => showToast('Saiu da sua conta.')).catch(() => showToast('Não foi possível sair agora.'));
-  if (target.matches('[data-auth-avatar]')) document.querySelector('#auth-modal').hidden = false;
+  if (target.matches('[data-account]')) document.querySelector('#auth-modal').hidden = false;
   if (target.matches('#google-sign-out')) signOut().then(() => { document.querySelector('#auth-modal').hidden = true; showToast('Saiu da sua conta.'); }).catch(() => showToast('Não foi possível sair agora.'));
   if (target.matches('[data-flip]')) {
     const visual = target.closest('.post-visual');
@@ -234,18 +234,8 @@ function updateAuthUI(user) {
     button.textContent = button.classList.contains('desktop-auth') ? 'Entrar com Google' : 'Entrar';
     button.title = 'Entrar com Google';
   });
-  document.querySelectorAll('[data-auth-avatar]').forEach((avatar) => {
-    avatar.hidden = false;
-    avatar.setAttribute('aria-label', user ? `Perfil de ${user.name || user.email || 'usuário'}` : 'Entrar ou abrir perfil');
-    avatar.replaceChildren();
-    if (user?.image) {
-      const image = document.createElement('img');
-      image.src = user.image;
-      image.alt = '';
-      avatar.append(image);
-    } else {
-      avatar.textContent = user ? (user.name || 'f').trim().charAt(0).toUpperCase() : '☺';
-    }
+  document.querySelectorAll('[data-account]').forEach(button => {
+    button.textContent = user ? 'Perfil' : 'Entrar';
   });
   document.querySelector('#auth-title').innerHTML = user ? 'Você já está no Flip Flop<span>.</span>' : 'Entre no Flip Flop<span>.</span>';
   document.querySelector('#google-sign-in').hidden = Boolean(user);
