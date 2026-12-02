@@ -259,11 +259,11 @@ html {background:#51473f}
 
 /* Only the first deck clears the fixed header. */
 .feed .post-card:has(> .deck) {min-height:0}
-.feed .post-card:not(:first-child) > .deck {padding-top:18px}
-.feed .post-card:not(:first-child) .harbor-sound {top:30px}
-.feed .post-card:has(+ .post-card) .deck-stack .post-visual {
-  height:max(320px,calc(100dvh - 294px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+.feed .post-card:not(:first-child) > .deck {
+  --next-deck-gap:calc(30px + env(safe-area-inset-bottom) - max(10px,env(safe-area-inset-bottom)));
+  padding-top:var(--next-deck-gap);
 }
+.feed .post-card:not(:first-child) .harbor-sound {top:calc(var(--next-deck-gap) + 12px)}
 
 .feed .post-card:not(:first-child) .deck .scene-image {object-position:center top}
 
