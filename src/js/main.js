@@ -203,3 +203,39 @@ function updateAuthUI(user) {
 
 subscribeAuth(updateAuthUI);
 initAuth().then(({ user }) => updateAuthUI(user));
+
+
+const ambient = document.createElement('div');
+ambient.className = 'ambient';
+ambient.setAttribute('aria-hidden', 'true');
+document.body.prepend(ambient);
+let selectedArt;
+function syncAmbient() {
+  const center = window.innerHeight / 2;
+  let nearest = Infinity;
+  let selected;
+  for (const visual of feed.querySelectorAll('[data-post-visual]')) {
+    const bounds = visual.getBoundingClientRect();
+    if (!bounds.height) continue;
+    const distance = Math.abs(bounds.top + bounds.height / 2 - center);
+    if (distance < nearest) {
+      nearest = distance;
+      selected = visual;
+    }
+  }
+  if (!selected || selectedArt === selected.className) return;
+  selectedArt = selected.className;
+  const art = document.createElement('div');
+  art.className = selectedArt;
+  art.append(selected.querySelector('.visual-orb').cloneNode(true));
+  ambient.replaceChildren(art);
+}
+let frame = 0;
+function scheduleAmbient() {
+  if (frame) return;
+  frame = requestAnimationFrame(() => { frame = 0; syncAmbient(); });
+}
+new MutationObserver(scheduleAmbient).observe(feed, {childList:true});
+window.addEventListener('scroll', scheduleAmbient, {passive:true});
+window.addEventListener('resize', scheduleAmbient);
+scheduleAmbient();
