@@ -213,8 +213,6 @@ document.body.prepend(ambient);
 let selectedArt;
 function syncAmbient() {
   const center = window.innerHeight / 2;
-  const progress = Math.min(1, Math.max(0, window.scrollY / (center * 0.8)));
-  feed.style.setProperty('--opening', String(1 - progress));
   let nearest = Infinity;
   let selected;
   for (const visual of feed.querySelectorAll('[data-post-visual]')) {
