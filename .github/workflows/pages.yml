@@ -39,7 +39,10 @@ jobs:
       - name: Upload build
         uses: actions/upload-pages-artifact@v4
         with:
+          name: pages-${{ github.run_attempt }}
           path: dist
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: pages-${{ github.run_attempt }}
