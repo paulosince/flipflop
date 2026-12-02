@@ -138,7 +138,7 @@ body{isolation:isolate}
 .home-feed .feed-section {padding-top:0}
 .home-feed .feed {--opening:1;overflow-anchor:none}
 .home-feed .post-card:first-child {
-  align-self:center;
+  justify-self:center;
   width:calc(100% + (100vw - 100%) * var(--opening));
   border-width:0;
   border-radius:calc(20px * (1 - var(--opening)));
@@ -146,3 +146,5 @@ body{isolation:isolate}
 .home-feed .post-card:first-child .post-visual {
   min-height:max(32svh,calc(100svh * var(--opening)));
 }
+
+.feed {grid-template-columns:minmax(0,1fr)}
