@@ -16,12 +16,12 @@ export function renderPost(post, state) {
         <div class="visual-caption" data-slide-caption>${escapeHtml(slide.title)}<small>${escapeHtml(slide.subtitle)}</small></div>
         <span class="visual-label" data-slide-label>${escapeHtml(slide.label)}</span>
         <span class="visual-count" data-slide-count>1 / ${post.slides.length}</span>
-        <button class="flip-trigger" data-flip="${post.id}" aria-label="Flip: ver o outro lado do card">↻<span>flip</span></button>
+        <button class="flip-trigger" data-flip="${post.id}" aria-label="Flip: ver o outro lado do card">↻<span>${escapeHtml(post.turnLabel || 'flip')}</span></button>
         ${post.slides.length > 1 ? `<button class="carousel-arrow prev" data-carousel="prev" data-id="${post.id}" aria-label="Slide anterior">‹</button><button class="carousel-arrow next" data-carousel="next" data-id="${post.id}" aria-label="Próximo slide">›</button>` : ''}
       </div>
       <div class="flip-face flip-back">
         <button class="flip-trigger flip-return" data-flip="${post.id}" aria-label="Voltar para a frente do card">↻<span>voltar</span></button>
-        <div class="flip-back-copy"><span class="flip-kicker">O OUTRO LADO</span><h3>${escapeHtml(post.title || post.category)}</h3>${backDetails}<button class="flop-button" data-flop="${post.id}">↥ flop · anotar uma ideia</button></div>
+        <div class="flip-back-copy"><span class="flip-kicker">${escapeHtml(post.reverseKicker || 'O outro lado')}</span><h3>${escapeHtml(post.reverseTitle || post.title || post.category)}</h3>${post.reverseCopy ? `<p class="reverse-story">${escapeHtml(post.reverseCopy)}</p>` : ''}${backDetails}<button class="flop-button" data-flop="${post.id}">↥ flop · anotar uma ideia</button></div>
       </div>
     </div>
   </div>`;
