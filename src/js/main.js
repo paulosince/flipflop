@@ -1,3 +1,4 @@
+import { trackReading } from './reading-interest.js';
 import { initHarbor } from './harbor-sound.js';
 import { categories, posts } from './data/content.js';
 import { getState, subscribe, toggleLiked, toggleSaved, saveNote, setFilter, setView } from './state.js';
@@ -5,6 +6,7 @@ import { initAuth, subscribeAuth, signInWithGoogle, signOut } from './auth.js';
 import { renderPost } from './components/post.js';
 
 const feed = document.querySelector('#feed');
+const reading = trackReading(feed, posts);
 const stories = document.querySelector('#stories');
 const toast = document.querySelector('#toast');
 const audio = document.querySelector('#audio-player');
@@ -41,7 +43,8 @@ function renderFeed(state, animate = false) {
   } else paintFeed(state);
 }
 function paintFeed(state) {
-  const list = visiblePosts(state);
+  let list = visiblePosts(state);
+  if (state.view === 'flips') list.sort((a,b) => (topicScores.get(b.tags[0]) || 0) - (topicScores.get(a.tags[0]) || 0));
   feed.innerHTML = list.length ? list.map((post) => renderPost(post, state)).join('') : `<div class="empty-state"><span>▱</span><h3>Seus Flops começam aqui.</h3><p>Guarde um conteúdo ou anote uma ideia para voltar a ela quando quiser.</p><button class="pill-button" data-view="home">Voltar ao Home</button></div>`;
   feed.classList.remove('is-leaving');
   bindSlidePositions();
@@ -105,7 +108,19 @@ function applyView(state, animate = false) {
   renderFeed(state, animate);
 }
 
+const topicScores = new Map();
+let profileRequest = 0;
+async function refreshInterests() {
+  const generation = ++profileRequest;
+  const interests = await reading.interests().catch(() => []);
+  if (generation !== profileRequest) return;
+  topicScores.clear();
+  for (const topic of interests) topicScores.set(topic.tag, topic.score);
+  if (getState().view === 'flips') paintFeed(getState());
+}
+
 function navigate(view) {
+  if (view === 'flips') refreshInterests();
   if (!view) return;
   setView(view);
   document.querySelector('.main-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -228,7 +243,9 @@ audio.addEventListener('pause', syncPlayer);
 audio.addEventListener('ended', syncPlayer);
 
 function updateAuthUI(user) {
+  reading.setReader(user?.id || user?.uid || user?.sub);
   currentUser = user;
+  refreshInterests();
   document.querySelectorAll('[data-auth-button]').forEach((button) => {
     button.hidden = Boolean(user);
     button.textContent = button.classList.contains('desktop-auth') ? 'Entrar com Google' : 'Entrar';
@@ -314,7 +331,7 @@ async function turnDeck(deck, next, dx = 0) {
 }
 feed.addEventListener('pointerdown', event => {
   const stack = event.target.closest('.deck-stack');
-  if (!stack || drag || stack.parentElement.dataset.busy || !event.isPrimary || event.button || event.target.closest('button,a,.flip-back')) return;
+  if (!stack?.parentElement.hasAttribute('data-deck') || drag || stack.parentElement.dataset.busy || !event.isPrimary || event.button || event.target.closest('button,a,.flip-back')) return;
   const deck = stack.parentElement;
   const index = slides.get(deck.dataset.deck) || 0;
   drag = {stack, deck, index, card:stack.children[index], id:event.pointerId, x:event.clientX, y:event.clientY};

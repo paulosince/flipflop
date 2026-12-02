@@ -1,3 +1,4 @@
+import { bookPosts } from './books.js';
 export const categories = [
   { id: 'engineering', label: 'Engenharia', symbol: '⚙' },
   { id: 'politics', label: 'Política', symbol: '▥' },
@@ -7,6 +8,7 @@ export const categories = [
 ];
 
 export const posts = [
+  bookPosts[0],
   {
     "id": "hangar-vazio",
     "visual": "wald",
@@ -232,5 +234,6 @@ export const posts = [
         "image": new URL("../../assets/cobra.webp", import.meta.url).href
       }
     ]
-  }
+  } ,
+  ...bookPosts.slice(1)
 ];
