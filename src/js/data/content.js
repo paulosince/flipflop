@@ -34,25 +34,46 @@ export const posts = [
     ],
     "slides": [
       {
-        "title": "Os aviões voltavam cheios de furos.",
-        "subtitle": "Durante a Segunda Guerra, os militares queriam que mais tripulações voltassem para casa. Para decidir onde reforçar os aviões, examinaram os que pousavam depois das missões. Havia regiões cravejadas de furos. Outras chegavam quase intactas.",
+        "title": "Eles queriam que mais tripulações voltassem para casa.",
+        "subtitle": "Durante a Segunda Guerra, uma das perguntas era onde reforçar os aviões. Cobrir tudo de blindagem os deixaria pesados demais. Os aparelhos que pousavam depois das missões traziam uma pista na própria fuselagem.",
         "alt": "Aviões avariados chegam a um hangar.",
         "label": "O avião que faltava",
         "image": new URL("../../assets/wald-0.webp", import.meta.url).href
       },
       {
-        "title": "Parecia fácil decidir o que reforçar.",
-        "subtitle": "Bastava olhar para a chapa mais furada. Mas Abraham Wald, o matemático que estudou o problema, percebeu um detalhe: cada furo que podia ser contado era de um tiro que aquele avião tinha suportado. E os tiros que o impediam de voltar?",
+        "title": "Por onde começar? Pelos furos, claro.",
+        "subtitle": "Imagine dois mecânicos diante da mesma chapa. Um passa o dedo por um rasgo; o outro faz uma marca no papel. Ao fim da tarde, eles têm algo melhor que um palpite: um registro do que aconteceu a vários aviões.",
         "alt": "Uma mão percorre os furos na chapa de um avião.",
         "label": "O avião que faltava",
         "image": new URL("../../assets/wald-1.webp", import.meta.url).href
       },
       {
-        "title": "Esses furos nunca entravam no hangar.",
-        "subtitle": "Uma região podia chegar intacta por dois motivos: talvez recebesse poucos tiros. Ou talvez os aviões atingidos ali caíssem antes de voltar. Contar mais furos nos sobreviventes jamais traria os desaparecidos para a conta. Quando todo mundo que você ouviu conta a mesma história, quem ficou de fora?",
+        "title": "Aqui o lápis quase furou o papel.",
+        "subtitle": "Há regiões cheias de marcas e outras quase em branco. Parece razoável reforçar onde há mais marcas. Mas leia com cuidado o título que caberia nessa folha: “Danos nos aviões que voltaram”. Quanto pesam essas três últimas palavras?",
+        "alt": "Um lápis sobre uma folha com grupos de marcas.",
+        "label": "O avião que faltava",
+        "image": new URL("../../assets/registro-0.webp", import.meta.url).href
+      },
+      {
+        "title": "Um furo só ganhava um risquinho se o avião pousasse.",
+        "subtitle": "A chapa rasgada dizia duas coisas ao mesmo tempo. Um tiro tinha acertado ali. E, pelo menos daquela vez, o avião tinha conseguido voar com aquele dano. O que os mecânicos desenhariam se um impacto impedisse a volta?",
+        "alt": "Um piloto desce a escada após o pouso.",
+        "label": "O avião que faltava",
+        "image": new URL("../../assets/registro-1.webp", import.meta.url).href
+      },
+      {
+        "title": "O papel ficaria em branco. O hangar também.",
+        "subtitle": "Foi essa ausência que entrou no raciocínio de Abraham Wald. Se duas regiões fossem atingidas com frequência parecida, mas uma aparecesse muito menos danificada nos sobreviventes, havia uma possibilidade inquietante: talvez os aviões atingidos ali raramente voltassem.",
         "alt": "Uma vaga vazia na pista ao anoitecer.",
         "label": "O avião que faltava",
         "image": new URL("../../assets/wald-2.webp", import.meta.url).href
+      },
+      {
+        "title": "O que merece atenção pode estar justamente onde faltam marcas.",
+        "subtitle": "Wald precisava estimar o risco levando em conta quem conseguia voltar. Vale guardar a pergunta dele de outro jeito: se a pior coisa que pode acontecer impede alguém de vir me contar, como eu ficaria sabendo?",
+        "alt": "Mãos erguem a folha de contagem contra a luz do hangar.",
+        "label": "O avião que faltava",
+        "image": new URL("../../assets/registro-2.webp", import.meta.url).href
       }
     ]
   },
