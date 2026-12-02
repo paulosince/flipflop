@@ -15,14 +15,14 @@ export const posts = [
     "avatar": "f",
     "avatarColor": "#daa95e",
     "category": "História",
-    "time": "Índia e Vietnã",
-    "title": "Quem pagou pelo criadouro de cobras?",
-    "caption": "A história que deu nome ao efeito cobra se passa em Délhi, na Índia britânica. O episódio dos criadouros tem comprovação incerta. Em Hanói, o historiador Michael G. Vann encontrou nos arquivos coloniais um caso parecido, envolvendo ratos.",
-    "rights": "Entrevista com Michael G. Vann sobre os arquivos de Hanói. Capa ilustrativa gerada por IA.",
-    "source": "https://journals.gmu.edu/index.php/whc/article/download/3804/2200?inline=1",
+    "time": "Délhi",
+    "title": "Uma cobra morta, uma moeda",
+    "caption": "O efeito cobra é o nome dado a um incentivo que agrava o problema que deveria resolver.",
+    "rights": "A história de Délhi é uma anedota de comprovação incerta. Ilustrações geradas por IA.",
+    "source": "https://static1.squarespace.com/static/5853093f579fb3e60fd680ba/t/5a876960c83025f59a3d98b2/1518823776453/Bounties%2C%2BGrants%2C%2Band%2BMarket%2BMaking%2BTIR%2BLucas.pdf",
     "reverseKicker": "O efeito cobra",
     "reverseTitle": "De onde vem essa história?",
-    "reverseCopy": "O caso de Délhi circula como anedota. Para o caso de Hanói, há registros da campanha francesa de 1902. Na entrevista abaixo, Michael G. Vann conta como os encontrou.",
+    "reverseCopy": "A história é atribuída à Índia sob domínio britânico. A pesquisa indicada abaixo distingue a anedota dos casos documentados.",
     "turnLabel": "bastidores",
     "tags": [
       "#EfeitoCobra"
@@ -36,7 +36,7 @@ export const posts = [
         "image": new URL("../../assets/cobra-1.webp", import.meta.url).href
       },
       {
-        "title": "Até que alguém guardou duas vivas.",
+        "title": "Até que alguém resolveu criar cobras.",
         "subtitle": "Para ganhar a próxima moeda, um caçador teria de sair à procura de outra cobra. Um criador só precisava esperar pela próxima ninhada. Logo havia gente criando em casa o bicho que o governo queria eliminar.",
         "label": "Délhi · segundo a lenda",
         "alt": "Um criador observa várias cobras num cercado.",
@@ -50,18 +50,11 @@ export const posts = [
         "image": new URL("../../assets/cobra-3.webp", import.meta.url).href
       },
       {
-        "title": "Em Hanói, bastava trazer a cauda.",
-        "subtitle": "Essa história deixou registros. Em 1902, as autoridades francesas queriam acabar com os ratos da cidade. Para poupar a prefeitura de receber pilhas de ratos mortos, aceitaram uma prova mais prática. As caudas começaram a chegar aos milhares.",
-        "label": "Hanói · 1902",
-        "alt": "Um funcionário oferece uma moeda por uma cauda de rato.",
-        "image": new URL("../../assets/cobra-4.webp", import.meta.url).href
-      },
-      {
-        "title": "Então alguém viu um rato sem cauda.",
-        "subtitle": "E ele ia muito bem, obrigado. Os caçadores tinham descoberto que podiam cortar a cauda, embolsar a recompensa e deixar o rato escapar. Na prefeitura, ele já entrara na conta dos mortos.",
-        "label": "Hanói · 1902",
-        "alt": "Um rato sem cauda corre pela rua.",
-        "image": new URL("../../assets/cobra-5.webp", import.meta.url).href
+        "title": "A meta foi cumprida. A rua ficou mais perigosa.",
+        "subtitle": "O governo queria menos cobras na rua, mas pagava por cobras entregues. Criar cobras virou um bom negócio. Antes de premiar uma meta, vale perguntar: como alguém poderia bater esse número e ainda piorar o problema?",
+        "label": "O efeito cobra",
+        "alt": "Uma cobra sai do cesto. Ao lado, ficaram as moedas da recompensa.",
+        "image": new URL("../../assets/cobra.webp", import.meta.url).href
       }
     ]
   }
