@@ -114,7 +114,7 @@ renderStories();
 applyView(getState());
 subscribe((state) => applyView(state, true));
 
-document.addEventListener('click', (event) => {
+document.addEventListener('click', async (event) => {
   const target = event.target.closest('button, a, .audio-track');
   if (!target) return;
   if (target.matches('[data-view]')) { event.preventDefault(); navigate(target.dataset.view); }
@@ -129,8 +129,24 @@ document.addEventListener('click', (event) => {
   if (target.matches('#google-sign-out')) signOut().then(() => { document.querySelector('#auth-modal').hidden = true; showToast('Saiu da sua conta.'); }).catch(() => showToast('Não foi possível sair agora.'));
   if (target.matches('[data-flip]')) {
     const visual = target.closest('.post-visual');
-    const open = visual.classList.toggle('show-back');
-    visual.querySelector(open ? '.flip-return' : '.flip-front [data-flip]').focus({preventScroll:true});
+    if (visual.dataset.turning) return;
+    visual.dataset.turning = '1';
+    const opening = !visual.classList.contains('show-back');
+    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 150;
+    const edge = opening ? 89.9 : -89.9;
+    const phase = (from, to, easing) => visual.animate(
+      [{rotate:'y ' + from + 'deg'}, {rotate:'y ' + to + 'deg'}],
+      {duration, easing, fill:'forwards'}
+    );
+    const outgoing = phase(0, edge, 'ease-in');
+    await outgoing.finished;
+    visual.classList.toggle('show-back', opening);
+    const incoming = phase(-edge, 0, 'ease-out');
+    outgoing.cancel();
+    await incoming.finished;
+    incoming.cancel();
+    delete visual.dataset.turning;
+    if (!visual.inert) visual.querySelector(opening ? '.flip-return' : '.flip-front [data-flip]').focus({preventScroll:true});
   }
   if (target.matches('[data-flop]')) {
     const card = target.closest('.post-card');

@@ -6,7 +6,9 @@ export function renderPost(post, state) {
   const saved = state.saved.includes(post.id);
   const liked = state.liked.includes(post.id);
   const note = state.notes?.[post.id] ?? '';
-  const backDetails = post.rights
+  const backDetails = post.readings?.length
+    ? `<h4>Pra se aprofundar</h4>${post.readings.map(reading => `<p><a href="${escapeHtml(reading.url)}" target="_blank" rel="noreferrer">${escapeHtml(reading.title)} ↗</a><br>${escapeHtml(reading.note)}</p>`).join('')}<small>Ilustrações geradas por IA.</small>`
+    : post.rights
     ? `<p>${escapeHtml(post.rights)}</p><a href="${escapeHtml(post.source)}" target="_blank" rel="noreferrer">Abrir fonte e licença ↗</a>`
     : `<p>Uma ideia curta para guardar e retomar quando quiser.</p>`;
   const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual" data-post-visual="${post.id}" data-index="${i}">

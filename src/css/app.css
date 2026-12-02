@@ -217,3 +217,10 @@ body{isolation:isolate}
   padding:12px 7%;border-radius:0;background:transparent;color:white;text-shadow:none;
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
 }
+
+.deck-stack {perspective:1200px}
+.post-visual.show-back .flip-back {display:block;overscroll-behavior:contain}
+.post-visual .flip-back-copy {margin:0 auto;text-align:left}
+.post-visual .flip-back-copy :is(h3,p) {max-width:none;margin-inline:0}
+.post-visual .flip-back-copy h4 {margin:1.3em 0 .5em}
+.post-visual .flip-back-copy small {display:block;margin-top:1em}

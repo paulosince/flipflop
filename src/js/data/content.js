@@ -22,7 +22,11 @@ export const posts = [
     "source": "https://static1.squarespace.com/static/5853093f579fb3e60fd680ba/t/5a876960c83025f59a3d98b2/1518823776453/Bounties%2C%2BGrants%2C%2Band%2BMarket%2BMaking%2BTIR%2BLucas.pdf",
     "reverseKicker": "O efeito cobra",
     "reverseTitle": "De onde vem essa história?",
-    "reverseCopy": "A história é atribuída à Índia sob domínio britânico. A pesquisa indicada abaixo distingue a anedota dos casos documentados.",
+    "reverseCopy": "Foi o economista alemão Horst Siebert quem deu nome ao efeito em 2001, no livro Der Kobra-Effekt. A história se passa em Délhi, na Índia britânica. Ainda é incerto se os moradores chegaram a criar e soltar cobras como conta a anedota.",
+    "readings": [
+      {"title":"A origem do termo e os incentivos","url":"https://www.independent.org/pdf/tir/tir_22_4_02_lucas.pdf","note":"Na primeira página, Lucas e Fuller explicam a dúvida histórica. Depois investigam como uma recompensa pode criar um mercado para o próprio problema."},
+      {"title":"Uma investigação nos arquivos de Hanói","url":"https://journals.gmu.edu/index.php/whc/article/download/3804/2200?inline=1","note":"Em entrevista, o historiador Michael Vann conta como reconstruiu uma campanha de recompensas a partir de registros coloniais."}
+    ],
     "turnLabel": "bastidores",
     "tags": [
       "#EfeitoCobra"
