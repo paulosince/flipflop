@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f5f0">
+  <meta name="theme-color" content="#FFF8EE">
   <meta name="description" content="Um feed de conhecimento, ideias e sons para virar, folhear e guardar.">
   <title>Flip Flop — ideias que viram outras</title>
+  <link rel="icon" type="image/png" href="src/assets/flipflop-icon.png">
+  <link rel="apple-touch-icon" href="src/assets/flipflop-icon.png">
   <link rel="preconnect" href="https://commons.wikimedia.org">
   <link rel="preconnect" href="https://upload.wikimedia.org">
   <link rel="stylesheet" href="src/css/tokens.css">
@@ -14,28 +16,30 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Navegação principal">
-      <a class="brand" href="#inicio" aria-label="Flip Flop, início"><span class="brand-mark">f</span><span>flip flop</span></a>
+      <a class="brand" href="#inicio" aria-label="Flip Flop, início"><img class="brand-mark" src="src/assets/flipflop-icon.png" alt=""><span>flip flop</span></a>
       <nav class="main-nav">
-        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> Início</button>
-        <button class="nav-item" data-view="discover"><span class="nav-icon">⌕</span> Descobrir</button>
-        <button class="nav-item" data-view="saved"><span class="nav-icon">▱</span> Guardados</button>
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> Home</button>
+        <button class="nav-item" data-view="friends"><span class="nav-icon">♧</span> Amigos</button>
+        <button class="nav-item" data-view="flips"><span class="nav-icon">▤</span> Flips</button>
+        <button class="nav-item" data-view="flops"><span class="nav-icon">▱</span> Flops</button>
+        <button class="nav-item" data-view="messages"><span class="nav-icon">♡</span> Mensagens</button>
       </nav>
       <div class="sidebar-bottom"><div class="avatar avatar-small" data-sidebar-avatar>f</div><div><strong data-user-name>Seu cantinho</strong><span data-user-label>entre para guardar ideias</span></div><button class="more-button" data-sign-out aria-label="Sair" hidden>···</button></div>
     </aside>
 
     <main class="main-content" id="inicio">
       <header class="topbar">
-        <a class="brand mobile-brand" href="#inicio"><span class="brand-mark">f</span><span>flip flop</span></a>
-        <div class="topbar-actions"><button class="icon-button search-button" aria-label="Buscar">⌕</button><button class="auth-button" data-auth-button>Entrar</button><button class="avatar avatar-small mobile-avatar" data-auth-avatar aria-label="Perfil" hidden>f</button></div>
+        <a class="brand topbar-brand" href="#inicio" aria-label="Flip Flop, início"><img class="brand-mark" src="src/assets/flipflop-icon.png" alt=""><span>flip flop</span></a>
+        <div class="topbar-actions"><button class="avatar profile-avatar" data-auth-avatar aria-label="Abrir perfil"><span aria-hidden="true">☺</span></button></div>
       </header>
 
       <section class="welcome-row">
-        <div><p class="eyebrow">QUARTA-FEIRA, 2 DE DEZEMBRO</p><h1 id="view-title">Seu feed, no seu ritmo<span class="title-dot">.</span></h1><p class="welcome-copy" id="view-subtitle">Ideias, imagens e sons que merecem voltar.</p></div>
-        <div class="welcome-actions"><button class="auth-button desktop-auth" data-auth-button>Entrar com Google</button><button class="pill-button" id="shuffle-button"><span>✳</span> Me surpreenda</button></div>
+        <div><p class="eyebrow">UM RESPIRO QUE ENRIQUECE</p><h1 id="view-title">Seu feed, no seu ritmo<span class="title-dot">.</span></h1><p class="welcome-copy" id="view-subtitle">Ideias, imagens e sons que merecem voltar.</p></div>
+        <div class="welcome-actions"><button class="pill-button" id="shuffle-button"><span>✳</span> Me surpreenda</button></div>
       </section>
 
       <section class="stories-section" aria-label="Temas para explorar">
-        <div class="section-heading"><h2>Pra onde a gente vai?</h2><button class="text-button" data-view="discover">Ver tudo <span>↗</span></button></div>
+        <div class="section-heading"><h2 id="stories-heading">Flips para explorar</h2><button class="text-button" data-view="flips">Ver tudo <span>↗</span></button></div>
         <div class="stories" id="stories"></div>
       </section>
 
@@ -44,6 +48,7 @@
         <div class="feed" id="feed"></div>
         <div class="end-note" id="end-note"><span>✳</span><p>Você chegou ao fim por enquanto.<br>O bom é que sempre dá pra voltar.</p></div>
       </section>
+      <section class="route-state" id="route-state" hidden aria-live="polite"></section>
     </main>
 
     <aside class="right-rail">
@@ -54,9 +59,15 @@
       <footer class="rail-footer">Sobre · Privacidade · Acessibilidade<br>© 2026 Flip Flop</footer>
     </aside>
   </div>
-  <nav class="mobile-nav" aria-label="Navegação"><button class="mobile-nav-item active" data-view="home" aria-label="Início">⌂</button><button class="mobile-nav-item" data-view="discover" aria-label="Descobrir">⌕</button><button class="mobile-nav-item" data-view="saved" aria-label="Guardados">▱</button><button class="mobile-nav-item" data-view="profile" aria-label="Perfil">p</button></nav>
+  <nav class="mobile-nav" aria-label="Navegação principal">
+    <button class="mobile-nav-item active" data-view="home"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></button>
+    <button class="mobile-nav-item" data-view="friends"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.5A5.5 5.5 0 0 1 9 13h0a5.5 5.5 0 0 1 5.5 5.5V20M16 5.5a3 3 0 0 1 0 5.8M17 13a4.5 4.5 0 0 1 3.5 4.4V20"/></svg></span><span>Amigos</span></button>
+    <button class="mobile-nav-item" data-view="flips"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 8h8M8 12h5M3 7v13a2 2 0 0 0 2 2h11"/></svg></span><span>Flips</span></button>
+    <button class="mobile-nav-item" data-view="flops"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h11v18l-6.5-4L5.5 21V5A.5.5 0 0 1 6 4.5z"/><path d="M5.5 6H18"/></svg></span><span>Flops</span></button>
+    <button class="mobile-nav-item" data-view="messages"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3-.6L4 20l1.6-4.4A7.4 7.4 0 0 1 5 12a7.5 7.5 0 1 1 15 .5Z"/><path d="M9 12h.01M12.5 12h.01M16 12h.01"/></svg></span><span>Mensagens</span></button>
+  </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="auth-backdrop" id="auth-modal" hidden><section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="auth-close" data-auth-close aria-label="Fechar">×</button><div class="brand-mark auth-mark">f</div><p class="eyebrow">UM LUGAR PARA IDEIAS QUE FICAM</p><h2 id="auth-title">Entre no Flip Flop<span>.</span></h2><p>Guarde cards, vire páginas e anote o que ficou com você.</p><button class="google-button" id="google-sign-in"><span class="google-g">G</span> Continuar com Google</button><button class="google-button" id="google-sign-out" hidden>Sair da conta</button><small class="auth-legal" id="auth-status-copy">Sua estante e suas notas ficam na sua conta.</small></section></div>
+  <div class="auth-backdrop" id="auth-modal" hidden><section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="auth-close" data-auth-close aria-label="Fechar">×</button><img class="brand-mark auth-mark" src="src/assets/flipflop-icon.png" alt=""><p class="eyebrow">UM LUGAR PARA IDEIAS QUE FICAM</p><h2 id="auth-title">Entre no Flip Flop<span>.</span></h2><p>Guarde cards, vire páginas e anote o que ficou com você.</p><button class="google-button" id="google-sign-in"><span class="google-g">G</span> Continuar com Google</button><button class="google-button" id="google-sign-out" hidden>Sair da conta</button><small class="auth-legal" id="auth-status-copy">Sua estante e suas notas ficam na sua conta.</small></section></div>
   <audio id="audio-player" preload="none"></audio>
   <script type="module" src="src/js/main.js"></script>
 </body>

@@ -1,9 +1,9 @@
 export const categories = [
-  { id: 'sound', label: 'Sons que ficam', symbol: '♫' },
-  { id: 'ideas', label: 'Ideias', symbol: '✳' },
-  { id: 'literature', label: 'Literatura', symbol: 'Aa' },
+  { id: 'engineering', label: 'Engenharia', symbol: '⚙' },
+  { id: 'politics', label: 'Política', symbol: '▥' },
+  { id: 'psychology', label: 'Psicologia', symbol: '☻' },
   { id: 'art', label: 'Arte', symbol: '◌' },
-  { id: 'history', label: 'Histórias', symbol: '⌁' },
+  { id: 'sound', label: 'Sons', symbol: '♫' },
 ];
 
 // Conteúdo de demonstração. O arquivo OGG da Sonata ao Luar veio de MIDI e está hospedado no Wikimedia Commons.

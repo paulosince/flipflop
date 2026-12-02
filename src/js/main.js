@@ -27,7 +27,7 @@ function renderStories() {
 
 function visiblePosts(state) {
   let list = [...posts];
-  if (state.view === 'saved') list = list.filter((post) => state.saved.includes(post.id));
+  if (state.view === 'flops') list = list.filter((post) => state.saved.includes(post.id) || Boolean(state.notes?.[post.id]?.trim()));
   if (state.filter === 'audio') list = list.filter((post) => post.kind === 'audio');
   if (state.filter === 'ideas') list = list.filter((post) => post.kind !== 'audio');
   return list;
@@ -41,7 +41,7 @@ function renderFeed(state, animate = false) {
 }
 function paintFeed(state) {
   const list = visiblePosts(state);
-  feed.innerHTML = list.length ? list.map((post) => renderPost(post, state)).join('') : `<div class="empty-state"><span>▱</span><h3>Ainda não tem nada aqui.</h3><p>Guarde os sons e as ideias que quiser revisitar.</p><button class="pill-button" data-view="home">Voltar ao feed</button></div>`;
+  feed.innerHTML = list.length ? list.map((post) => renderPost(post, state)).join('') : `<div class="empty-state"><span>▱</span><h3>Seus Flops começam aqui.</h3><p>Guarde um conteúdo ou anote uma ideia para voltar a ela quando quiser.</p><button class="pill-button" data-view="home">Voltar ao Home</button></div>`;
   feed.classList.remove('is-leaving');
   document.querySelector('#end-note').hidden = list.length === 0;
   bindSlidePositions();
@@ -64,18 +64,29 @@ function applyView(state, animate = false) {
   document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === state.view));
   const titles = {
     home: ['Seu feed, no seu ritmo.', 'Ideias, imagens e sons que merecem voltar.', 'Para você'],
-    discover: ['Um pouco de tudo.', 'Encontre uma coisa que valha a pausa.', 'Descobrir'],
-    saved: ['Seu lugar de voltar.', 'Tudo o que você escolheu guardar.', 'Guardados'],
-    profile: ['Seu cantinho.', 'O que chamou sua atenção fica por aqui.', 'Suas coisas'],
+    friends: ['Um lugar para encontrar seus amigos.', 'As ideias compartilhadas por quem você gosta aparecem por aqui.', 'Amigos'],
+    flips: ['Que assunto vamos virar?', 'Escolha um tema e siga a curiosidade.', 'Conteúdos por assunto'],
+    flops: ['Seu lugar de voltar.', 'O que você guardou, comentou ou anotou para si.', 'Seus Flops'],
+    messages: ['Conversas, sem pressa.', 'Quando as mensagens chegarem, elas ficam por aqui.', 'Mensagens'],
   }[state.view] || ['Seu feed, no seu ritmo.', 'Ideias, imagens e sons que merecem voltar.', 'Para você'];
   document.querySelector('#view-title').textContent = titles[0];
   document.querySelector('#view-subtitle').textContent = titles[1];
   document.querySelector('#feed-heading').textContent = titles[2];
+  document.querySelector('#stories-heading').textContent = state.view === 'flips' ? 'Escolha um assunto para virar' : 'Flips para explorar';
+  const isSocialPlaceholder = ['friends', 'messages'].includes(state.view);
+  const showTopics = ['home', 'flips'].includes(state.view);
+  document.querySelector('.stories-section').hidden = !showTopics;
+  document.querySelector('.feed-section').hidden = isSocialPlaceholder;
+  const routeState = document.querySelector('#route-state');
+  routeState.hidden = !isSocialPlaceholder;
+  routeState.innerHTML = isSocialPlaceholder
+    ? `<div class="route-state-card"><span>${state.view === 'friends' ? '♧' : '♡'}</span><p>${state.view === 'friends' ? 'A área de Amigos está começando a tomar forma.' : 'A área de Mensagens está começando a tomar forma.'}</p><small>Por enquanto, o foco é encontrar conteúdo que valha a pausa.</small></div>`
+    : '';
   renderFeed(state, animate);
 }
 
 function navigate(view) {
-  if (!view || view === 'profile') { showToast('Perfil: chegando logo.'); return; }
+  if (!view) return;
   setView(view);
   document.querySelector('.main-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -149,8 +160,8 @@ document.addEventListener('click', (event) => {
   if (target.matches('[data-category]')) {
     const category = categories.find((item) => item.id === target.dataset.category);
     if (category?.id === 'sound') setPostFilter('audio');
-    else if (category?.id === 'ideas') setPostFilter('ideas');
-    else showToast(`${category?.label}: novas publicações em breve.`);
+    else if (category?.id === 'art') setPostFilter('ideas');
+    else showToast(`${category?.label}: estamos preparando esse Flip.`);
     document.querySelector('.feed-section').scrollIntoView({ behavior: 'smooth' });
   }
   if (target.matches('[data-save]')) {
@@ -195,8 +206,17 @@ function updateAuthUI(user) {
     button.title = 'Entrar com Google';
   });
   document.querySelectorAll('[data-auth-avatar]').forEach((avatar) => {
-    avatar.hidden = !user;
-    if (user) { avatar.textContent = (user.name || 'f').trim().charAt(0).toLowerCase(); avatar.title = user.name || user.email || 'Conta'; }
+    avatar.hidden = false;
+    avatar.setAttribute('aria-label', user ? `Perfil de ${user.name || user.email || 'usuário'}` : 'Entrar ou abrir perfil');
+    avatar.replaceChildren();
+    if (user?.image) {
+      const image = document.createElement('img');
+      image.src = user.image;
+      image.alt = '';
+      avatar.append(image);
+    } else {
+      avatar.textContent = user ? (user.name || 'f').trim().charAt(0).toUpperCase() : '☺';
+    }
   });
   document.querySelector('[data-user-name]').textContent = user?.name || 'Seu cantinho';
   document.querySelector('[data-user-label]').textContent = user?.email || (user ? 'conta conectada' : 'entre para guardar ideias');
