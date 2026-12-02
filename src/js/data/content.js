@@ -40,44 +40,63 @@ export const posts = [
         "title": "A idade das nossas células",
         "url": "https://pubmed.ncbi.nlm.nih.gov/16009139/",
         "note": "Spalding e colegas estimaram a idade de células humanas. Os neurônios estudados no córtex occipital tinham a idade da própria pessoa."
+      },
+      {
+        "title": "Dan Gilbert · A psicologia do seu eu futuro",
+        "url": "https://www.ted.com/talks/dan_gilbert_the_psychology_of_your_future_self",
+        "note": "Na palestra, o psicólogo explora por que é mais fácil enxergar as mudanças do passado do que imaginar as que ainda virão."
       }
     ],
     "turnLabel": "bastidores",
     "slides": [
       {
-        "title": "Você deixaria o navio de Teseu afundar por causa de uma tábua?",
-        "subtitle": "Plutarco conta que os atenienses guardavam o barco em que Teseu voltara de Creta. Quando uma tábua apodrecia, tiravam a peça e punham madeira nova no lugar.",
+        "title": "Uma tábua apodreceu. Você trocaria?",
+        "subtitle": "Era o barco em que Teseu, segundo a tradição ateniense, voltara de Creta. Para conservar o navio, o carpinteiro precisava arrancar um pedaço dele. Até aí, parece uma decisão fácil.",
         "alt": "Um carpinteiro retira uma tábua podre do casco.",
         "label": "O navio de Teseu",
         "image": new URL("../../assets/teseu-0.webp", import.meta.url).href
       },
       {
-        "title": "Depois veio outra. E outra.",
-        "subtitle": "Imagine o dia em que sai a última tábua original. Ontem você teria apontado para o cais e dito: “Ali está o navio de Teseu”. O que aconteceu hoje que faria você mudar de ideia?",
+        "title": "Agora é a última tábua.",
+        "subtitle": "Gerações de carpinteiros fizeram o mesmo conserto. Imagine que hoje, às quatro da tarde, saiu a última peça original. Às três e cinquenta e nove ainda era o navio de Teseu?",
         "alt": "O navio restaurado flutua diante das tábuas antigas.",
         "label": "O navio de Teseu",
         "image": new URL("../../assets/teseu-1.webp", import.meta.url).href
       },
       {
-        "title": "Só que alguém guardou a madeira.",
-        "subtitle": "Séculos depois, o filósofo Thomas Hobbes propôs uma surpresa. Imagine que um carpinteiro recolheu cada peça retirada e montou todas na posição original. Agora há dois barcos no cais.",
+        "title": "Espere. Quem ficou com a madeira?",
+        "subtitle": "Thomas Hobbes acrescentou um carpinteiro à história. Imagine que ele guardou cada peça retirada. Anos depois, abre a porta do galpão: remontou o barco inteiro, tábua por tábua.",
         "alt": "Um carpinteiro reconstrói o segundo casco com as peças antigas.",
         "label": "O navio de Teseu",
         "image": new URL("../../assets/teseu-2.webp", import.meta.url).href
       },
       {
-        "title": "Qual deles voltou de Creta?",
-        "subtitle": "Você aponta para o barco que os atenienses conservaram. O carpinteiro aponta para o outro: “Mas foi naquela madeira que Teseu pisou.” Antes de responder, pense em uma foto sua de criança.",
+        "title": "Você é o guia do museu. Para qual barco aponta?",
+        "subtitle": "No da esquerda, cada conserto faz parte de uma história que nunca se interrompeu. No da direita está o convés em que Teseu pôs os pés. Escolha um antes de virar.",
         "alt": "Dois navios lado a lado, um de madeira nova, outro de madeira antiga.",
         "label": "O navio de Teseu",
         "image": new URL("../../assets/teseu-3.webp", import.meta.url).href
       },
       {
-        "title": "“Essa criança sou eu.”",
-        "subtitle": "Você diz isso até de uma foto do dia em que nasceu, um dia de que não se lembra. Seu corpo mudou. Seus desejos também. Quando alguém lhe diz “você mudou”, o que você gostaria que essa pessoa ainda reconhecesse em você?",
+        "title": "“Olha eu aí.”",
+        "subtitle": "Você aponta para uma criança numa bicicleta. Seus dentes de leite caíram. Talvez você nem se lembre dessa tarde. Mesmo assim, diz “eu”. O que atravessou os anos para que essa palavra ainda caiba nos dois?",
         "label": "O navio de Teseu",
         "alt": "Uma mulher olha uma fotografia de si mesma quando criança.",
         "image": new URL("../../assets/teseu-photo.webp", import.meta.url).href
+      },
+      {
+        "label": "O navio de Teseu",
+        "alt": "Uma caixa guarda fones, uma camiseta de banda e uma foto de adolescência.",
+        "image": new URL("../../assets/tfuture-0.webp", import.meta.url).href,
+        "title": "Aos quinze, você jurava que ia ouvir essa banda até morrer.",
+        "subtitle": "Talvez hoje nem saiba onde foi parar a camiseta. O psicólogo e divulgador Dan Gilbert observou algo curioso: percebemos o quanto já mudamos e tendemos a subestimar o quanto ainda vamos mudar."
+      },
+      {
+        "label": "O navio de Teseu",
+        "alt": "Uma mulher para à porta de um ateliê de cerâmica.",
+        "image": new URL("../../assets/tfuture-1.webp", import.meta.url).href,
+        "title": "“Isso não é coisa minha.”",
+        "subtitle": "Você para na porta de uma aula que sempre teve vontade de fazer. Lá dentro, alguém aprende a centrar o barro. Antes de ir embora, vale perguntar: quando foi a última vez que você deu a si mesmo a chance de estar errado sobre quem é?"
       }
     ]
   },
