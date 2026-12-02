@@ -2,6 +2,13 @@
 
 Feed mobile-first de conhecimento, ideias e sons, em JavaScript vanilla com módulos ES. O card vira para mostrar contexto e procedência; o botão **flop** abre um bloquinho de anotações.
 
+## Identidade e navegação
+
+- Fundo de papel quente (`#FFF8EE`) com acentos em cobalto, goiaba, pistache e lavanda.
+- **Flips** são os assuntos que exploramos, como engenharia, política e psicologia.
+- **Flops** são os conteúdos que guardamos e as notas pessoais que fazemos.
+- A navegação principal tem Home, Amigos, Flips, Flops e Mensagens. Amigos e Mensagens ainda são áreas iniciais; a prioridade da V1 é a curadoria do conteúdo.
+
 ## Rodar localmente
 
 ```bash
