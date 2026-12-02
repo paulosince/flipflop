@@ -8,69 +8,50 @@ export const categories = [
 
 export const posts = [
   {
-    "id": "marx",
-    "visual": "marx",
+    "id": "efeito-cobra",
+    "visual": "cobra",
     "kind": "ideas",
     "creator": "Flip Flop",
     "avatar": "f",
-    "avatarColor": "#c3ae96",
-    "category": "Economia política",
-    "time": "Karl Marx",
-    "title": "O galho caiu sozinho. Quem fez o ladrão?",
-    "caption": "Renânia, 1842. Karl Marx acompanha o debate sobre o furto de madeira. Para quem recolhia lenha, havia uma diferença evidente entre cortar uma árvore e apanhar um galho que já estava no chão. O projeto colocava os dois atos sob a mesma acusação.",
-    "rights": "Karl Marx, Debates sobre a lei referente ao furto de madeira, 1842. Ilustração gerada por IA.",
-    "source": "https://marx-ebooks.github.io/en/MECW/1/MECW01-016.html",
+    "avatarColor": "#daa95e",
+    "category": "História",
+    "time": "Índia e Vietnã",
+    "title": "O melhor cliente do criador de cobras",
+    "caption": "O efeito cobra ganhou esse nome com uma história atribuída à Índia britânica. A criação e soltura em Délhi têm comprovação incerta. O episódio de Hanói foi reconstruído pelo historiador Michael G. Vann a partir de arquivos coloniais.",
+    "rights": "Entrevista com Michael G. Vann sobre os arquivos de Hanói. Capa ilustrativa gerada por IA.",
+    "source": "https://journals.gmu.edu/index.php/whc/article/download/3804/2200?inline=1",
+    "reverseKicker": "O efeito cobra",
+    "reverseTitle": "Por que criar aquilo que todo mundo queria eliminar?",
+    "reverseCopy": "Na história de Délhi, enquanto houvesse recompensa, uma ninhada tinha comprador. Em Hanói, os registros mostram o que a prefeitura realmente conseguia contar: caudas entregues.",
+    "turnLabel": "bastidores",
     "tags": [
-      "Karl Marx"
+      "#EfeitoCobra"
     ],
     "slides": [
       {
-        "title": "Você pega um galho seco do chão.",
-        "subtitle": "O guarda te acusa de furto. Adivinha quem fica com a multa.",
-        "label": "Karl Marx · 1/4"
+        "title": "O melhor cliente de quem criava cobras queria acabar com elas.",
+        "subtitle": "Conta-se que, na Délhi sob domínio britânico, o governo pagava por cada cobra morta.",
+        "label": "Délhi · a história contada · 1/5"
       },
       {
-        "title": "O dono da floresta.",
-        "subtitle": "Pelo projeto, ele receberia o valor da madeira. E também a multa.",
-        "label": "Karl Marx · 2/4"
+        "title": "A primeira cobra valia a recompensa. Duas vivas valiam uma ninhada.",
+        "subtitle": "Na história, alguns moradores passaram a criar as cobras que o governo comprava.",
+        "label": "Délhi · a história contada · 2/5"
       },
       {
-        "title": "E quem dizia quanto valia o galho?",
-        "subtitle": "O mesmo guarda que fazia a denúncia. Ele trabalhava para o dono da floresta.",
-        "label": "Karl Marx · 3/4"
+        "title": "Então o governo fechou o caixa.",
+        "subtitle": "Sem comprador, os criadores abriram os cestos. É assim que termina a história de Délhi. A prova desse desfecho continua incerta.",
+        "label": "Délhi · a história contada · 3/5"
       },
       {
-        "title": "O galho caiu sozinho.",
-        "subtitle": "Quem precisou trabalhar para transformar você em ladrão?",
-        "label": "Karl Marx · 4/4"
-      }
-    ],
-    "reverseTitle": "O que Marx estava lendo?",
-    "reverseCopy": "Nos debates da assembleia provincial, Marx segue o caminho do dinheiro: quem avaliava a madeira, quem recebia a multa e como um interesse particular passava a valer como lei.",
-    "reverseKicker": "Renânia · 1842",
-    "turnLabel": "ver a fonte"
-  },
-  {
-    "id": "einstein",
-    "visual": "einstein",
-    "kind": "ideas",
-    "creator": "Flip Flop",
-    "avatar": "f",
-    "avatarColor": "#c3ae96",
-    "category": "Física",
-    "time": "Albert Einstein",
-    "title": "Dois raios. O mesmo instante?",
-    "caption": "Imagine dois raios atingindo pontos distantes da ferrovia. Para quem está no meio da plataforma, eles caem ao mesmo tempo. Um trem passa rumo a um dos pontos. Mesmo descontando o tempo que a luz leva para chegar, os relógios sincronizados a bordo atribuem horários diferentes às duas quedas. Para dizer que dois acontecimentos distantes foram simultâneos, é preciso dizer em qual referencial.",
-    "rights": "A teoria da relatividade especial e geral, capítulo 9. Ilustração gerada por IA.",
-    "source": "https://www.marxists.org/reference/archive/einstein/works/1910s/relative/ch09.htm",
-    "tags": [
-      "Albert Einstein"
-    ],
-    "slides": [
+        "title": "Em Hanói, a pista tinha quatro patas.",
+        "subtitle": "Em 1902, a administração colonial francesa pagava por rato morto. Para poupar a prefeitura de receber os bichos inteiros, bastava entregar a cauda.",
+        "label": "Hanói · nos arquivos · 4/5"
+      },
       {
-        "label": "Física",
-        "title": "Dois raios. O mesmo instante?",
-        "subtitle": "Albert Einstein"
+        "title": "As caudas chegaram aos milhares.",
+        "subtitle": "Nos arredores de Hanói, começaram a aparecer ratos sem cauda. Correndo.",
+        "label": "Hanói · nos arquivos · 5/5"
       }
     ]
   }
