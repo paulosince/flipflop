@@ -15,49 +15,22 @@
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar" aria-label="Navegação principal">
-      <a class="brand" href="#inicio" aria-label="Flip Flop, início"><img class="brand-mark" src="src/assets/flipflop-icon.png" alt=""><span>flip flop</span></a>
-      <nav class="main-nav">
-        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> Home</button>
-        <button class="nav-item" data-view="friends"><span class="nav-icon">♧</span> Amigos</button>
-        <button class="nav-item" data-view="flips"><span class="nav-icon">▤</span> Flips</button>
-        <button class="nav-item" data-view="flops"><span class="nav-icon">▱</span> Flops</button>
-        <button class="nav-item" data-view="messages"><span class="nav-icon">♡</span> Mensagens</button>
-      </nav>
-      <div class="sidebar-bottom"><div class="avatar avatar-small" data-sidebar-avatar>f</div><div><strong data-user-name>Seu cantinho</strong><span data-user-label>entre para guardar ideias</span></div><button class="more-button" data-sign-out aria-label="Sair" hidden>···</button></div>
-    </aside>
-
     <main class="main-content" id="inicio">
       <header class="topbar">
         <a class="brand topbar-brand" href="#inicio" aria-label="Flip Flop, início"><img class="brand-mark" src="src/assets/flipflop-icon.png" alt=""><span>flip flop</span></a>
         <div class="topbar-actions"><button class="avatar profile-avatar" data-auth-avatar aria-label="Abrir perfil"><span aria-hidden="true">☺</span></button></div>
       </header>
 
-      <section class="welcome-row">
-        <div><p class="eyebrow">UM RESPIRO QUE ENRIQUECE</p><h1 id="view-title">Seu feed, no seu ritmo<span class="title-dot">.</span></h1><p class="welcome-copy" id="view-subtitle">Ideias, imagens e sons que merecem voltar.</p></div>
-        <div class="welcome-actions"><button class="pill-button" id="shuffle-button"><span>✳</span> Me surpreenda</button></div>
-      </section>
-
       <section class="stories-section" aria-label="Temas para explorar">
-        <div class="section-heading"><h2 id="stories-heading">Flips para explorar</h2><button class="text-button" data-view="flips">Ver tudo <span>↗</span></button></div>
+        <div class="section-heading"><h2>Assuntos</h2></div>
         <div class="stories" id="stories"></div>
       </section>
 
       <section class="feed-section" aria-label="Publicações">
-        <div class="section-heading feed-heading"><h2 id="feed-heading">Para você</h2><div class="feed-tabs" role="tablist" aria-label="Filtrar feed"><button class="feed-tab active" data-filter="all">Tudo</button><button class="feed-tab" data-filter="audio">Sons</button><button class="feed-tab" data-filter="ideas">Ideias</button></div></div>
         <div class="feed" id="feed"></div>
-        <div class="end-note" id="end-note"><span>✳</span><p>Você chegou ao fim por enquanto.<br>O bom é que sempre dá pra voltar.</p></div>
       </section>
       <section class="route-state" id="route-state" hidden aria-live="polite"></section>
     </main>
-
-    <aside class="right-rail">
-      <div class="rail-top"><button class="icon-button" aria-label="Notificações">♧<i class="notification-dot"></i></button><button class="icon-button" aria-label="Opções">···</button></div>
-      <section class="daily-card"><div class="daily-card-top"><span class="sun-icon">✳</span><span>SEU RESPIRO DE HOJE</span></div><p>Nem toda coisa boa precisa virar tarefa.</p><div class="daily-footer"><span>uma ideia de cada vez</span><span>↗</span></div></section>
-      <section class="rail-list"><div class="section-heading"><h2>Suas coleções</h2><button class="tiny-plus" aria-label="Criar coleção">+</button></div><button class="collection-row"><span class="collection-thumb thumb-music">♫</span><span><strong>Ouvir de novo</strong><small>4 guardados</small></span><span class="row-arrow">›</span></button><button class="collection-row"><span class="collection-thumb thumb-thought">✳</span><span><strong>Ideias que ficam</strong><small>12 guardados</small></span><span class="row-arrow">›</span></button><button class="collection-row"><span class="collection-thumb thumb-art">◌</span><span><strong>Olhar com calma</strong><small>7 guardados</small></span><span class="row-arrow">›</span></button></section>
-      <section class="rail-note"><span class="note-mark">↗</span><p>Salve o que te toca.<br>Volte quando quiser.</p></section>
-      <footer class="rail-footer">Sobre · Privacidade · Acessibilidade<br>© 2026 Flip Flop</footer>
-    </aside>
   </div>
   <nav class="mobile-nav" aria-label="Navegação principal">
     <button class="mobile-nav-item active" data-view="home"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></button>
