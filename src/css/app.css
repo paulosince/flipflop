@@ -269,3 +269,16 @@ html {background:#51473f}
 
 .header-account {min-height:36px;padding:0 14px;border:1px solid white;border-radius:999px;background:transparent;color:inherit;font:600 15px/1 system-ui}
 .home-feed .header-account {color:white}
+
+/* Align the visible stack below the header, including the first deck's inset. */
+html:has(.home-feed) {
+  scroll-snap-type:y proximity;
+  scroll-padding-top:calc(78px + env(safe-area-inset-top));
+}
+.home-feed .feed .deck-stack,
+.home-feed .feed .post-card:not(:has(.deck)) {
+  scroll-snap-align:start;
+}
+.home-feed .feed:has(> .post-card:last-child) {
+  padding-bottom:calc(84px + max(10px,env(safe-area-inset-bottom)));
+}
