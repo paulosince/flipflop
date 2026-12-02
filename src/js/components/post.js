@@ -28,6 +28,7 @@ export function renderPost(post, state) {
   </div>`;
   const carousel = post.slides.length > 1;
   const cover = carousel ? `<section class="deck" data-deck="${post.id}" aria-label="Carrossel">
+    ${post.sound === "harbor" ? `<button class="harbor-sound" data-harbor-sound aria-label="Som do cais" aria-pressed="false">♫ Som do cais</button>` : ""}
     <div class="deck-stack">
       ${post.slides.map(visual).join("")}
     </div>

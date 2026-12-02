@@ -1,3 +1,4 @@
+import { initHarbor } from './harbor-sound.js';
 import { categories, posts } from './data/content.js';
 import { getState, subscribe, toggleLiked, toggleSaved, saveNote, setFilter, setView } from './state.js';
 import { initAuth, subscribeAuth, signInWithGoogle, signOut } from './auth.js';
@@ -391,3 +392,5 @@ document.addEventListener('touchend',async () => {
     showToast('Não foi possível atualizar agora.');
   }
 });
+
+initHarbor(feed,showToast);

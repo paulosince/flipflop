@@ -9,6 +9,7 @@ export const categories = [
 export const posts = [
 {
   "id": "navio-de-teseu",
+  "sound": "harbor",
   "visual": "teseu",
   "kind": "ideas",
   "creator": "Flip Flop",
