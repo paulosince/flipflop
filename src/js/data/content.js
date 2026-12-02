@@ -16,24 +16,39 @@ export const posts = [
     "avatarColor": "#c3ae96",
     "category": "Economia política",
     "time": "Karl Marx",
-    "title": "Essa camisa custa três horas da sua vida.",
-    "caption": "Você ganha R$ 30 por hora. A camisa custa R$ 90. Na arara, a conta sai de cabeça. Agora tente fazê-la ao contrário. Quantas horas de quem plantou o algodão, fiou o fio e fechou a última casa do botão cabem nesses mesmos R$ 90?",
-    "rights": "O capital, livro I, capítulo 1, seção 4. Ilustração gerada por IA.",
-    "source": "https://www.marxists.org/archive/marx/works/1867-c1/ch01.htm#S4",
+    "title": "O galho caiu sozinho. Quem fez o ladrão?",
+    "caption": "Renânia, 1842. Karl Marx acompanha o debate sobre o furto de madeira. Para quem recolhia lenha, havia uma diferença evidente entre cortar uma árvore e apanhar um galho que já estava no chão. O projeto colocava os dois atos sob a mesma acusação.",
+    "rights": "Karl Marx, Debates sobre a lei referente ao furto de madeira, 1842. Ilustração gerada por IA.",
+    "source": "https://marx-ebooks.github.io/en/MECW/1/MECW01-016.html",
     "tags": [
       "Karl Marx"
     ],
     "slides": [
       {
-        "title": "Essa camisa custa três horas da sua vida.",
-        "subtitle": "R$ 90,00 · 100% algodão",
-        "label": "Karl Marx"
+        "title": "Você pega um galho seco do chão.",
+        "subtitle": "O guarda te acusa de furto. Adivinha quem fica com a multa.",
+        "label": "Karl Marx · 1/4"
+      },
+      {
+        "title": "O dono da floresta.",
+        "subtitle": "Pelo projeto, ele receberia o valor da madeira. E também a multa.",
+        "label": "Karl Marx · 2/4"
+      },
+      {
+        "title": "E quem dizia quanto valia o galho?",
+        "subtitle": "O mesmo guarda que fazia a denúncia. Ele trabalhava para o dono da floresta.",
+        "label": "Karl Marx · 3/4"
+      },
+      {
+        "title": "O galho caiu sozinho.",
+        "subtitle": "Quem precisou trabalhar para transformar você em ladrão?",
+        "label": "Karl Marx · 4/4"
       }
     ],
-    "reverseTitle": "A conta só funciona de um lado.",
-    "reverseCopy": "Você acabou de medir a camisa com o seu salário. Para quem a costurou, as mesmas três horas podem comprar outra coisa. Repare no que a etiqueta consegue fazer: põe em relação o seu trabalho e o de alguém que você talvez nunca encontre. E tudo o que se vê é um número pendurado na manga.",
-    "reverseKicker": "O avesso da etiqueta",
-    "turnLabel": "virar a etiqueta"
+    "reverseTitle": "O que Marx estava lendo?",
+    "reverseCopy": "Nos debates da assembleia provincial, Marx segue o caminho do dinheiro: quem avaliava a madeira, quem recebia a multa e como um interesse particular passava a valer como lei.",
+    "reverseKicker": "Renânia · 1842",
+    "turnLabel": "ver a fonte"
   },
   {
     "id": "einstein",
