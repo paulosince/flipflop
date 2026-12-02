@@ -213,6 +213,7 @@ function syncAmbient() {
   let nearest = Infinity;
   let selected;
   for (const visual of feed.querySelectorAll('[data-post-visual]')) {
+    if (visual.inert) continue;
     const bounds = visual.getBoundingClientRect();
     if (!bounds.height) continue;
     const distance = Math.abs(bounds.top + bounds.height / 2 - center);
@@ -221,10 +222,12 @@ function syncAmbient() {
       selected = visual;
     }
   }
-  if (!selected || selectedArt === selected.className) return;
-  selectedArt = selected.className;
+  if (!selected || selectedArt === selected) return;
+  selectedArt = selected;
   const art = document.createElement('div');
-  art.className = selectedArt;
+  art.className = selected.className;
+  const scene = selected.querySelector('.scene-image');
+  if (scene) art.style.backgroundImage = `url("${scene.src}")`;
   art.append(selected.querySelector('.visual-orb').cloneNode(true));
   ambient.replaceChildren(art);
 }
@@ -257,6 +260,7 @@ async function turnDeck(deck, next, dx = 0) {
   await out.finished;
   slides.set(id, next);
   arrangeDeck(deck, next);
+  scheduleAmbient();
   card.style.removeProperty('transform');
   out.cancel();
   const rest = getComputedStyle(card).transform;

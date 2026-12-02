@@ -11,7 +11,7 @@ export function renderPost(post, state) {
     : `<p>Uma ideia curta para guardar e retomar quando quiser.</p>`;
   const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual" data-post-visual="${post.id}" data-index="${i}">
     <div class="flip-inner">
-      <div class="flip-face flip-front">
+      <div class="flip-face flip-front">${slide.image ? `<img class="scene-image" src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.alt)}">` : ''}
         <div class="visual-grain"></div><div class="orb-ring"></div><div class="orb-ring ring-two"></div><div class="visual-orb"></div>
         <div class="visual-caption" data-slide-caption>${escapeHtml(slide.title)}<small>${escapeHtml(slide.subtitle)}</small></div>
         <span class="visual-label" data-slide-label>${escapeHtml(slide.label)}</span>

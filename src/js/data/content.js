@@ -29,29 +29,39 @@ export const posts = [
     ],
     "slides": [
       {
-        "title": "O governo queria livrar a cidade das cobras.",
-        "subtitle": "Conta-se que, em Délhi, as autoridades britânicas ofereceram dinheiro a quem entregasse uma cobra morta.",
-        "label": "Délhi · a lenda"
+        "title": "O governo pagava por cobra morta.",
+        "subtitle": "",
+        "label": "Délhi · segundo a lenda",
+        "alt": "Um homem entrega uma cobra e recebe moedas.",
+        "image": "src/assets/cobra-1.webp"
       },
       {
-        "title": "Por que sair à caça se dava para criá-las em casa?",
-        "subtitle": "Alguns moradores passaram a criar cobras. Quando os filhotes cresciam, eles os matavam e recebiam a recompensa.",
-        "label": "Délhi · a lenda"
+        "title": "Começaram a criar cobras para vender.",
+        "subtitle": "",
+        "label": "Délhi · segundo a lenda",
+        "alt": "Um criador observa várias cobras num cercado.",
+        "image": "src/assets/cobra-2.webp"
       },
       {
-        "title": "O governo descobriu os criadouros e parou de pagar.",
-        "subtitle": "Segundo a história, os criadores soltaram as cobras que ainda tinham. A cidade acabou com mais cobras do que antes.",
-        "label": "Délhi · a lenda"
+        "title": "O governo parou de pagar. Soltaram as cobras.",
+        "subtitle": "",
+        "label": "Délhi · segundo a lenda",
+        "alt": "Cobras saem de cestos abertos e se espalham pela rua.",
+        "image": "src/assets/cobra-3.webp"
       },
       {
-        "title": "Em Hanói, bastava entregar o rabo.",
-        "subtitle": "Este caso está nos arquivos. Em 1902, as autoridades francesas queriam eliminar os ratos da cidade. Pagavam por cada cauda entregue à prefeitura.",
-        "label": "Hanói · 1902"
+        "title": "Em Hanói, a prefeitura pagava por rabo de rato.",
+        "subtitle": "",
+        "label": "Hanói · 1902",
+        "alt": "Um funcionário oferece uma moeda por uma cauda de rato.",
+        "image": "src/assets/cobra-4.webp"
       },
       {
-        "title": "Até que alguém viu um rato sem rabo. Vivo.",
-        "subtitle": "Os caçadores podiam cortar a cauda, receber o dinheiro e soltar o rato. Na prefeitura, a pilha de caudas continuava crescendo.",
-        "label": "Hanói · 1902"
+        "title": "Receberam o dinheiro. E o rato saiu vivo.",
+        "subtitle": "",
+        "label": "Hanói · 1902",
+        "alt": "Um rato sem cauda corre pela rua.",
+        "image": "src/assets/cobra-5.webp"
       }
     ]
   }
