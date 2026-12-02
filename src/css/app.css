@@ -164,3 +164,10 @@ body{isolation:isolate}
 .feed .post-card:has(.marx-visual) {--surface-tone:#291e18}
 .feed .post-card:has(.einstein-visual) {--surface-tone:#102130}
 .feed .post-card:has(.marx-visual,.einstein-visual) :is(.post-author,.post-author span,.post-copy,.post-copy strong,.post-meta,.post-meta a,.post-menu,.action-button:not(.liked,.saved)) {color:#f4eee6}
+
+.marx-visual .flip-back {background:#30231d;color:#fff0da}
+.marx-visual .flip-back-copy {text-align:left}
+.marx-visual .flip-back h3,.marx-visual .flip-back p {max-width:none;margin-inline:0}
+.marx-visual .flip-back .reverse-story {font:clamp(15px,2.3vh,20px)/1.45 Georgia,serif;color:#fff0da}
+.marx-visual .flip-back :is(.flip-kicker,p,a) {color:#ebc49d}
+.marx-visual .flip-front .visual-caption small {font:600 14px/1.5 monospace;letter-spacing:.04em}
