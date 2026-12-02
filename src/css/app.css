@@ -267,5 +267,5 @@ html {background:#51473f}
 
 .feed .post-card:not(:first-child) .deck .scene-image {object-position:center top}
 
-.header-account {min-height:44px;padding:0 6px;background:transparent;color:inherit;font:600 15px/1 system-ui}
+.header-account {min-height:36px;padding:0 14px;border:1px solid white;border-radius:999px;background:transparent;color:inherit;font:600 15px/1 system-ui}
 .home-feed .header-account {color:white}
