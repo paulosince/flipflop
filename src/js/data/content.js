@@ -7,68 +7,80 @@ export const categories = [
 ];
 
 export const posts = [
-{
-  "id": "navio-de-teseu",
-  "sound": "harbor",
-  "visual": "teseu",
-  "kind": "ideas",
-  "creator": "Flip Flop",
-  "avatar": "f",
-  "avatarColor": "#eac47d",
-  "category": "Filosofia",
-  "time": "Atenas",
-  "title": "O navio de Teseu",
-  "caption": "O que faz de uma coisa a mesma coisa ao longo do tempo?",
-  "tags": [
-    "#Identidade"
-  ],
-  "reverseTitle": "Quem colocou o segundo navio na água?",
-  "reverseKicker": "O navio de Teseu",
-  "reverseCopy": "Plutarco conta que os atenienses conservaram o navio atribuído a Teseu por gerações. Os reparos já dividiam os filósofos. Séculos depois, Thomas Hobbes acrescentou a reconstrução com as peças antigas. Esse segundo barco pertence ao experimento mental.",
-  "readings": [
-    {
-      "title": "Plutarco · Vida de Teseu, capítulo 23",
-      "url": "https://penelope.uchicago.edu/Thayer/e/roman/texts/plutarch/lives/theseus%2A.html#23",
-      "note": "O relato antigo descreve o costume ateniense de substituir a madeira e a divergência entre os filósofos."
-    },
-    {
-      "title": "Hobbes · De Corpore, capítulo 11",
-      "url": "https://rintintin.colorado.edu/~vancecd/phil1020/Hobbes.pdf",
-      "note": "Neste trecho de 1655, Hobbes imagina alguém guardando as peças retiradas e remontando o navio."
-    }
-  ],
-  "turnLabel": "bastidores",
-  "slides": [
-    {
-      "title": "Você deixaria o navio de Teseu afundar por causa de uma tábua?",
-      "subtitle": "Plutarco conta que os atenienses guardavam o barco em que Teseu voltara de Creta. Quando uma tábua apodrecia, tiravam a peça e punham madeira nova no lugar.",
-      "alt": "Um carpinteiro retira uma tábua podre do casco.",
-      "label": "O navio de Teseu",
-      "image": new URL("../../assets/teseu-0.webp", import.meta.url).href
-    },
-    {
-      "title": "Depois veio outra. E outra.",
-      "subtitle": "Imagine o dia em que sai a última tábua original. Ontem você teria apontado para o cais e dito: “Ali está o navio de Teseu”. O que aconteceu hoje que faria você mudar de ideia?",
-      "alt": "O navio restaurado flutua diante das tábuas antigas.",
-      "label": "O navio de Teseu",
-      "image": new URL("../../assets/teseu-1.webp", import.meta.url).href
-    },
-    {
-      "title": "Só que alguém guardou a madeira.",
-      "subtitle": "Séculos depois, o filósofo Thomas Hobbes propôs uma surpresa. Imagine que um carpinteiro recolheu cada peça retirada e montou todas na posição original. Agora há dois barcos no cais.",
-      "alt": "Um carpinteiro reconstrói o segundo casco com as peças antigas.",
-      "label": "O navio de Teseu",
-      "image": new URL("../../assets/teseu-2.webp", import.meta.url).href
-    },
-    {
-      "title": "Você tem uma placa. Em qual casco escreve «Navio de Teseu»?",
-      "subtitle": "Um atravessou os anos, reparo por reparo. O outro tem a madeira que Teseu pisou. A escolha revela o que você queria preservar quando pediu que salvassem o navio. Se fosse a casa da sua infância, você escolheria do mesmo jeito?",
-      "alt": "Dois navios lado a lado, um de madeira nova, outro de madeira antiga.",
-      "label": "O navio de Teseu",
-      "image": new URL("../../assets/teseu-3.webp", import.meta.url).href
-    }
-  ]
-},
+  {
+    "id": "navio-de-teseu",
+    "sound": "harbor",
+    "visual": "teseu",
+    "kind": "ideas",
+    "creator": "Flip Flop",
+    "avatar": "f",
+    "avatarColor": "#eac47d",
+    "category": "Filosofia",
+    "time": "Atenas",
+    "title": "O navio de Teseu",
+    "caption": "O que faz de uma coisa a mesma coisa ao longo do tempo?",
+    "tags": [
+      "#Identidade"
+    ],
+    "reverseTitle": "Quem colocou o segundo navio na água?",
+    "reverseKicker": "O navio de Teseu",
+    "reverseCopy": "Plutarco conta que os atenienses conservaram o navio atribuído a Teseu por gerações. Os reparos já dividiam os filósofos. Séculos depois, Thomas Hobbes acrescentou a reconstrução com as peças antigas. Esse segundo barco pertence ao experimento mental. A foto de infância traz a pergunta para a nossa vida. Muitas células do corpo se renovam; alguns neurônios nos acompanham desde o nascimento. A biologia descreve essas mudanças. O que faz de você a mesma pessoa continua sendo uma pergunta filosófica.",
+    "readings": [
+      {
+        "title": "Plutarco · Vida de Teseu, capítulo 23",
+        "url": "https://penelope.uchicago.edu/Thayer/e/roman/texts/plutarch/lives/theseus%2A.html#23",
+        "note": "O relato antigo descreve o costume ateniense de substituir a madeira e a divergência entre os filósofos."
+      },
+      {
+        "title": "Hobbes · De Corpore, capítulo 11",
+        "url": "https://rintintin.colorado.edu/~vancecd/phil1020/Hobbes.pdf",
+        "note": "Neste trecho de 1655, Hobbes imagina alguém guardando as peças retiradas e remontando o navio."
+      },
+      {
+        "title": "A idade das nossas células",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16009139/",
+        "note": "Spalding e colegas estimaram a idade de células humanas. Os neurônios estudados no córtex occipital tinham a idade da própria pessoa."
+      }
+    ],
+    "turnLabel": "bastidores",
+    "slides": [
+      {
+        "title": "Você deixaria o navio de Teseu afundar por causa de uma tábua?",
+        "subtitle": "Plutarco conta que os atenienses guardavam o barco em que Teseu voltara de Creta. Quando uma tábua apodrecia, tiravam a peça e punham madeira nova no lugar.",
+        "alt": "Um carpinteiro retira uma tábua podre do casco.",
+        "label": "O navio de Teseu",
+        "image": new URL("../../assets/teseu-0.webp", import.meta.url).href
+      },
+      {
+        "title": "Depois veio outra. E outra.",
+        "subtitle": "Imagine o dia em que sai a última tábua original. Ontem você teria apontado para o cais e dito: “Ali está o navio de Teseu”. O que aconteceu hoje que faria você mudar de ideia?",
+        "alt": "O navio restaurado flutua diante das tábuas antigas.",
+        "label": "O navio de Teseu",
+        "image": new URL("../../assets/teseu-1.webp", import.meta.url).href
+      },
+      {
+        "title": "Só que alguém guardou a madeira.",
+        "subtitle": "Séculos depois, o filósofo Thomas Hobbes propôs uma surpresa. Imagine que um carpinteiro recolheu cada peça retirada e montou todas na posição original. Agora há dois barcos no cais.",
+        "alt": "Um carpinteiro reconstrói o segundo casco com as peças antigas.",
+        "label": "O navio de Teseu",
+        "image": new URL("../../assets/teseu-2.webp", import.meta.url).href
+      },
+      {
+        "title": "Qual deles voltou de Creta?",
+        "subtitle": "Você aponta para o barco que os atenienses conservaram. O carpinteiro aponta para o outro: “Mas foi naquela madeira que Teseu pisou.” Antes de responder, pense em uma foto sua de criança.",
+        "alt": "Dois navios lado a lado, um de madeira nova, outro de madeira antiga.",
+        "label": "O navio de Teseu",
+        "image": new URL("../../assets/teseu-3.webp", import.meta.url).href
+      },
+      {
+        "title": "“Essa criança sou eu.”",
+        "subtitle": "Você diz isso até de uma foto do dia em que nasceu, um dia de que não se lembra. Seu corpo mudou. Seus desejos também. Quando alguém lhe diz “você mudou”, o que você gostaria que essa pessoa ainda reconhecesse em você?",
+        "label": "O navio de Teseu",
+        "alt": "Uma mulher olha uma fotografia de si mesma quando criança.",
+        "image": new URL("../../assets/teseu-photo.webp", import.meta.url).href
+      }
+    ]
+  },
   {
     "id": "efeito-cobra",
     "visual": "cobra",
@@ -86,8 +98,16 @@ export const posts = [
     "reverseTitle": "De onde vem essa história?",
     "reverseCopy": "Foi o economista alemão Horst Siebert quem deu nome ao efeito em 2001, no livro Der Kobra-Effekt. A história se passa em Délhi, na Índia britânica. Ainda é incerto se os moradores chegaram a criar e soltar cobras como conta a anedota.",
     "readings": [
-      {"title":"A origem do termo e os incentivos","url":"https://www.independent.org/pdf/tir/tir_22_4_02_lucas.pdf","note":"Na primeira página, Lucas e Fuller explicam a dúvida histórica. Depois investigam como uma recompensa pode criar um mercado para o próprio problema."},
-      {"title":"Uma investigação nos arquivos de Hanói","url":"https://journals.gmu.edu/index.php/whc/article/download/3804/2200?inline=1","note":"Em entrevista, o historiador Michael Vann conta como reconstruiu uma campanha de recompensas a partir de registros coloniais."}
+      {
+        "title": "A origem do termo e os incentivos",
+        "url": "https://www.independent.org/pdf/tir/tir_22_4_02_lucas.pdf",
+        "note": "Na primeira página, Lucas e Fuller explicam a dúvida histórica. Depois investigam como uma recompensa pode criar um mercado para o próprio problema."
+      },
+      {
+        "title": "Uma investigação nos arquivos de Hanói",
+        "url": "https://journals.gmu.edu/index.php/whc/article/download/3804/2200?inline=1",
+        "note": "Em entrevista, o historiador Michael Vann conta como reconstruiu uma campanha de recompensas a partir de registros coloniais."
+      }
     ],
     "turnLabel": "bastidores",
     "tags": [

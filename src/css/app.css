@@ -249,3 +249,5 @@ html {background:#51473f}
 .deck:has(.harbor-sound){position:relative}
 .harbor-sound{position:absolute;z-index:2;top:calc(90px + env(safe-area-inset-top));right:calc((100% - min(81vw,470px))/2 + 12px);padding:9px 12px;border:1px solid #ffffff8a;border-radius:99px;background:#14242bcc;color:white;backdrop-filter:blur(10px);font:600 12px/1.2 system-ui}
 .harbor-sound[aria-pressed=true]{background:#fff;color:#18373c}
+
+.feed .deck .post-visual .flip-back .flip-return {left:12px;right:auto;top:12px}
