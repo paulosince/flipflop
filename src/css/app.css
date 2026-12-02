@@ -85,3 +85,15 @@ body{background:var(--paper)}
   .post-bottom{padding-right:14px;padding-left:14px}
   .mobile-nav{width:100%;border-left:0;border-right:0}
 }
+
+
+/* A arte do card também ocupa o fundo da janela. */
+body{isolation:isolate}
+.ambient{position:fixed;inset:-14vmax;z-index:-1;pointer-events:none;filter:blur(9vmax);overflow:hidden}
+.ambient .post-visual{position:absolute;inset:0;height:100%;display:grid;place-items:center}
+.ambient .visual-orb{width:84vmax;height:84vmax;max-width:none;max-height:none;animation:none}
+.topbar{position:relative;background:transparent;border:0;backdrop-filter:none}
+.mobile-nav{width:min(calc(100% - 32px),420px);bottom:max(10px,env(safe-area-inset-bottom));height:60px;padding:5px;border:1px solid #ffffff99;border-radius:999px;background:#ffffffb5;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 5px 24px #25243a24}
+.mobile-nav-item,.mobile-nav-item:last-child{height:48px;border-radius:999px;color:#454451}
+.mobile-nav-item.active,.mobile-nav-item:last-child.active{transform:none;background:#ffffffcc;color:#28273a}
+.mobile-nav-item>span:last-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
