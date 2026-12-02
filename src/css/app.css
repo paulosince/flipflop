@@ -224,3 +224,15 @@ body{isolation:isolate}
 .post-visual .flip-back-copy :is(h3,p) {max-width:none;margin-inline:0}
 .post-visual .flip-back-copy h4 {margin:1.3em 0 .5em}
 .post-visual .flip-back-copy small {display:block;margin-top:1em}
+
+.topbar,.home-feed .topbar {
+  position:fixed;inset:0 0 auto;width:100%;max-width:none;margin:0;
+  height:calc(64px + env(safe-area-inset-top));
+  padding:env(safe-area-inset-top) max(18px,calc((100vw - 680px)/2)) 0;
+  box-sizing:border-box;background:transparent;border:0;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+.topbar-brand {font-size:24px;font-weight:550;letter-spacing:-.8px}
+.topbar-brand span {position:absolute;left:50%;transform:translateX(-50%)}
+.topbar-brand .brand-mark {background:transparent;border-radius:0;object-fit:contain}
+body:not(.home-feed) .main-content {padding-top:calc(64px + env(safe-area-inset-top))}
