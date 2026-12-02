@@ -97,3 +97,52 @@ body{isolation:isolate}
 .mobile-nav-item,.mobile-nav-item:last-child{height:48px;border-radius:999px;color:#454451}
 .mobile-nav-item.active,.mobile-nav-item:last-child.active{transform:none;background:#ffffffcc;color:#28273a}
 .mobile-nav-item>span:last-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+
+/* Capa editorial e passagem contínua para o feed. */
+.feed .post-card {
+  display:flex;
+  flex-direction:column;
+  min-height:70svh;
+}
+.feed .post-visual {
+  order:-1;
+  flex:1 0 auto;
+  height:auto;
+  min-height:32svh;
+}
+.feed .visual-caption {
+  justify-self:start;
+  width:min(78%, 11em);
+  max-width:none;
+  margin-left:10%;
+  text-align:left;
+  font:800 clamp(30px,6.8vw,62px)/1.01 system-ui,sans-serif;
+  letter-spacing:-.05em;
+  text-wrap:balance;
+}
+.feed .visual-caption small {
+  font:550 clamp(12px,2vw,16px)/1.4 system-ui,sans-serif;
+  letter-spacing:0;
+}
+.feed .sound-visual,.ambient .sound-visual {
+  background:linear-gradient(148deg,#14182e 6%,#344966 52%,#957959 100%);
+}
+.sound-visual .visual-orb {
+  background:radial-gradient(circle at 34% 28%,#fff8de,#e8d1a3 45%,#aa8b70 72%,#54506a);
+}
+.feed .sound-visual .visual-orb {left:60%;top:16%}
+.feed .sound-visual .flip-front {background:linear-gradient(90deg,#15182b55,transparent)}
+.feed .sound-visual .visual-caption,.feed .sound-visual .visual-caption small {color:white;text-shadow:0 2px 12px #14182e99}
+.home-feed .topbar {position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;width:min(100%,680px);margin:auto;padding-inline:18px}
+.home-feed .topbar-brand {color:white;text-shadow:0 1px 5px #15182b}
+.home-feed .feed-section {padding-top:0}
+.home-feed .feed {--opening:1;overflow-anchor:none}
+.home-feed .post-card:first-child {
+  align-self:center;
+  width:calc(100% + (100vw - 100%) * var(--opening));
+  border-width:0;
+  border-radius:calc(20px * (1 - var(--opening)));
+}
+.home-feed .post-card:first-child .post-visual {
+  min-height:max(32svh,calc(100svh * var(--opening)));
+}
