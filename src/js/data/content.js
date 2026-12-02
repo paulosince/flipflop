@@ -16,8 +16,8 @@ export const posts = [
     "avatarColor": "#c3ae96",
     "category": "Economia política",
     "time": "Karl Marx",
-    "title": "Quem fez a sua camisa?",
-    "caption": "Na etiqueta você encontra o preço, o tamanho e até a temperatura de lavagem. Quem fiou o algodão? Quem costurou a manga? Na loja, o trabalho dessas pessoas aparece numa relação entre coisas: uma camisa vale tanto quanto duas de outra marca. É essa forma peculiar de as relações sociais aparecerem no mercado que Marx investiga ao falar do fetichismo da mercadoria.",
+    "title": "Essa camisa custa três horas da sua vida.",
+    "caption": "Você ganha R$ 30 por hora. A camisa custa R$ 90. Na arara, a conta sai de cabeça. Agora tente fazê-la ao contrário. Quantas horas de quem plantou o algodão, fiou o fio e fechou a última casa do botão cabem nesses mesmos R$ 90?",
     "rights": "O capital, livro I, capítulo 1, seção 4. Ilustração gerada por IA.",
     "source": "https://www.marxists.org/archive/marx/works/1867-c1/ch01.htm#S4",
     "tags": [
@@ -25,11 +25,15 @@ export const posts = [
     ],
     "slides": [
       {
-        "label": "Economia política",
-        "title": "Quem fez a sua camisa?",
-        "subtitle": "Karl Marx"
+        "title": "Essa camisa custa três horas da sua vida.",
+        "subtitle": "R$ 90,00 · 100% algodão",
+        "label": "Karl Marx"
       }
-    ]
+    ],
+    "reverseTitle": "A conta só funciona de um lado.",
+    "reverseCopy": "Você acabou de medir a camisa com o seu salário. Para quem a costurou, as mesmas três horas podem comprar outra coisa. Repare no que a etiqueta consegue fazer: põe em relação o seu trabalho e o de alguém que você talvez nunca encontre. E tudo o que se vê é um número pendurado na manga.",
+    "reverseKicker": "O avesso da etiqueta",
+    "turnLabel": "virar a etiqueta"
   },
   {
     "id": "einstein",
