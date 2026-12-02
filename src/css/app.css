@@ -236,3 +236,12 @@ body{isolation:isolate}
 .topbar-brand span {position:absolute;left:50%;transform:translateX(-50%)}
 .topbar-brand .brand-mark {background:transparent;border-radius:0;object-fit:contain}
 body:not(.home-feed) .main-content {padding-top:calc(64px + env(safe-area-inset-top))}
+
+html,body {overscroll-behavior-y:none}
+html {background:#51473f}
+.refresh-indicator {position:fixed;z-index:20;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translate(-50%,var(--pull,0px));pointer-events:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#222a;backdrop-filter:blur(12px)}
+.refresh-indicator[hidden]{display:none}
+.refresh-indicator i {width:19px;height:19px;border:2px solid #fff6;border-top-color:white;border-right-color:white;border-radius:50%;transform:rotate(var(--angle,0deg))}
+.refresh-indicator.loading i {animation:refresh-spin .65s linear infinite}
+@keyframes refresh-spin {to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.refresh-indicator.loading i {animation:none}}

@@ -13,6 +13,9 @@ export default defineConfig({
 const cacheName = 'flipflop-' + ${JSON.stringify(version)};
 const root = self.registration.scope;
 const assets = new Set(${JSON.stringify(files)}.map(file => new URL(file, root).href));
+self.addEventListener('message', event => {
+  if (event.data === 'activate-update') event.waitUntil(self.skipWaiting());
+});
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll([...assets])));
 });
@@ -23,7 +26,7 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (event.request.mode === 'navigate' && [root,root+'index.html'].includes(url.origin+url.pathname)) {
-    event.respondWith(fetch(event.request).catch(() => caches.open(cacheName).then(cache => cache.match(root+'index.html'))));
+    event.respondWith(fetch(event.request, {cache:'no-cache'}).catch(() => caches.open(cacheName).then(cache => cache.match(root+'index.html'))));
   } else if (assets.has(url.href)) {
     event.respondWith(caches.open(cacheName).then(async cache => await cache.match(event.request) || fetch(event.request)));
   }
