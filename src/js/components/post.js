@@ -20,7 +20,7 @@ export function renderPost(post, state) {
       </div>
       <div class="flip-face flip-back">
         <button class="flip-trigger flip-return" data-flip="${post.id}" aria-label="Voltar para a frente do card">↻<span>voltar</span></button>
-        <div class="flip-back-copy"><span class="flip-kicker">${escapeHtml(post.reverseKicker || 'O outro lado')}</span><h3>${escapeHtml(post.reverseTitle || post.title || post.category)}</h3>${post.reverseCopy ? `<p class="reverse-story">${escapeHtml(post.reverseCopy)}</p>` : ''}${backDetails}<button class="flop-button" data-flop="${post.id}">↥ flop · anotar uma ideia</button></div>
+        <div class="flip-back-copy"><span class="flip-kicker">${escapeHtml(post.reverseKicker || 'O outro lado')}</span><h3>${escapeHtml(post.reverseTitle || post.title || post.category)}</h3>${post.reverseCopy ? `<p class="reverse-story">${escapeHtml(post.reverseCopy)}</p>` : ''}${backDetails}${post.slides.length > 1 ? '' : `<button class="flop-button" data-flop="${post.id}">↥ flop · anotar uma ideia</button>`}</div>
       </div>
     </div>
   </div>`;
@@ -31,6 +31,7 @@ export function renderPost(post, state) {
     </div>
     <div class="deck-dots" aria-label="Páginas">${post.slides.map((_, i) => `<button data-page="${i}" aria-label="Página ${i + 1} de ${post.slides.length}"></button>`).join('')}</div>
   </section>` : visual(post.slides[0], 0);
+  if (carousel) return `<article class="post-card" data-kind="${post.kind}" data-id="${post.id}">${cover}</article>`;
   const player = post.audioUrl ? `<div class="audio-player" data-audio-card="${post.id}">
     <button class="play-button" data-play="${post.id}" aria-label="Reproduzir ${escapeHtml(post.title)}">▶</button>
     <div class="audio-info"><div class="audio-title"><span>${escapeHtml(post.title)}</span><span data-duration="${post.id}">0:00 / ${duration(post.duration)}</span></div><div class="audio-track" data-seek="${post.id}" role="slider" aria-label="Posição da faixa" aria-valuemin="0" aria-valuemax="100" tabindex="0"><div class="audio-progress" data-progress="${post.id}"></div></div></div>

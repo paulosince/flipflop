@@ -282,10 +282,10 @@ feed.addEventListener('pointermove', event => {
 });
 function endDrag(event) {
   if (drag?.id !== event.pointerId) return;
-  const {card, deck, stack, x, index, horizontal} = drag;
+  const {card, deck, stack, x, y, index, horizontal} = drag;
   drag = null;
   const dx = event.clientX - x;
-  if (horizontal && event.type === 'pointerup' && Math.abs(dx) > stack.offsetWidth * .12) {
+  if (horizontal && event.type === 'pointerup' && Math.abs(dx) >= 10 && Math.abs(dx) > Math.abs(event.clientY - y)) {
     const next = (index - Math.sign(dx) + stack.children.length) % stack.children.length;
     turnDeck(deck, next, dx);
   } else {
