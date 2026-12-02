@@ -272,12 +272,18 @@ html {background:#51473f}
 
 /* Align the visible stack below the header, including the first deck's inset. */
 html:has(.home-feed) {
-  scroll-snap-type:y proximity;
+  scroll-snap-type:y mandatory;
   scroll-padding-top:calc(78px + env(safe-area-inset-top));
 }
-.home-feed .feed .deck-stack,
-.home-feed .feed .post-card:not(:has(.deck)) {
+.home-feed .feed > .post-card {
   scroll-snap-align:start;
+  scroll-snap-stop:always;
+}
+.home-feed .feed > .post-card:has(> .deck) {
+  scroll-margin-top:calc(0px - (30px + env(safe-area-inset-bottom) - max(10px,env(safe-area-inset-bottom))));
+}
+.home-feed .feed > .post-card:first-child:has(> .deck) {
+  scroll-margin-top:calc(-78px - env(safe-area-inset-top));
 }
 .home-feed .feed:has(> .post-card:last-child) {
   padding-bottom:calc(84px + max(10px,env(safe-area-inset-bottom)));
