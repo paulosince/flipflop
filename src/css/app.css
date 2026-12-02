@@ -197,8 +197,8 @@ body{isolation:isolate}
 .deck-stack {display:grid}
 .feed .deck-stack .post-visual {grid-area:1/1;align-self:stretch;transform:translateY(calc(var(--depth,0)*2px)) rotate(calc(var(--depth,0)*1.7deg));user-select:none;-webkit-user-select:none}
 
-.feed .post-visual:has(.scene-image) {background:#171d19}
-.deck .flip-front .scene-image {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center 18%;background:#171d19}
+.feed .post-visual:has(.scene-image) {background:var(--scene-tone,var(--paper))}
+.deck .flip-front .scene-image {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center 18%;background:var(--scene-tone,var(--paper))}
 .feed .deck .flip-front:has(.scene-image) .visual-caption {position:relative;align-self:end;margin:0 7% 64px;color:white;text-shadow:0 1px 5px #000,0 1px 15px #000}
 
 /* Only the face being read participates in painting and focus. */
@@ -251,3 +251,8 @@ html {background:#51473f}
 .harbor-sound[aria-pressed=true]{background:#fff;color:#18373c}
 
 .feed .deck .post-visual .flip-back .flip-return {left:12px;right:auto;top:12px}
+
+.feed .deck .flip-front:has(.scene-image) {background:var(--scene-tone,var(--paper))}
+.feed .deck .flip-front:has(.scene-image) :is(.visual-caption,.visual-caption small,.visual-label) {
+  color:var(--scene-ink,white);text-shadow:0 1px 3px var(--scene-halo,#0008);
+}
