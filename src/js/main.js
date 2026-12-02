@@ -61,6 +61,7 @@ function updateSlide(id) {
 
 function applyView(state, animate = false) {
   document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === state.view));
+  document.body.classList.toggle('home-feed', state.view === 'home');
   const isSocialPlaceholder = ['friends', 'messages'].includes(state.view);
   document.querySelector('.stories-section').hidden = state.view !== 'flips';
   document.querySelector('.feed-section').hidden = isSocialPlaceholder;
@@ -212,6 +213,8 @@ document.body.prepend(ambient);
 let selectedArt;
 function syncAmbient() {
   const center = window.innerHeight / 2;
+  const progress = Math.min(1, Math.max(0, window.scrollY / (center * 0.8)));
+  feed.style.setProperty('--opening', String(1 - progress));
   let nearest = Infinity;
   let selected;
   for (const visual of feed.querySelectorAll('[data-post-visual]')) {
