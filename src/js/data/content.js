@@ -7,6 +7,62 @@ export const categories = [
 ];
 
 export const posts = [
+{
+  "id": "hangar-vazio",
+  "visual": "wald",
+  "kind": "ideas",
+  "creator": "Flip Flop",
+  "avatar": "f",
+  "avatarColor": "#9aacae",
+  "category": "Decisões",
+  "time": "Segunda Guerra Mundial",
+  "title": "O avião que faltava",
+  "caption": "Quem teve a chance de entrar na sua amostra?",
+  "tags": [
+    "#ViésDeSobrevivência"
+  ],
+  "turnLabel": "bastidores",
+  "reverseKicker": "Viés de sobrevivência",
+  "reverseTitle": "O que Wald realmente estudou?",
+  "reverseCopy": "Durante a Segunda Guerra Mundial, o estatístico Abraham Wald estudou o que os danos dos aviões sobreviventes permitiam inferir sobre os que se perderam. A visita ao hangar é uma cena imaginada para colocar você diante desse problema. Uma área intacta, sozinha, admite mais de uma explicação. A análise depende de hipóteses sobre os impactos e as chances de retorno.",
+  "readings": [
+    {
+      "title": "Mangel e Samaniego · O trabalho de Abraham Wald",
+      "url": "https://doi.org/10.1080/01621459.1984.10478038",
+      "note": "O artigo de 1984 reconstrói o problema, as hipóteses e os métodos que costumam desaparecer das versões populares."
+    }
+  ],
+  "slides": [
+    {
+      "title": "Antes de virar, escolha onde pôr a blindagem.",
+      "subtitle": "Imagine que estamos num hangar durante a Segunda Guerra. Os aviões voltaram cheios de furos. A blindagem pesa. Você tem de escolher o que proteger. Por onde começaria?",
+      "alt": "Aviões avariados chegam a um hangar.",
+      "label": "O avião que faltava",
+      "image": new URL("../../assets/wald-0.webp", import.meta.url).href
+    },
+    {
+      "title": "Dá vontade de apontar para os furos.",
+      "subtitle": "Você passa a mão pela chapa rasgada. No avião ao lado, encontra marcas parecidas. Já está quase convencido quando percebe um detalhe: aquele piloto conseguiu trazer o avião até você.",
+      "alt": "Uma mão percorre os furos na chapa de um avião.",
+      "label": "O avião que faltava",
+      "image": new URL("../../assets/wald-1.webp", import.meta.url).href
+    },
+    {
+      "title": "Olhe para a vaga vazia.",
+      "subtitle": "Era ali que estaria o avião que você mais precisava examinar. Se um impacto derrubava o aparelho, onde ficava a marca? Longe do hangar. Esse era o problema de Abraham Wald: até para deixar um furo na estatística, era preciso voltar.",
+      "alt": "Uma vaga vazia na pista ao anoitecer.",
+      "label": "O avião que faltava",
+      "image": new URL("../../assets/wald-2.webp", import.meta.url).href
+    },
+    {
+      "title": "De quem você nunca recebeu uma estrela?",
+      "subtitle": "Imagine que as avaliações do seu app só aparecem depois do cadastro. Cinco estrelas, uma atrás da outra. Mas quem desistiu na terceira tentativa de criar a senha jamais viu a pergunta. Antes de comemorar, com quem você gostaria de conversar?",
+      "alt": "Uma mulher lê avaliações de cinco estrelas.",
+      "label": "O avião que faltava",
+      "image": new URL("../../assets/wald-3.webp", import.meta.url).href
+    }
+  ]
+},
   {
     "id": "navio-de-teseu",
     "sound": "harbor",
