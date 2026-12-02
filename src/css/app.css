@@ -99,17 +99,6 @@ body{isolation:isolate}
 .mobile-nav-item>span:last-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 
 /* Capa editorial e passagem contínua para o feed. */
-.feed .post-card {
-  display:flex;
-  flex-direction:column;
-  min-height:70svh;
-}
-.feed .post-visual {
-  order:-1;
-  flex:1 0 auto;
-  height:auto;
-  min-height:32svh;
-}
 .feed .visual-caption {
   justify-self:start;
   width:min(78%, 11em);
@@ -135,16 +124,32 @@ body{isolation:isolate}
 .feed .sound-visual .visual-caption,.feed .sound-visual .visual-caption small {color:white;text-shadow:0 2px 12px #14182e99}
 .home-feed .topbar {position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;width:min(100%,680px);margin:auto;padding-inline:18px}
 .home-feed .topbar-brand {color:white;text-shadow:0 1px 5px #15182b}
-.home-feed .feed-section {padding-top:0}
-.home-feed .feed {--opening:1;overflow-anchor:none}
-.home-feed .post-card:first-child {
-  justify-self:center;
-  width:calc(100% + (100vw - 100%) * var(--opening));
-  border-width:0;
-  border-radius:calc(20px * (1 - var(--opening)));
-}
-.home-feed .post-card:first-child .post-visual {
-  min-height:max(32svh,calc(100svh * var(--opening)));
-}
 
-.feed {grid-template-columns:minmax(0,1fr)}
+.app-shell,.main-content {max-width:none;width:100%;padding:0}
+.feed-section,.feed {padding:0}
+.feed {display:block}
+.feed .post-card {
+  --surface-tone:#d6dda9;
+  position:relative;isolation:isolate;overflow:visible;min-height:100svh;
+  border:0;border-radius:0;box-shadow:none;animation:none;background:var(--surface-tone);
+}
+.feed .post-card:has(.quote-visual) {--surface-tone:#d7e7e6}
+.feed .post-card:has(.art-visual) {--surface-tone:#eed6c8}
+.feed .post-card:has(.sound-visual) {--surface-tone:#344966}
+.feed .post-visual {position:sticky;top:0;height:100svh}
+.feed .post-header,.feed .post-bottom,.feed .note-sheet {position:relative;z-index:1}
+.feed .post-header,.feed .post-bottom {
+  padding-inline:max(20px,calc((100% - 660px)/2));
+  background:var(--surface-tone);
+}
+.feed .post-header {margin-top:-16svh}
+.feed .post-header::before {
+  content:"";position:absolute;pointer-events:none;bottom:100%;inset-inline:0;height:15svh;
+  background:linear-gradient(transparent,var(--surface-tone));
+}
+.feed .post-bottom {padding-bottom:calc(84px + env(safe-area-inset-bottom));min-height:34svh}
+.feed .post-copy {font-size:16px;line-height:1.5}
+.feed .post-card:has(.sound-visual) :is(.post-author,.post-author span,.post-copy,.post-copy strong,.post-meta,.post-meta a,.post-menu,.action-button:not(.liked,.saved)) {color:#fff}
+.feed .flip-trigger,.feed .visual-label {bottom:30svh}
+.feed .visual-count {top:calc(70px + env(safe-area-inset-top));bottom:auto}
+.feed .flip-back .flip-trigger {top:18%;bottom:auto}
