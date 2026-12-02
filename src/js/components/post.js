@@ -17,7 +17,6 @@ export function renderPost(post, state) {
         <span class="visual-label" data-slide-label>${escapeHtml(slide.label)}</span>
         <span class="visual-count" data-slide-count>1 / ${post.slides.length}</span>
         <button class="flip-trigger" data-flip="${post.id}" aria-label="Flip: ver o outro lado do card">↻<span>${escapeHtml(post.turnLabel || 'flip')}</span></button>
-        ${post.slides.length > 1 ? `<button class="carousel-arrow prev" data-carousel="prev" data-id="${post.id}" aria-label="Slide anterior">‹</button><button class="carousel-arrow next" data-carousel="next" data-id="${post.id}" aria-label="Próximo slide">›</button>` : ''}
       </div>
       <div class="flip-face flip-back">
         <button class="flip-trigger flip-return" data-flip="${post.id}" aria-label="Voltar para a frente do card">↻<span>voltar</span></button>
@@ -25,13 +24,21 @@ export function renderPost(post, state) {
       </div>
     </div>
   </div>`;
+  const carousel = post.slides.length > 1;
+  const cover = carousel ? `<section class="deck" data-deck="${post.id}" aria-label="Carrossel">
+    <div class="deck-stack">
+      ${post.slides.slice(1).map((_, i) => `<div class="deck-layer ${post.visual}-visual" aria-hidden="true" style="--depth:${i + 1};z-index:${-i - 1}"></div>`).join('')}
+      ${visual}
+    </div>
+    <div class="deck-dots" aria-label="Páginas">${post.slides.map((_, i) => `<button data-page="${i}" aria-label="Página ${i + 1} de ${post.slides.length}"></button>`).join('')}</div>
+  </section>` : visual;
   const player = post.audioUrl ? `<div class="audio-player" data-audio-card="${post.id}">
     <button class="play-button" data-play="${post.id}" aria-label="Reproduzir ${escapeHtml(post.title)}">▶</button>
     <div class="audio-info"><div class="audio-title"><span>${escapeHtml(post.title)}</span><span data-duration="${post.id}">0:00 / ${duration(post.duration)}</span></div><div class="audio-track" data-seek="${post.id}" role="slider" aria-label="Posição da faixa" aria-valuemin="0" aria-valuemax="100" tabindex="0"><div class="audio-progress" data-progress="${post.id}"></div></div></div>
     <div class="audio-wave" aria-hidden="true">${[7,13,9,16,11,6,14,9,17,8,12].map((height) => `<i style="height:${height}px"></i>`).join('')}</div>
   </div>` : '';
   return `<article class="post-card" data-kind="${post.kind}" data-category="${escapeHtml(post.category)}" data-id="${post.id}">
-    ${visual}
+    ${cover}
     <header class="post-header"><div class="creator-avatar" style="background:${post.avatarColor}">${escapeHtml(post.avatar)}</div><div class="post-author"><strong>${escapeHtml(post.creator)}</strong><span>${escapeHtml(post.category)} · ${escapeHtml(post.time)}</span></div><button class="post-menu" aria-label="Mais opções">···</button></header>
     <div class="post-bottom"><div class="post-actions"><button class="action-button ${liked ? 'liked' : ''}" data-like="${post.id}" aria-label="${liked ? 'Descurtir' : 'Curtir'}">${liked ? '♥' : '♡'}</button><button class="action-button share-action" data-share="${post.id}" aria-label="Compartilhar">⌁</button><button class="action-button note-action" data-flop="${post.id}" aria-label="Abrir bloquinho de notas">↥<span>flop</span></button><button class="action-button save-action ${saved ? 'saved' : ''}" data-save="${post.id}" aria-label="${saved ? 'Remover dos guardados' : 'Guardar'}">${saved ? '▣' : '▱'}</button></div>
       <p class="post-copy"><strong>${escapeHtml(post.creator)}</strong> ${escapeHtml(post.caption)}</p><div class="post-meta">${post.tags.map(escapeHtml).join(' ')}${post.rights ? `<span class="dot-sep"></span><a href="${escapeHtml(post.source)}" target="_blank" rel="noreferrer">ⓘ direitos e fonte</a>` : ''}</div>${player}</div>

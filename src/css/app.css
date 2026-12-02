@@ -176,3 +176,20 @@ body{isolation:isolate}
 .feed .post-card:has(.cobra-visual) {--surface-tone:#18231f}
 .feed .cobra-visual .visual-caption {width:78%;margin-inline:11%;margin-bottom:33svh;font-size:clamp(29px,5.6vw,55px)}
 .feed .cobra-visual .visual-caption small {font:500 clamp(15px,2vw,19px)/1.35 system-ui}
+
+.feed .post-card:has(.deck) {background:transparent}
+.deck {padding:calc(78px + env(safe-area-inset-top)) 0 12px;overflow:clip}
+.deck-stack {position:relative;isolation:isolate;width:min(81vw,470px);margin:auto;touch-action:pan-y pinch-zoom}
+.deck-layer,.deck-stack .post-visual {border-radius:22px;box-shadow:0 4px 16px #0004}
+.deck-layer {position:absolute;inset:0;background:#494739 var(--poster,none) center/cover;transform:translateY(calc(var(--depth)*2px)) rotate(calc(var(--depth)*1.7deg));border:1px solid #fff5}
+.deck-layer[hidden]{display:none}
+.feed .deck-stack .post-visual {position:relative;height:clamp(330px,61svh,640px);transform:translateX(var(--drag,0px))}
+.feed .deck .visual-caption {width:86%;margin:0 7% 76px;font-size:clamp(24px,6vw,39px)}
+.feed .deck .flip-front {background:linear-gradient(0deg,#10130ff5 4%,#10130fba 47%,transparent 80%)}
+.feed .deck .flip-front :is(.flip-trigger,.visual-label) {bottom:16px}
+.deck-dots {display:flex;justify-content:center;margin-top:22px}
+.deck-dots button {width:26px;height:34px;display:grid;place-items:center;background:transparent}
+.deck-dots button::after {content:"";width:7px;height:7px;border-radius:50%;background:#ffffff70;box-shadow:0 0 1px #000}
+.deck-dots button[aria-current=true]::after {background:white;transform:scale(1.25)}
+.feed .deck + .post-header {margin-top:0}
+.feed .deck + .post-header::before {display:none}

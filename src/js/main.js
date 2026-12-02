@@ -56,6 +56,9 @@ function updateSlide(id) {
   const slide = post.slides[index];
   visual.querySelector('[data-slide-caption]').innerHTML = `${esc(slide.title)}<small>${esc(slide.subtitle)}</small>`;
   visual.querySelector('[data-slide-label]').textContent = slide.label;
+  const deck = visual.closest('[data-deck]');
+  deck?.querySelectorAll('[data-page]').forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+  deck?.querySelectorAll('.deck-layer').forEach((layer, i) => { layer.hidden = i >= post.slides.length - index - 1; });
   visual.querySelector('[data-slide-count]').textContent = `${index + 1} / ${post.slides.length}`;
 }
 
@@ -155,11 +158,10 @@ document.addEventListener('click', (event) => {
     showToast(wasSaved ? 'Removido dos guardados.' : 'Guardado para depois.');
   }
   if (target.matches('[data-like]')) toggleLiked(target.dataset.like);
-  if (target.matches('[data-carousel]')) {
-    const post = posts.find((item) => item.id === target.dataset.id);
-    const delta = target.dataset.carousel === 'next' ? 1 : -1;
-    slides.set(post.id, ((slides.get(post.id) || 0) + delta + post.slides.length) % post.slides.length);
-    updateSlide(post.id);
+  if (target.matches('[data-page]')) {
+    const id = target.closest('[data-deck]').dataset.deck;
+    slides.set(id, Number(target.dataset.page));
+    updateSlide(id);
   }
   if (target.matches('[data-play]')) togglePlayback(target.dataset.play);
   if (target.matches('[data-share]')) {
@@ -240,3 +242,30 @@ new MutationObserver(scheduleAmbient).observe(feed, {childList:true});
 window.addEventListener('scroll', scheduleAmbient, {passive:true});
 window.addEventListener('resize', scheduleAmbient);
 scheduleAmbient();
+
+let drag;
+feed.addEventListener('pointerdown', event => {
+  const stack = event.target.closest('.deck-stack');
+  if (!stack || !event.isPrimary || event.button !== 0 || event.target.closest('button,a,.flip-back')) return;
+  drag = { stack, id: event.pointerId, x: event.clientX, y: event.clientY };
+  stack.setPointerCapture(event.pointerId);
+});
+feed.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId) return;
+  const dx = event.clientX - drag.x;
+  if (Math.abs(dx) > Math.abs(event.clientY - drag.y)) drag.stack.style.setProperty('--drag', Math.max(-80, Math.min(80, dx)) + 'px');
+});
+function endDrag(event) {
+  if (drag?.id !== event.pointerId) return;
+  const {stack, x, y} = drag;
+  drag = null;
+  stack.style.removeProperty('--drag');
+  const dx = event.clientX - x;
+  if (event.type !== 'pointerup' || Math.abs(dx) < 30 || Math.abs(dx) <= Math.abs(event.clientY - y)) return;
+  const id = stack.closest('[data-deck]').dataset.deck;
+  const count = stack.parentElement.querySelectorAll('[data-page]').length;
+  slides.set(id, Math.max(0, Math.min(count - 1, (slides.get(id) || 0) - Math.sign(dx))));
+  updateSlide(id);
+}
+feed.addEventListener('pointerup', endDrag);
+feed.addEventListener('pointercancel', endDrag);
