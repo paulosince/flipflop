@@ -305,3 +305,7 @@ function endDrag(event) {
 }
 feed.addEventListener('pointerup', endDrag);
 feed.addEventListener('pointercancel', endDrag);
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js').catch(console.error);
+}

@@ -213,20 +213,7 @@ body{isolation:isolate}
 .marx-visual .flip-back p {color:#fff0da}
 
 .feed .deck .flip-front:has(.scene-image) .visual-caption {
-  box-sizing:border-box;
-  width:94%;
-  max-width:none;
-  margin:0 3% 54px;
-  padding:12px 4%;
-  border-radius:16px;
-  background:rgba(16,21,18,.84);
-  color:white;
-  text-shadow:none;
-}
-@supports ((-webkit-backdrop-filter:blur(16px)) or (backdrop-filter:blur(16px))) {
-  .feed .deck .flip-front:has(.scene-image) .visual-caption {
-    background:rgba(16,21,18,.66);
-    -webkit-backdrop-filter:blur(16px);
-    backdrop-filter:blur(16px);
-  }
+  box-sizing:border-box;width:100%;max-width:none;margin:0;bottom:54px;
+  padding:12px 7%;border-radius:0;background:transparent;color:white;text-shadow:none;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
 }
