@@ -30,9 +30,9 @@ export function renderPost(post, state) {
   }).join('');
   const reactionIcon = direction => direction === 1
     ? '<svg class="reaction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>'
-    : '<svg class="reaction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21a4 4 0 0 1-.9-7.9 3.5 3.5 0 0 1 3-5.2h.9C8.5 5.5 11 4 11 2.5c3.4.7 5.5 3 4.8 5.4h.6a3.5 3.5 0 0 1 3 5.2 4 4 0 0 1-.9 7.9Z"/><path d="M8.5 14h.1m6.8 0h.1M10 17.4q2 1.6 4 0"/></svg>';
+    : '<svg class="reaction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21a4 4 0 0 1-.9-7.9 3.5 3.5 0 0 1 3-5.2h.9C8.5 5.5 11 4 11 2.5c3.4.7 5.5 3 4.8 5.4h.6a3.5 3.5 0 0 1 3 5.2 4 4 0 0 1-.9 7.9Z"/></svg>';
   const voteButton = (direction, label) => `<button type="button" data-post="${post.id}" data-vote="${direction}" aria-label="Dar ${label}">${reactionIcon(direction)}<span class="reaction-count" data-total></span></button>`;
-  const share = `<button class="card-share" data-share="${post.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H4.5v12h15V9H16"/></svg></button>`;
+  const share = `<button class="card-share" data-share="${post.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>`;
   const progress = post.slides.length > 1 ? `<div class="story-controls"><div class="story-bars" aria-label="Páginas">${post.slides.map((_, page) => `<button data-page="${page}" aria-label="Página ${page+1} de ${post.slides.length}"><i style="--fill:0"></i></button>`).join('')}</div><button class="story-pause" data-story-pause aria-label="Pausar avanço automático">Ⅱ</button></div>` : '';
   const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual" data-post-visual="${post.id}" data-index="${i}">
     <div class="flip-inner">
