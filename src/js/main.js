@@ -53,42 +53,7 @@ function paintFeed(state) {
   syncPlayer();
   if (currentAudioId && !feed.querySelector('[data-id="' + currentAudioId + '"]')) audio.pause();
 }
-function colorScene(image) {
-  const card = image.closest('.post-visual');
-  if (!card || !image.naturalWidth) return;
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 32;
-  const ctx = canvas.getContext('2d');
-  ctx.drawImage(image, 0, 0, 32, 32);
-  let pixels;
-  try { pixels = ctx.getImageData(0, 0, 32, 32).data; } catch { return; }
-  const bins = new Map();
-  for (let i = 0; i < pixels.length; i += 4) {
-    const [r,g,b,a] = pixels.subarray(i,i+4);
-    if (a < 128) continue;
-    const key = (r >> 5) * 64 + (g >> 5) * 8 + (b >> 5);
-    const bin = bins.get(key) || {weight:0,count:0,r:0,g:0,b:0};
-    const chroma = Math.max(r,g,b) - Math.min(r,g,b);
-    bin.weight += .25 + chroma / 64;
-    bin.count++; bin.r += r; bin.g += g; bin.b += b;
-    bins.set(key,bin);
-  }
-  const tone = [...bins.values()].sort((a,b) => b.weight - a.weight)[0];
-  if (!tone) return;
-  const rgb = [tone.r,tone.g,tone.b].map(v => Math.round(v / tone.count));
-  card.style.setProperty('--scene-tone','rgb(' + rgb.join(',') + ')');
-  const brightness = .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
-  if (brightness >= 175) {
-    card.style.setProperty('--reading-panel', 'color-mix(in srgb,var(--scene-tone) 42%,#fff8eb)');
-    card.style.setProperty('--reading-ink', '#232d36');
-  }
-
-}
 function bindSlidePositions() {
-  feed.querySelectorAll('.deck .scene-image').forEach(image => {
-    if (image.complete) colorScene(image);
-    else image.addEventListener('load', () => colorScene(image), {once:true});
-  });
   feed.querySelectorAll('[data-deck]').forEach(deck => arrangeDeck(deck, slides.get(deck.dataset.deck) || 0));
 }
 function arrangeDeck(deck, index, direction = 1) {

@@ -30,7 +30,7 @@ export function renderPost(post, state) {
   }).join('');
   const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual" data-post-visual="${post.id}" data-index="${i}">
     <div class="flip-inner">
-      <div class="flip-face flip-front">${slide.image ? `<img loading="lazy" decoding="async" class="scene-image" src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.alt)}">` : ''}
+      <div class="flip-face flip-front">${slide.image ? `<img class="scene-bleed" aria-hidden="true" alt="" loading="lazy" decoding="async" src="${escapeHtml(slide.image)}"><div class="scene-window"><img loading="lazy" decoding="async" class="scene-image" src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.alt)}"></div>` : ''}
         ${slide.image ? '' : '<div class="visual-grain"></div><div class="orb-ring"></div><div class="orb-ring ring-two"></div><div class="visual-orb"></div>'}
         <div class="visual-caption" data-slide-caption><div class="topic-chips" aria-label="Temas">${themes}</div>${escapeHtml(slide.title)}<small>${escapeHtml(slide.subtitle)}</small></div>
         <button class="card-sound" data-play="${post.id}" aria-label="Tocar ${escapeHtml(post.trackName)}" aria-pressed="false"><span aria-hidden="true">♫</span> <span class="sound-state">Ouvir</span></button>

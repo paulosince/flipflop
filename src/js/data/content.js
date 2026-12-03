@@ -18,25 +18,36 @@ const archive = [
     format: 'noticia',
     category: 'Política',
     tags: ['#politica', '#direitos-das-mulheres', '#afeganistao'],
-    title: 'Nome da paciente: “esposa do engenheiro”.',
-    caption: 'Em Balkh, a profissão do marido entrou na receita. O nome da paciente ficou de fora.',
+    title: 'O sol é o mesmo para os três.',
+    caption: 'Um homem se refresca no mar com uma criança no colo. A poucos passos, sob o mesmo sol, uma mulher está na areia, coberta de preto até os pés. Se ela quiser entrar na água também, quem tem o direito de impedi-la?',
     turnLabel: 'fontes',
-    themes: ['Política', 'Saúde', 'Direitos humanos'],
+    themes: ['Política', 'Direitos humanos', 'Literatura'],
     sourceInfo: {
-      work: 'Women’s Names Being Erased From Medical Records In Northern Afghanistan',
-      author: 'Afghanistan International · 1º de dezembro de 2026',
-      url: 'https://www.afintl.com/en/202612013091',
-      cover: new URL('../../assets/afintl.svg', import.meta.url).href,
-      excerpt: '“Name: The engineer’s wife”. Na legenda da receita: “Nome: esposa do engenheiro”.',
-      about: 'A reportagem publicou a receita e ouviu seis profissionais de saúde sobre a retirada de nomes de mulheres em hospitais de Balkh. A aplicação variava entre os hospitais. O Ministério da Saúde do Talibã negou a prática.',
-      focus: 'O campo “nome” parece uma formalidade até que alguém decide quem tem direito a preenchê-lo. Nesse documento, a mulher só aparece pelo vínculo com um homem.',
-      credit: 'A foto da praia é uma referência visual enviada à redação. A captura menciona @souaudaz_, tudoeele e hiatoculto. O local, a autoria e a relação entre as pessoas da foto não foram confirmados. A reportagem documenta a receita em Balkh.'
+      work: 'Afghanistan Gender Index 2024',
+      author: 'ONU Mulheres · publicado em 2025',
+      url: 'https://knowledge.unwomen.org/sites/default/files/2025-06/gender-index-2024-afghanistan-en.pdf#page=10',
+      cover: new URL('../../assets/afghanistan-index.jpg', import.meta.url).href,
+      excerpt: '“Women are prohibited from entering public baths, public parks, gyms, sports clubs and amusement parks.”',
+      excerptCredit: 'Cronologia de novembro de 2022, p. 10. O relatório registra a proibição de entrada de mulheres em banhos públicos, parques e espaços de esporte e lazer.',
+      about: 'O relatório acompanha as restrições impostas pelo Talibã desde 2021. A cronologia registra a imposição de regras de vestimenta e a exclusão das mulheres de lugares onde outras pessoas continuam livres para ir.',
+      focus: 'A cena da praia levanta uma pergunta sobre escolha. No Afeganistão, uma mulher que quer passear num parque encontra uma resposta que o governo já deu por ela. Em Gilead, Margaret Atwood nos faz sentir essa perda de liberdade por dentro, pelos olhos de Offred.',
+      credit: 'Foto de abertura enviada à redação. A captura menciona @souaudaz_, tudoeele e hiatoculto. Local, parentesco e circunstâncias da cena não foram confirmados. Capa do romance: Editora Rocco.'
     },
+    readings: [{
+      title: 'Margaret Atwood · O conto da aia',
+      url: 'https://rocco.com.br/produto/o-conto-da-aia/',
+      note: 'No romance, Offred é obrigada a servir numa casa de Gilead. A roupa vermelha das aias torna visível a função que o regime impôs a elas.'
+    }],
     slides: [{
-      title: 'Ela foi ao médico. Quem entrou na receita foi o marido.',
-      subtitle: 'Em Balkh, no Afeganistão, uma paciente foi identificada como “esposa do engenheiro”. Havia espaço até para a profissão dele.',
-      alt: 'Na praia, uma mulher está de costas na areia. Mais adiante, um adulto segura uma criança dentro do mar.',
+      title: 'O sol é o mesmo para os três.',
+      subtitle: 'Um homem se refresca no mar com uma criança no colo. A poucos passos, uma mulher está na areia, coberta de preto até os pés. Se ela quiser entrar na água também, quem tem o direito de impedi-la?',
+      alt: 'Uma mulher de preto está de costas na areia. À sua frente, um homem segura uma criança no mar.',
       image: new URL('../../assets/praia-referencia.webp', import.meta.url).href
+    }, {
+      title: 'O que estamos fazendo com as mulheres no mundo?',
+      subtitle: 'Em O conto da aia, Offred veste vermelho porque Gilead decidiu para que serve o corpo dela. No Afeganistão, o Talibã dita como uma mulher deve se cobrir para sair de casa. E mesmo vestida como mandam, ela pode chegar à entrada de um parque e ser barrada por ser mulher.',
+      alt: 'Capa da edição brasileira de O conto da aia, de Margaret Atwood, publicada pela Rocco.',
+      image: new URL('../../assets/aia-capa.webp', import.meta.url).href
     }]
   },
   ...bookPosts.slice().reverse(),

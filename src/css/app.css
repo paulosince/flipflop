@@ -314,15 +314,15 @@ html:has(.home-feed){scroll-behavior:auto}
   grid-area:2/1;position:static;align-self:stretch;margin:0;
 }
 
-/* A cor da foto acompanha a leitura. O painel sólido garante contraste em toda a legenda. */
+/* Foto e legenda compartilham o fundo do card. */
 html {background:#f4ebe2}
-.ambient {opacity:.66}
+.ambient {opacity:.9;filter:blur(max(90px,13vmax))}
 .topbar,.home-feed .topbar {background:#fff8efa8;color:#292737}
 .home-feed .header-account,.home-feed .topbar-brand {color:#292737}
 .home-feed .header-account {border-color:#514b55}
 .feed .deck .flip-front:has(.scene-image) {
-  --panel:color-mix(in srgb,var(--scene-tone,#536d72) 42%,#172d37);
-  display:grid;grid-template: minmax(0,1fr) auto 52px / minmax(0,1fr);background:var(--panel);
+  isolation:isolate;
+  display:grid;grid-template: minmax(0,1fr) auto 52px / minmax(0,1fr);background:#303033;
 }
 .feed .deck .post-visual.show-back .flip-front {display:none}
 .feed .deck .flip-front:has(.scene-image) .scene-image {
@@ -337,7 +337,7 @@ html {background:#f4ebe2}
 .feed .deck .flip-front:has(.scene-image) .visual-caption small {
   font:450 clamp(16px,3.8vw,18px)/1.38 system-ui,sans-serif;margin-top:8px;letter-spacing:0
 }
-.feed .news-post .deck .flip-front:has(.scene-image) .scene-image {object-fit:contain;background:#e6d7c2}
+
 .topic-chips {display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}
 .topic-chips span {display:inline-block;border-radius:999px;padding:3px 8px;font:650 12px/1.2 system-ui,sans-serif;letter-spacing:0;color:hsl(var(--tag-hue) 46% 20%);background:hsl(var(--tag-hue) 68% 86%)}
 .card-sound,.feed .deck .flip-front .flip-trigger {
@@ -360,9 +360,16 @@ html {background:#f4ebe2}
 .feed .deck .flip-back-copy .source-credit {font-size:14px;color:#505557}
 .feed .deck .flip-back-copy a {color:#255361}
 
-.feed .deck .edition-visual .flip-front:has(.scene-image) .scene-image {object-fit:contain;background:color-mix(in srgb,var(--scene-tone,#988e80) 36%,#fbf5e9)}
-.feed .deck .flip-front:has(.scene-image) {background:var(--reading-panel,var(--panel))}
-.feed .deck .flip-front:has(.scene-image) :is(.visual-caption,.visual-caption small) {color:var(--reading-ink,white)}
-.feed .deck .flip-front :is(.flip-trigger,.card-sound) {color:var(--reading-ink,white);background:transparent;border-color:currentColor}
+.scene-bleed {position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(28px);z-index:-2;pointer-events:none}
+.scene-window {grid-area:1/1;align-self:stretch;justify-self:stretch;position:relative;overflow:hidden;min-height:0}
+.feed .deck .flip-front:has(.scene-image) .scene-window .scene-image {
+  position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:transparent
+}
+.feed .deck .flip-front:has(.scene-image)::after {
+  content:"";grid-area:2/1/4/2;align-self:stretch;justify-self:stretch;position:relative;z-index:-1;
+  background:rgba(15,14,19,.66);pointer-events:none
+}
+.feed .deck .flip-front:has(.scene-image) .visual-caption {background:transparent}
+.feed .deck .flip-front :is(.flip-trigger,.card-sound) {color:white;background:transparent;border-color:currentColor}
 
 .flip-back-copy blockquote cite {display:block;margin-top:6px;color:#4a585b;font:500 13px/1.4 system-ui}
