@@ -70,3 +70,23 @@ body.immersive-feed .story-bars [data-story-more] {display:none}
   flex:0 0 34px;min-width:34px;display:grid;place-items:center;color:white;
   font:750 21px/.8 system-ui;letter-spacing:2px;text-shadow:0 1px 4px #000;
 }
+
+
+/* Art already contains all copy. Size the card to the artwork, not over it. */
+.feed .post-card[data-id="a-historia-de-laila"] .deck-stack > .post-visual {
+  height:auto;min-height:0;aspect-ratio:1290 / 1606;
+}
+.feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image)::after {display:none}
+.feed .post-card[data-id="a-historia-de-laila"] .flip-front .reaction-strip.card-social {
+  inset:auto 12px 5px auto;display:flex;flex-direction:row;gap:3px;width:auto;padding:0;
+}
+.feed .post-card[data-id="a-historia-de-laila"] .flip-front .reaction-strip.card-social button {width:34px}
+
+.magazine-transcribed .magazine-passage {padding:0}
+.magazine-transcribed .magazine-passage + .magazine-passage {margin-top:25px}
+.magazine-transcribed .magazine-passage .magazine-copy p:last-child {margin-bottom:0}
+.magazine-transcribed .magazine-title {padding-bottom:20px}
+.magazine-extracted-photo {position:relative;overflow:hidden;margin:0 0 19px;background:#e0d9cb}
+.magazine-extracted-photo img {
+  position:absolute;max-width:none;height:auto;display:block;
+}

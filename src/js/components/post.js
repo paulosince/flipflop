@@ -16,8 +16,8 @@ export function renderPost(post, state) {
     <div class="source-heading"><a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer"><img loading="lazy" class="source-cover" src="${escapeHtml(source.cover)}" alt="Fonte: ${escapeHtml(source.work)}"></a>
     <div><p>${escapeHtml(source.author)}</p><h3>${escapeHtml(source.work)}</h3></div></div>
     ${source.excerpt ? `<h4>Trecho da fonte</h4><blockquote>${escapeHtml(source.excerpt)}${source.excerptCredit ? `<cite>${escapeHtml(source.excerptCredit)}</cite>` : ''}</blockquote>` : ''}
-    <h4>${sourceTitle}</h4><p>${escapeHtml(source.about)}</p>
-    <h4>Neste post</h4><p>${escapeHtml(source.focus)}</p>
+    ${source.about ? `<h4>${sourceTitle}</h4><p>${escapeHtml(source.about)}</p>` : ''}
+    ${source.focus ? `<h4>Neste post</h4><p>${escapeHtml(source.focus)}</p>` : ''}
     <a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">Consultar a fonte ↗</a>
     ${source.videoUrl ? `<p><a href="${escapeHtml(source.videoUrl)}" target="_blank" rel="noreferrer">Ver a filmagem original ↗</a></p>` : ''}
     ${related.length ? `<h4>Outras referências</h4>${related.map(item => `<p><a href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">${escapeHtml(item.title)}</a><br>${escapeHtml(item.note)}</p>`).join('')}` : ''}
@@ -41,7 +41,7 @@ export function renderPost(post, state) {
     <div class="flip-inner">
       <div class="flip-face flip-front">${slide.image ? `<div class="scene-window" tabindex="0" role="button" aria-label="Abrir post em tela cheia"><img draggable="false" loading="lazy" decoding="async" class="scene-image" src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.alt)}"></div>` : ''}
         ${slide.image ? '' : '<div class="visual-grain"></div><div class="orb-ring"></div><div class="orb-ring ring-two"></div><div class="visual-orb"></div>'}
-        <div class="visual-caption" data-slide-caption><div class="slide-title">${escapeHtml(slide.title)}</div><div class="topic-chips" aria-label="Temas">${themes}</div><small class="slide-subtitle" id="caption-${escapeHtml(post.id)}-${i}">${escapeHtml(slide.subtitle)}${slide.moreText ? `<span class="slide-more-text" hidden>\n\n${escapeHtml(slide.moreText)}</span>` : ''}</small><button type="button" class="caption-more" data-caption-more aria-expanded="false" aria-controls="caption-${escapeHtml(post.id)}-${i}">mais</button></div>
+        ${post.imageOnly ? '' : `<div class="visual-caption" data-slide-caption><div class="slide-title">${escapeHtml(slide.title)}</div><div class="topic-chips" aria-label="Temas">${themes}</div><small class="slide-subtitle" id="caption-${escapeHtml(post.id)}-${i}">${escapeHtml(slide.subtitle)}${slide.moreText ? `<span class="slide-more-text" hidden>\n\n${escapeHtml(slide.moreText)}</span>` : ''}</small><button type="button" class="caption-more" data-caption-more aria-expanded="false" aria-controls="caption-${escapeHtml(post.id)}-${i}">mais</button></div>`}
         <button class="card-sound" data-play="${post.id}" aria-label="Tocar ${escapeHtml(post.trackName)}" aria-pressed="false"><span aria-hidden="true">♫</span> <span class="sound-state">Ouvir</span></button>
         <div class="reaction-strip card-social" aria-label="Reações e compartilhamento">${voteButton(1,'Flip')}${voteButton(-1,'Flop')}${comments}${share}</div>
         <span class="visual-count" data-slide-count>${i + 1} / ${post.slides.length}</span>

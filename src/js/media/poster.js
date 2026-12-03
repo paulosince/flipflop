@@ -1,5 +1,11 @@
 export async function makePoster(post, index) {
   const slide = post.slides[index];
+  if(post.imageOnly){
+    const response=await fetch(slide.image);
+    if(!response.ok)throw new Error('Imagem indisponível');
+    const original=await response.blob();
+    return new File([original],post.id+'-'+(index+1)+'.jpeg',{type:original.type||'image/jpeg'});
+  }
   const img = new Image(); img.src = slide.image;
   await img.decode();
   const canvas = document.createElement('canvas');

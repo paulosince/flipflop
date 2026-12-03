@@ -1,6 +1,15 @@
 const esc = (value = '') => String(value).replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const figure = (src,alt,lazy=false) => `<figure class="magazine-cover${lazy?' magazine-interlude':''}"><img src="${esc(src)}" alt="${esc(alt)}"${lazy?' loading="lazy"':''}><figcaption>Imagem ilustrativa do carrossel.</figcaption></figure>`;
 
+function transcribedPhoto({image,alt,width,height,x,y,w,h},lazy){
+  const imageWidth=100*width/w;
+  const left=-100*x/w;
+  const top=-100*y/h;
+  return `<figure class="magazine-extracted-photo" style="aspect-ratio:${w}/${h}">
+    <img src="${esc(image)}" alt="${esc(alt)}" width="${width}" height="${height}" style="width:${imageWidth}%;left:${left}%;top:${top}%;" decoding="async"${lazy?' loading="lazy"':''}>
+  </figure>`;
+}
+
 export function createMagazineReader(onNext){
   const dialog=document.createElement('dialog');
   dialog.className='magazine-reader';
@@ -45,25 +54,36 @@ export function createMagazineReader(onNext){
       if(dialog.open)return false;
       origin=article;
       returnFocus=document.activeElement;
-      const byline=mag.source?`<a href="${esc(mag.source)}" target="_blank" rel="noreferrer">${esc(mag.outlet)}</a>`:esc(mag.outlet);
-      scroll.innerHTML=`<article class="magazine-story">
-        <header class="magazine-title">
-          <p class="magazine-kicker">${mag.topics.map(esc).join(' <b>·</b> ')}</p>
-          <h1 id="magazine-title">${esc(mag.title)}</h1><p class="magazine-deck">${esc(mag.lead)}</p>
-          <p class="magazine-credit">RELATO PUBLICADO NO ${byline} <b>·</b> ${esc(mag.date)}</p>
-        </header>
-        ${mag.cover?figure(mag.cover,mag.coverAlt):''}
-        <div class="magazine-copy">
-          ${mag.passages.map((part,i)=>`<section class="magazine-passage" data-story-page="${i+1}">
-            ${part.heading?`<h2>${esc(part.heading)}</h2>`:''}
-            <p${i===0?' class="magazine-lead"':''}>${esc(part.text)}</p>
-            ${part.image?figure(part.image,part.alt,true):''}
-            ${part.url?`<a class="magazine-inline-source" href="${esc(part.url)}" target="_blank" rel="noreferrer">${esc(part.label)} ↗</a>`:''}
+      if(Array.isArray(mag.transcribedPages)){
+        scroll.innerHTML=`<article class="magazine-story magazine-transcribed">
+          ${mag.transcribedPages.map(({paragraphs,photo},i)=>`<section class="magazine-passage" data-story-page="${i+1}">
+            ${i===0?`<header class="magazine-title"><h1 id="magazine-title">${esc(paragraphs[0])}</h1></header>`:''}
+            ${photo?transcribedPhoto(photo,i!==(fromPage??0)):''}
+            <div class="magazine-copy">${paragraphs.slice(i===0?1:0).map((line,j)=>`<p${i===0&&j===0?' class="magazine-lead"':''}>${esc(line)}</p>`).join('')}</div>
           </section>`).join('')}
-          ${mag.source?`<a class="magazine-source" href="${esc(mag.source)}" target="_blank" rel="noreferrer"><span>FONTE ORIGINAL</span><strong>${esc(mag.sourceLabel)} ↗</strong></a>`:''}
-        </div>
-        ${article.nextElementSibling?.matches('.post-card')?`<footer class="magazine-footer"><button type="button" data-magazine-next>Próximo post <span>↓</span></button></footer>`:''}
-      </article>`;
+          ${article.nextElementSibling?.matches('.post-card')?`<footer class="magazine-footer"><button type="button" data-magazine-next>Próximo post <span>↓</span></button></footer>`:''}
+        </article>`;
+      }else{
+        const byline=mag.source?`<a href="${esc(mag.source)}" target="_blank" rel="noreferrer">${esc(mag.outlet)}</a>`:esc(mag.outlet);
+        scroll.innerHTML=`<article class="magazine-story">
+          <header class="magazine-title">
+            <p class="magazine-kicker">${mag.topics.map(esc).join(' <b>·</b> ')}</p>
+            <h1 id="magazine-title">${esc(mag.title)}</h1><p class="magazine-deck">${esc(mag.lead)}</p>
+            <p class="magazine-credit">RELATO PUBLICADO NO ${byline} <b>·</b> ${esc(mag.date)}</p>
+          </header>
+          ${mag.cover?figure(mag.cover,mag.coverAlt):''}
+          <div class="magazine-copy">
+            ${mag.passages.map((part,i)=>`<section class="magazine-passage" data-story-page="${i+1}">
+              ${part.heading?`<h2>${esc(part.heading)}</h2>`:''}
+              <p${i===0?' class="magazine-lead"':''}>${esc(part.text)}</p>
+              ${part.image?figure(part.image,part.alt,true):''}
+              ${part.url?`<a class="magazine-inline-source" href="${esc(part.url)}" target="_blank" rel="noreferrer">${esc(part.label)} ↗</a>`:''}
+            </section>`).join('')}
+            ${mag.source?`<a class="magazine-source" href="${esc(mag.source)}" target="_blank" rel="noreferrer"><span>FONTE ORIGINAL</span><strong>${esc(mag.sourceLabel)} ↗</strong></a>`:''}
+          </div>
+          ${article.nextElementSibling?.matches('.post-card')?`<footer class="magazine-footer"><button type="button" data-magazine-next>Próximo post <span>↓</span></button></footer>`:''}
+        </article>`;
+      }
       history.pushState({...history.state,flipFlopMagazine:true},'',location.href);
       dialog.showModal();
       const start=fromPage==null?null:scroll.querySelector('[data-story-page="'+(fromPage+1)+'"]');
