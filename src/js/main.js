@@ -162,6 +162,16 @@ function arrangeDeck(deck, index, direction = 1) {
 
 function applyView(state, animate = false) {
   document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === state.view));
+  const nav = document.querySelector('.mobile-nav');
+  const tabs = [...nav.querySelectorAll('[data-view]')];
+  const selected = tabs.findIndex(tab => tab.dataset.view === state.view);
+  nav.style.setProperty('--tab-count',tabs.length);
+  nav.toggleAttribute('data-no-selection',selected < 0);
+  if (selected >= 0) nav.style.setProperty('--selected-tab',selected);
+  tabs.forEach((tab,index) => {
+    if (index === selected) tab.setAttribute('aria-current','page');
+    else tab.removeAttribute('aria-current');
+  });
   document.body.classList.toggle('home-feed', state.view === 'home');
   const isSocialPlaceholder = ['friends', 'messages'].includes(state.view);
   document.querySelector('.feed-section').hidden = isSocialPlaceholder;
