@@ -38,8 +38,8 @@ const selections = [
     "book": "O capital",
     "category": "Política",
     "concept": "Mercadoria",
-    "title": "Quem fez a sua mesa de jantar?",
-    "caption": "Você sabe quanto pagou. Talvez saiba até o nome da madeira. O nome de quem a fez desapareceu no caminho. No primeiro capítulo de O capital, Marx pergunta como relações entre pessoas acabam aparecendo como relações entre mercadorias. Quem precisou trabalhar para que você pudesse chamar essa mesa de sua?",
+    "title": "Quem decidiu quanto vale esta mesa?",
+    "caption": "Na loja há duas mesas quase idênticas. Uma etiqueta diz R$ 600. A outra, R$ 900. Você passa a mão na madeira, vira as duas, olha por baixo. Onde, exatamente, estão os trezentos reais?",
     "tags": [
       "#politica",
       "#mercadoria",
@@ -47,24 +47,25 @@ const selections = [
     ],
     "pages": [
       {
-        "title": "Quem fez a sua mesa de jantar?",
-        "subtitle": "Ela chegou com etiqueta, preço e instruções de montagem. Você sabe até qual produto passar para a madeira durar. Quem cortou aquela madeira?",
+        "title": "Quem decidiu quanto vale esta mesa?",
+        "subtitle": "Na loja há duas mesas quase idênticas. Uma etiqueta diz R$ 600. A outra, R$ 900. Você passa a mão na madeira, vira as duas, olha por baixo. Onde, exatamente, estão os trezentos reais?",
         "alt": "mesa de madeira",
         "art": "02"
       },
       {
-        "title": "Tente seguir o caminho de volta.",
-        "subtitle": "Da sua sala, volte à loja. Da loja à oficina. Ali aparecem mãos, máquinas, jornada de trabalho. Todas essas pessoas já estavam ligadas a você quando você passou o cartão.",
+        "title": "Agora entre na oficina.",
+        "subtitle": "O marceneiro levou dois dias para fazer a primeira. Se a fábrica ao lado começa a produzir uma parecida em duas horas, ele sente a mudança mesmo sem nunca ter posto os pés lá. O comprador compara os preços. É assim que a oficina descobre com quem está competindo.",
         "alt": "Marceneiro lixa a madeira",
         "art": "02-1"
       },
       {
-        "title": "Na vitrine, só a mesa tinha nome.",
-        "subtitle": "Marx chamou atenção para esse truque das mercadorias. Relações entre pessoas ganham a aparência de relações entre coisas. O que mais estava incluído naquele preço e ficou invisível na etiqueta?",
+        "title": "Uma mesa parece estar dizendo à outra quanto ela vale.",
+        "subtitle": "Marx se interessa por essa aparência. Gente que nunca se encontrou acaba organizando o tempo de trabalho uns dos outros por meio das mercadorias que troca. Agora volte à etiqueta. Quanta gente precisou entrar em relação para que aparecesse ali um único número?",
         "alt": "Trabalhadores transportam uma mesa",
         "art": "02-2"
       }
-    ]
+    ],
+    "background": "Exemplo imaginado a partir da seção sobre o fetichismo da mercadoria no primeiro capítulo de O capital. Os preços ilustram a situação e não expressam uma conversão direta de horas em reais."
   },
   {
     "id": "charles-darwin-selecao-natural",
@@ -72,28 +73,28 @@ const selections = [
     "book": "A origem das espécies",
     "category": "Ciência",
     "concept": "Seleção natural",
-    "title": "Nenhuma mariposa escolheu a cor das asas.",
-    "caption": "Imagine um tronco onde os pássaros enxergam melhor as mariposas claras. Se a cor é herdável e as escuras deixam mais descendentes, a população pode escurecer ao longo das gerações. O resultado parece planejado. Em que momento alguém precisou fazer um plano?",
+    "title": "Antes de ler, procure as mariposas no tronco.",
+    "caption": "Qual delas você encontrou primeiro? Guarde por um instante o lugar em que seu olhar parou.",
     "tags": [
       "#ciencia",
       "#selecao-natural"
     ],
     "pages": [
       {
-        "title": "Nenhuma mariposa escolheu a cor das asas.",
-        "subtitle": "Num tronco escuro pousam duas mariposas. Uma clara, outra escura. Para o pássaro que passa, só uma delas parece acender uma luz.",
+        "title": "Antes de ler, procure as mariposas no tronco.",
+        "subtitle": "Qual delas você encontrou primeiro? Guarde por um instante o lugar em que seu olhar parou.",
         "alt": "mariposas em tronco",
         "art": "03"
       },
       {
-        "title": "O pássaro decide o almoço. Só isso.",
-        "subtitle": "Mas suponha que as mais discretas sobrevivam e deixem mais filhotes. Se os filhotes herdarem a cor, o pássaro de amanhã encontrará uma população um pouco diferente.",
-        "alt": "Mariposas pousadas na casca",
-        "art": "03-1"
+        "art": "r32",
+        "alt": "Pássaro diante de um tronco com mariposa camuflada",
+        "title": "Imagine que o seu olhar fosse o de um pássaro com fome.",
+        "subtitle": "A mariposa mais fácil de enxergar corre mais risco de virar almoço. Se as que escapam deixam mais filhotes, e se os filhotes tendem a herdar a cor dos pais, uma diferença pequena vai se acumulando."
       },
       {
-        "title": "O bosque parece ter feito um projeto.",
-        "subtitle": "A seleção natural de Darwin explica como uma população pode mudar de geração em geração. Nenhuma mariposa precisou prever a chegada de um único pássaro.",
+        "title": "Volte a esse bosque muitas gerações depois.",
+        "subtitle": "Talvez agora predominem as asas que você demorou a encontrar. Parece que alguém escolheu a cor certa para aquele tronco. Para chegar a esse resultado, bastaram diferenças herdáveis e muitos almoços.",
         "alt": "Mariposas sobre o tronco",
         "art": "03-2"
       }
@@ -102,33 +103,47 @@ const selections = [
   {
     "id": "epicteto-controle",
     "author": "Epicteto",
-    "book": "Manual",
+    "book": "Diatribes",
     "category": "Filosofia de vida",
     "concept": "Controle",
-    "title": "Seu nome ficou fora da lista.",
-    "caption": "Você ensaiou para a entrevista. A resposta foi um e-mail de duas linhas. Epicteto começa o Manual separando o que depende de nós do que depende de outros. A pergunta para amanhã é concreta: que parte da entrevista ainda pode ensinar algo, agora que a decisão já não está na sua mão?",
+    "title": "O imperador mandou um senador ficar em casa.",
+    "caption": "Epicteto conta que Vespasiano deu essa ordem a Helvídio Prisco. Na resposta do senador havia uma distinção perigosa. O imperador podia tirar-lhe o cargo. Enquanto ele fosse senador, porém, seu lugar era no Senado.",
     "tags": [
       "#filosofia-de-vida",
       "#controle"
     ],
     "pages": [
       {
-        "title": "Seu nome ficou fora da lista.",
-        "subtitle": "Você ensaiou para a entrevista, estudou a empresa e saiu achando que tinha ido bem. Na sexta, chegou um e-mail de duas linhas. Escolheram outra pessoa.",
-        "alt": "envelope sobre mesa",
-        "art": "04"
+        "art": "r1",
+        "alt": "Senador romano recebe uma ordem do imperador",
+        "title": "O imperador mandou um senador ficar em casa.",
+        "subtitle": "Epicteto conta que Vespasiano deu essa ordem a Helvídio Prisco. Na resposta do senador havia uma distinção perigosa. O imperador podia tirar-lhe o cargo. Enquanto ele fosse senador, porém, seu lugar era no Senado."
       },
       {
-        "title": "A entrevista terminou. Na sua cabeça, continua.",
-        "subtitle": "Você tenta adivinhar o que o entrevistador pensou. Epicteto abre o Manual com uma distinção que cabe nessa sexta-feira. O voto da banca estava nas mãos de quem? E a sua preparação?",
-        "alt": "Candidata ensaia para uma entrevista",
-        "art": "04-1"
+        "art": "r2",
+        "alt": "Entrada do Senado romano",
+        "title": "Vespasiano ofereceu uma saída.",
+        "subtitle": "Helvídio poderia comparecer, desde que ficasse calado. O senador aceitou o silêncio sob uma condição muito simples. Bastava o imperador não pedir sua opinião."
       },
       {
-        "title": "Ainda há uma pergunta sua naquela sala.",
-        "subtitle": "Teve uma resposta que você daria melhor hoje? Escrevê-la leva cinco minutos. E põe nas suas mãos uma parte do dia que o e-mail parecia ter levado inteiro.",
-        "alt": "Caderno aberto após a entrevista",
-        "art": "04-2"
+        "art": "r3",
+        "alt": "Senador toma a palavra diante do imperador",
+        "title": "Mas o imperador precisava perguntar.",
+        "subtitle": "E, se perguntasse, Helvídio responderia o que julgava certo. No relato de Epicteto, a conversa chega a uma ameaça de morte. É aí que se percebe quanto custava ao senador aquela distinção."
+      },
+      {
+        "art": "r4",
+        "alt": "Senadores acompanham o debate",
+        "title": "O poder de Vespasiano chegava até a vida dele.",
+        "subtitle": "Para conseguir que uma mentira saísse como opinião de Helvídio, o imperador ainda precisava da colaboração do próprio Helvídio. Era esse o pequeno e terrível espaço que o senador considerava seu."
+      }
+    ],
+    "background": "Epicteto reconta o diálogo nas Diatribes, livro I, capítulo 2. A sequência apresenta o relato filosófico em discurso indireto.",
+    "sources": [
+      {
+        "title": "Epicteto · Diatribes, I.2",
+        "url": "https://classics.mit.edu/Epictetus/discourses.1.one.html",
+        "note": "O diálogo de Helvídio Prisco com Vespasiano está no capítulo sobre preservar o próprio caráter."
       }
     ]
   },
@@ -171,30 +186,38 @@ const selections = [
     "book": "O príncipe",
     "category": "Poder",
     "concept": "Conselho",
-    "title": "O chefe pediu sinceridade. A sala ficou muda.",
-    "caption": "No capítulo sobre aduladores, Maquiavel examina o problema de quem governa cercado de gente que depende de seu favor. Pedir opiniões é fácil. A pergunta é o que aconteceu, da última vez, com a pessoa que trouxe a notícia ruim. Os outros estavam olhando.",
+    "title": "O imperador decidia tudo sozinho. Então por que quase nunca conseguia fazer o que queria?",
+    "caption": "Maquiavel ouviu do frei Luca uma descrição curiosa de Maximiliano. Ele guardava tão bem os próprios planos que seus conselheiros só descobriam o que estava decidido quando começava a execução.",
     "tags": [
       "#poder",
       "#conselho"
     ],
     "pages": [
       {
-        "title": "O chefe pediu sinceridade. A sala ficou muda.",
-        "subtitle": "Todos naquela mesa sabem que o prazo estourou. O chefe acaba de dizer que valoriza a franqueza. Mesmo assim, ninguém quer dar a notícia. Há uma cadeira vazia que ajuda a explicar por quê.",
-        "alt": "sala de reunião silenciosa",
-        "art": "06"
+        "art": "r5",
+        "alt": "Imperador estuda sozinho um mapa",
+        "title": "O imperador decidia tudo sozinho. Então por que quase nunca conseguia fazer o que queria?",
+        "subtitle": "Maquiavel ouviu do frei Luca uma descrição curiosa de Maximiliano. Ele guardava tão bem os próprios planos que seus conselheiros só descobriam o que estava decidido quando começava a execução."
       },
       {
-        "title": "Lembram de quem falou da última vez?",
-        "subtitle": "Foi ali que a equipe aprendeu o preço de contrariar o chefe. Em O príncipe, Maquiavel examina o problema dos aduladores. Quem depende do favor de alguém aprende depressa o que essa pessoa gosta de ouvir.",
-        "alt": "Conselheiros diante de um governante",
-        "art": "06-1"
+        "art": "r6",
+        "alt": "Conselheiros imperiais discutem uma decisão",
+        "title": "A primeira objeção chegava quando a ordem já estava na rua.",
+        "subtitle": "Só então os auxiliares podiam explicar o que daria errado. Segundo o relato, Maximiliano recuava. Quem recebia a ordem seguinte tinha um bom motivo para esperar antes de cumpri-la. Amanhã podia vir outra."
       },
       {
-        "title": "O chefe já tinha respondido à própria pergunta.",
-        "subtitle": "A resposta estava no que ele fez com o último mensageiro. Se você lidera uma conversa, o que a sua reação de ontem está ensinando as pessoas a calar hoje?",
-        "alt": "Colegas trocam olhares numa reunião",
-        "art": "06-2"
+        "art": "r7",
+        "alt": "Imperador volta a ouvir o conselho",
+        "title": "Faltava uma conversa antes da ordem.",
+        "subtitle": "Em O príncipe, Maquiavel recomenda dar a pessoas de confiança liberdade para contrariar quem governa. Pense na sua última decisão importante. Em que momento alguém que discordava teve acesso a ela?"
+      }
+    ],
+    "background": "O príncipe, capítulo XXIII. Maquiavel atribui o retrato do imperador ao frei Luca. A aplicação às decisões cotidianas é editorial.",
+    "sources": [
+      {
+        "title": "Maquiavel · capítulo XXIII",
+        "url": "https://machiavelli-theprince.org/en/read/23/",
+        "note": "O episódio de Maximiliano e o problema dos conselheiros."
       }
     ]
   },
@@ -204,30 +227,44 @@ const selections = [
     "book": "Open",
     "category": "Mentalidade de atleta",
     "concept": "Identidade",
-    "title": "E se você fosse excelente justamente naquilo que detesta?",
-    "caption": "Agassi abre a autobiografia com uma confissão desconcertante sobre o tênis. Vista da arquibancada, a carreira parece uma declaração de amor ao esporte. Vista por dentro, a história inclui pressão, ambivalência e escolhas tardias. Qual dos seus talentos virou uma obrigação antes que você pudesse escolhê-lo?",
+    "title": "Aos sete anos, Andre Agassi já enfrentava um dragão.",
+    "caption": "Era assim que ele chamava a máquina de lançar bolas que o pai tinha adaptado. O tubo era comprido, a máquina ficava alta e o menino, do outro lado da rede, precisava encará-la de baixo.",
     "tags": [
       "#mentalidade-de-atleta",
       "#identidade"
     ],
     "pages": [
       {
-        "title": "E se você fosse excelente justamente naquilo que detesta?",
-        "subtitle": "Da arquibancada, é fácil contar a história de Andre Agassi. Um menino talentoso dedica a vida ao tênis e chega ao topo. Só tem um detalhe. Ninguém perguntou ao menino.",
+        "art": "r8",
+        "alt": "Criança diante de uma máquina de lançar bolas",
+        "title": "Aos sete anos, Andre Agassi já enfrentava um dragão.",
+        "subtitle": "Era assim que ele chamava a máquina de lançar bolas que o pai tinha adaptado. O tubo era comprido, a máquina ficava alta e o menino, do outro lado da rede, precisava encará-la de baixo."
+      },
+      {
+        "art": "r9",
+        "alt": "Bola de tênis sobe acima do ombro do menino",
+        "title": "Se esperasse, a bola passava por cima da cabeça.",
+        "subtitle": "Para devolver a bola, precisava pegá-la logo depois que tocava o chão, ainda na subida. Em Open, Agassi lembra tanto do susto diante da máquina quanto das ordens do pai para bater cada vez mais cedo."
+      },
+      {
+        "title": "Anos depois, quem olhava da arquibancada via um dom.",
+        "subtitle": "Havia uma história inteira dentro daquele golpe. O público via o campeão chegar cedo à bola. O menino sabia o que acontecia quando chegava tarde.",
         "alt": "quadra vazia",
         "art": "07"
       },
       {
-        "title": "Agassi começa Open contando que odeia tênis.",
-        "subtitle": "A quadra onde tanta gente sonhava entrar era o lugar onde ele crescera aprendendo que precisava ficar. Cada vitória fazia o caminho parecer ainda mais inevitável para quem olhava de fora.",
-        "alt": "Jovem tenista treina sozinho",
-        "art": "07-1"
-      },
-      {
-        "title": "O aplauso também pode fechar uma porta.",
-        "subtitle": "Talvez exista algo que você faça tão bem que todos tenham parado de perguntar se ainda quer fazer. Se ninguém fosse se decepcionar, você escolheria isso outra vez?",
+        "title": "Agassi abre a própria autobiografia contando que odeia tênis.",
+        "subtitle": "Pense em algo que você faz tão bem que todo mundo pede para você fazer de novo. Faz quanto tempo que alguém, inclusive você, perguntou se ainda gosta?",
         "alt": "Tenista contempla o troféu",
         "art": "07-2"
+      }
+    ],
+    "background": "A máquina adaptada pelo pai aparece nas lembranças de infância de Open. As perguntas finais são uma leitura editorial.",
+    "sources": [
+      {
+        "title": "A máquina no relato de Agassi",
+        "url": "https://spectrum.library.concordia.ca/id/eprint/979054/1/Zilberman_MA_s2014.pdf",
+        "note": "O estudo de Zilberman reproduz e referencia a passagem de Open, p. 28."
       }
     ]
   },
@@ -237,8 +274,8 @@ const selections = [
     "book": "Pedagogia do oprimido",
     "category": "Política",
     "concept": "Educação",
-    "title": "O aluno acertou tudo. Mas quem escolheu as perguntas?",
-    "caption": "Na educação que Freire chama de bancária, alguém deposita saber e outra pessoa o recebe. Troque a aula sobre transporte por uma investigação do atraso do ônibus que os alunos pegaram hoje. De repente, eles têm evidências que faltam ao professor. Quem pode ensinar quem agora?",
+    "title": "A prova sobre transporte público acabou. O ônibus continua atrasado.",
+    "caption": "Imagine uma turma que decorou a definição de mobilidade urbana. Na saída, o professor escuta duas alunas discutindo por que dois ônibus da mesma linha vivem chegando juntos. Ele ia explicar. Uma delas pede que espere para ver.",
     "tags": [
       "#politica",
       "#educacao",
@@ -246,24 +283,25 @@ const selections = [
     ],
     "pages": [
       {
-        "title": "O aluno acertou tudo. Mas quem escolheu as perguntas?",
-        "subtitle": "A turma copia a explicação sobre transporte público. Na prova, repete a definição palavra por palavra. Na saída, os alunos esperam quarenta minutos pelo ônibus. Nenhuma pergunta da prova os preparou para entender aquela espera.",
+        "title": "A prova sobre transporte público acabou. O ônibus continua atrasado.",
+        "subtitle": "Imagine uma turma que decorou a definição de mobilidade urbana. Na saída, o professor escuta duas alunas discutindo por que dois ônibus da mesma linha vivem chegando juntos. Ele ia explicar. Uma delas pede que espere para ver.",
         "alt": "estudantes no ponto de ônibus",
         "art": "08"
       },
       {
-        "title": "E se a aula começasse no ponto?",
-        "subtitle": "Quem pega a linha sabe em qual esquina ela atrasa. O professor sabe organizar uma investigação. Para descobrir o que está acontecendo, eles precisam ouvir uns aos outros.",
-        "alt": "Aula com estudantes sentados em fileiras",
-        "art": "08-1"
+        "art": "r29",
+        "alt": "Passageiros apontam um cruzamento congestionado",
+        "title": "Ela aponta para o primeiro ônibus.",
+        "subtitle": "Está cheio. Em cada parada entram mais passageiros, e o embarque demora. O que vem atrás encontra os pontos quase vazios e alcança o primeiro. A menina tinha uma hipótese. Era o professor quem ainda precisava entendê-la."
       },
       {
-        "title": "Quem tem o direito de formular a pergunta?",
-        "subtitle": "Paulo Freire chama de bancária a educação em que alguém deposita saber e outro o recebe. A mudança começa quando a experiência de quem aprende também pode mudar o rumo da aula.",
-        "alt": "Alunos acompanham o ônibus",
-        "art": "08-2"
+        "art": "r30",
+        "alt": "Estudantes anotam horários de ônibus",
+        "title": "No dia seguinte, a turma leva relógios ao ponto.",
+        "subtitle": "Anotam os horários para ver se a hipótese se sustenta. Agora todos podem descobrir que estavam errados, inclusive o professor. É uma maneira de experimentar a diferença que Paulo Freire via entre receber uma resposta pronta e participar da investigação."
       }
-    ]
+    ],
+    "background": "A aula e as alunas são imaginadas. Pedagogia do oprimido discute a educação bancária e a investigação de problemas vividos por quem aprende."
   },
   {
     "id": "karl-popper-refutacao",
@@ -271,32 +309,33 @@ const selections = [
     "book": "A lógica da pesquisa científica",
     "category": "Ciência",
     "concept": "Refutação",
-    "title": "A previsão deu errado. A teoria acertou de novo?",
-    "caption": "Imagine uma explicação que serve tanto para o cliente ficar quanto para ele ir embora. Para Popper, uma hipótese científica precisa correr o risco de esbarrar num resultado incompatível com ela. Antes do próximo teste, escreva o resultado que faria você mudar de ideia.",
+    "title": "Antes de plantar, a pesquisadora escreve o que a faria desistir da ideia.",
+    "caption": "Imagine que ela esteja testando um fertilizante. Em condições iguais, espera que as plantas tratadas cresçam mais. Anota o que vai medir, quando vai medir e que diferença considerará relevante. Fecha o caderno.",
     "tags": [
       "#ciencia",
       "#refutacao"
     ],
     "pages": [
       {
-        "title": "A previsão deu errado. A teoria acertou de novo?",
-        "subtitle": "O consultor garante que clientes fiéis ficam mesmo depois de um aumento. O primeiro cliente fica. O consultor sorri. O segundo vai embora. Ele sorri de novo. “Esse nunca foi fiel.”",
-        "alt": "caderno de laboratório",
-        "art": "09"
-      },
-      {
-        "title": "Que resultado poderia contrariá-lo?",
-        "subtitle": "Se ficar comprova a fidelidade e sair prova que ela nunca existiu, a explicação tem resposta pronta para qualquer resultado. Em que situação o consultor admitiria que errou?",
-        "alt": "Duas amostras com resultados diferentes",
-        "art": "09-1"
-      },
-      {
-        "title": "Escreva a previsão antes de abrir o envelope.",
-        "subtitle": "Para Popper, uma hipótese científica se expõe à possibilidade de falhar. Na próxima vez que você testar uma ideia sua, anote antes qual resultado faria você abandoná-la.",
+        "title": "Antes de plantar, a pesquisadora escreve o que a faria desistir da ideia.",
+        "subtitle": "Imagine que ela esteja testando um fertilizante. Em condições iguais, espera que as plantas tratadas cresçam mais. Anota o que vai medir, quando vai medir e que diferença considerará relevante. Fecha o caderno.",
         "alt": "Pesquisador registra uma previsão",
         "art": "09-2"
+      },
+      {
+        "art": "r31",
+        "alt": "Pesquisador compara duas bandejas de sementes",
+        "title": "As duas bandejas crescem praticamente iguais.",
+        "subtitle": "Seria fácil inventar agora uma versão mais conveniente. Talvez o produto só funcione no frio. É uma hipótese que merece outro teste. Mas a anotação continua lá, com a previsão que o primeiro ensaio pôs em risco."
+      },
+      {
+        "title": "É possível guardar a explicação nova e admitir o resultado antigo.",
+        "subtitle": "Popper ajuda a entender por que isso importa. Se cada desfecho vira prova a favor, o teste perde o poder de nos ensinar que erramos. Na próxima experiência, deixe por escrito o que espera encontrar antes de olhar.",
+        "alt": "caderno de laboratório",
+        "art": "09"
       }
-    ]
+    ],
+    "background": "Experimento imaginado para ilustrar a possibilidade de refutação. Uma medição isolada também exige exame das condições e da qualidade do ensaio."
   },
   {
     "id": "seneca-tempo",
@@ -304,32 +343,33 @@ const selections = [
     "book": "Sobre a brevidade da vida",
     "category": "Filosofia de vida",
     "concept": "Tempo",
-    "title": "Você entregaria sua carteira com a mesma facilidade que entrega sua tarde?",
-    "caption": "Sêneca observa uma assimetria estranha: protegemos os bens e deixamos que outras pessoas disponham do nosso tempo. Abra a agenda de ontem. Se aquelas horas ainda estivessem por vir, para quem você as daria de novo?",
+    "title": "Você disse que às sete estava livre.",
+    "caption": "A colega pediu ajuda para terminar uma apresentação. Você abriu a agenda. O quadrinho das sete estava vazio. Disse que sim antes de lembrar por que tinha deixado aquele horário livre.",
     "tags": [
       "#filosofia-de-vida",
       "#tempo"
     ],
     "pages": [
       {
-        "title": "Você entregaria sua carteira com a mesma facilidade que entrega sua tarde?",
-        "subtitle": "Se um conhecido pedisse duzentos reais emprestados, você provavelmente perguntaria para quê. Ontem alguém pediu duas horas da sua tarde. Você abriu a agenda antes de perguntar qualquer coisa.",
-        "alt": "agenda e relógio",
-        "art": "10"
-      },
-      {
-        "title": "Sêneca percebeu essa estranha generosidade.",
-        "subtitle": "Guardamos a porta quando se trata de propriedade. Com o tempo, deixamos entrar quase todo mundo. E as duas horas de ontem são justamente o que ninguém consegue devolver.",
-        "alt": "Carteira protegida no meio da rua",
-        "art": "10-1"
-      },
-      {
-        "title": "Olhe para o compromisso que você aceitou no automático.",
-        "subtitle": "Se aquelas horas fossem amanhã e você pudesse escolher de novo, ainda as daria à mesma pessoa? Às vezes, a resposta é sim. A diferença é que, agora, a escolha foi sua.",
+        "title": "Você disse que às sete estava livre.",
+        "subtitle": "A colega pediu ajuda para terminar uma apresentação. Você abriu a agenda. O quadrinho das sete estava vazio. Disse que sim antes de lembrar por que tinha deixado aquele horário livre.",
         "alt": "Compromisso marcado na agenda",
         "art": "10-2"
+      },
+      {
+        "art": "r28",
+        "alt": "Menina espera junto ao piano e a uma cadeira vazia",
+        "title": "Era a noite em que sua filha ia tocar para você.",
+        "subtitle": "Ela aprendeu a música inteira. O piano continua lá, e amanhã vocês podem tentar de novo. Mas hoje, quando chegou aos últimos acordes, a cadeira ao lado dela estava vazia."
+      },
+      {
+        "title": "O que a agenda chama de livre?",
+        "subtitle": "Sêneca observa como defendemos nossos bens e cedemos nossas horas. Às vezes quem já tinha direito àquela hora nem sabia que precisava mandar um convite. Da próxima vez que abrir a agenda, lembre de olhar para a cadeira.",
+        "alt": "agenda e relógio",
+        "art": "10"
       }
-    ]
+    ],
+    "background": "Cena fictícia inspirada na reflexão de Sêneca em Sobre a brevidade da vida."
   },
   {
     "id": "simone-de-beauvoir-socializacao",
@@ -370,30 +410,44 @@ const selections = [
     "book": "A arte da guerra",
     "category": "Poder",
     "concept": "Estratégia",
-    "title": "A melhor reunião foi a que ninguém precisou vencer.",
-    "caption": "Um projeto trava. Duas equipes disputam a mesma sala no mesmo horário. Antes da próxima discussão, alguém descobre que uma precisa do projetor e a outra, do silêncio. A ideia de vencer sem combater ganha aqui uma aplicação cotidiana: o que precisa ser resolvido para que a disputa perca a razão de existir?",
+    "title": "Você ganhou a cidade. O que sobrou dela?",
+    "caption": "Imagine receber a ordem de tomar uma cidade murada. Do alto, dá para ver as casas, os telhados e o mercado. Tudo aquilo é o que torna a cidade valiosa. E é para lá que você teria de mandar o seu exército.",
     "tags": [
       "#poder",
       "#estrategia"
     ],
     "pages": [
       {
-        "title": "A melhor reunião foi a que ninguém precisou vencer.",
-        "subtitle": "Duas equipes reservaram a única sala grande para as dez. Já copiaram as chefias nos e-mails. Se uma ganhar, a outra vai ter de ceder. Pelo menos é assim que a disputa parece.",
-        "alt": "duas cadeiras e projetor",
-        "art": "12"
+        "art": "r10",
+        "alt": "Cidade antiga cercada por muralhas",
+        "title": "Você ganhou a cidade. O que sobrou dela?",
+        "subtitle": "Imagine receber a ordem de tomar uma cidade murada. Do alto, dá para ver as casas, os telhados e o mercado. Tudo aquilo é o que torna a cidade valiosa. E é para lá que você teria de mandar o seu exército."
       },
       {
-        "title": "Até alguém perguntar o que cada equipe veio buscar.",
-        "subtitle": "Uma precisa projetar um filme. A outra precisa de silêncio para uma entrevista. Há uma sala pequena e silenciosa no andar de cima. Há também um projetor que pode sair do lugar.",
-        "alt": "Equipes diante da sala de reunião",
-        "art": "12-1"
+        "art": "r11",
+        "alt": "Trabalhadores erguem abrigos de madeira",
+        "title": "Antes de chegar à muralha, a conta já começou.",
+        "subtitle": "Sun Tzu pede ao leitor que conte os meses de preparação para um cerco. Enquanto se reúne material e se espera, o comandante também tem de governar a própria impaciência."
       },
       {
-        "title": "Foi preciso vencer quem?",
-        "subtitle": "Sun Tzu dá especial valor à vitória alcançada sem enfrentar o adversário em combate. Na sua próxima disputa, qual pergunta revelaria se alguém realmente precisa perder?",
-        "alt": "Projetor numa sala ao lado",
-        "art": "12-2"
+        "art": "r12",
+        "alt": "Família reunida dentro das muralhas",
+        "title": "Do outro lado, há gente vivendo naquilo que você pretende conquistar.",
+        "subtitle": "Uma vitória que arrase a cidade pode destruir exatamente o que justificou a disputa. No terceiro capítulo de A arte da guerra, conservar inteira a cidade tem mais valor do que tomar suas ruínas."
+      },
+      {
+        "art": "r13",
+        "alt": "Comandante observa a cidade ao longe",
+        "title": "Agora pense numa briga que você está prestes a ganhar.",
+        "subtitle": "Depois da última palavra, você ainda vai precisar da confiança daquela pessoa? É possível sair com a razão e descobrir que ela era a única coisa que sobrou."
+      }
+    ],
+    "background": "A cidade é uma cena imaginada a partir do capítulo III. A reflexão final sobre uma relação pessoal é nossa.",
+    "sources": [
+      {
+        "title": "Sun Tzu · capítulo III",
+        "url": "https://en.wikisource.org/wiki/Page:The_Art_of_War_(Giles,_1910).pdf/11",
+        "note": "O autor examina os custos do cerco e o valor de preservar o que se pretende conquistar."
       }
     ]
   },
@@ -436,8 +490,8 @@ const selections = [
     "book": "A situação da classe trabalhadora na Inglaterra",
     "category": "Política",
     "concept": "Cidade",
-    "title": "Dá para atravessar uma cidade inteira sem ver quem a sustenta.",
-    "caption": "Ao descrever Manchester, Engels observa como os caminhos comerciais permitiam passar ao largo dos bairros operários. Uma rota cotidiana também seleciona o que parece existir. Que cidade você descreveria se, por uma semana, fizesse o trajeto de quem limpa seu escritório?",
+    "title": "Quanto de Manchester cabia numa vitrine?",
+    "caption": "Engels descreve como um comerciante podia atravessar a cidade entre lojas sem precisar ver de perto as casas dos operários. Para entender o que ele queria dizer, vale acompanhá-lo por uma rua da cidade antiga, Long Millgate.",
     "tags": [
       "#politica",
       "#cidade",
@@ -445,22 +499,30 @@ const selections = [
     ],
     "pages": [
       {
-        "title": "Dá para atravessar uma cidade inteira sem ver quem a sustenta.",
-        "subtitle": "O comerciante sai de casa, atravessa Manchester e chega à loja. Conhece bem a cidade, diria ele. Mas faça o mesmo caminho com Engels e repare no que fica atrás das fachadas.",
-        "alt": "ônibus passando por fábricas",
-        "art": "14"
+        "art": "r14",
+        "alt": "Lojas numa rua de Manchester no século XIX",
+        "title": "Quanto de Manchester cabia numa vitrine?",
+        "subtitle": "Engels descreve como um comerciante podia atravessar a cidade entre lojas sem precisar ver de perto as casas dos operários. Para entender o que ele queria dizer, vale acompanhá-lo por uma rua da cidade antiga, Long Millgate."
       },
       {
-        "title": "O trajeto permite comprar, vender e voltar para casa.",
-        "subtitle": "Permite também passar longe das condições em que vivem os operários. Em seu livro sobre a classe trabalhadora, Engels descreve como a própria cidade organiza essa distância.",
-        "alt": "Comerciante numa avenida de Manchester",
-        "art": "14-1"
+        "art": "r15",
+        "alt": "Passagem estreita leva a um pátio entre moradias",
+        "title": "Da rua, procure uma passagem coberta.",
+        "subtitle": "Atrás das casas havia pátios e moradias. Algumas entradas, escreve Engels, eram tão estreitas que duas pessoas não conseguiam passar lado a lado. Quem seguisse pela rua poderia passar diante daquela abertura todos os dias."
       },
       {
-        "title": "Quanto da sua opinião sobre uma cidade cabe no seu trajeto?",
-        "subtitle": "Amanhã, alguém chegará antes de você para abrir o escritório. Se você fizesse o caminho dessa pessoa desde a porta de casa, que outra cidade passaria a conhecer?",
+        "title": "Você e seu colega podem conhecer a mesma avenida há anos.",
+        "subtitle": "Um conhece a loja de frente. O outro conhece o caminho até a casa que fica atrás. Se perguntarem aos dois como é viver naquele bairro, de qual porta cada um vai começar a contar?",
         "alt": "Operários seguem para o trabalho",
         "art": "14-2"
+      }
+    ],
+    "background": "Em A situação da classe trabalhadora na Inglaterra, Engels descreve Manchester e o percurso de Long Millgate até os pátios junto ao rio Irk.",
+    "sources": [
+      {
+        "title": "Engels · Manchester industrial",
+        "url": "https://sourcebooks.web.fordham.edu/mod/1844engels.asp",
+        "note": "Trecho do relato sobre as passagens e os pátios da cidade antiga."
       }
     ]
   },
@@ -470,30 +532,43 @@ const selections = [
     "book": "A estrutura das revoluções científicas",
     "category": "Ciência",
     "concept": "Paradigmas",
-    "title": "Quando o resultado não fecha, quem vai para o banco dos réus?",
-    "caption": "Primeiro, a pesquisadora confere o instrumento. Depois, o cálculo. A teoria que orientou o experimento costuma ser a última suspeita. Kuhn explica por que essa persistência permite resolver problemas difíceis e por que certas anomalias acabam abrindo uma crise. Quanto tempo você daria a uma boa explicação?",
+    "title": "O homem que descobriu Urano anunciou um cometa.",
+    "caption": "Em março de 1781, William Herschel observou um pequeno disco no telescópio. Anotou o que via e comunicou a descoberta. A Royal Society ainda guarda o manuscrito. No título está escrito “cometa”.",
     "tags": [
       "#ciencia",
       "#paradigmas"
     ],
     "pages": [
       {
-        "title": "Quando o resultado não fecha, quem vai para o banco dos réus?",
-        "subtitle": "A medida saiu diferente da previsão. A pesquisadora limpa a lente, troca o cabo e refaz a conta. Se ela jogasse fora a teoria a cada medida estranha, quanto tempo sobraria para fazer ciência?",
-        "alt": "pesquisadora e instrumento óptico",
-        "art": "15"
+        "art": "r16",
+        "alt": "Telescópio de madeira num jardim inglês",
+        "title": "O homem que descobriu Urano anunciou um cometa.",
+        "subtitle": "Em março de 1781, William Herschel observou um pequeno disco no telescópio. Anotou o que via e comunicou a descoberta. A Royal Society ainda guarda o manuscrito. No título está escrito “cometa”."
       },
       {
-        "title": "Mas imagine que o resultado volte. E volte.",
-        "subtitle": "Outra equipe troca o aparelho. O desvio continua. O que parecia um erro de bancada começa a incomodar a explicação usada por todo mundo. Em Kuhn, essa passagem pode levar tempo.",
-        "alt": "Técnica examina um instrumento",
-        "art": "15-1"
+        "art": "r17",
+        "alt": "Disco de um planeta visto por uma luneta",
+        "title": "O objeto podia esperar. A órbita, ainda não dava para ver.",
+        "subtitle": "Uma noite mostra onde está um ponto no céu. Para saber que caminho ele percorre, é preciso voltar, medir e comparar. Conforme as posições se acumularam, apareceu uma órbita distante, quase circular."
       },
       {
-        "title": "Quantas vezes você limparia a lente?",
-        "subtitle": "A confiança numa boa teoria dá tempo para resolver problemas difíceis. Essa mesma confiança pode atrasar outra explicação. Que evidência faria você finalmente olhar para a teoria?",
-        "alt": "Pesquisadores comparam medições",
-        "art": "15-2"
+        "art": "r18",
+        "alt": "Astrônomo traça uma órbita sobre papel",
+        "title": "A palavra no título do trabalho ficou para trás.",
+        "subtitle": "O objeto era um planeta além de Saturno. Ao ler Kuhn, vale guardar esse intervalo entre enxergar algo e saber o que se enxergou. Em qual das noites você diria que Urano foi descoberto?"
+      }
+    ],
+    "background": "A pergunta sobre a descoberta dialoga com Kuhn. O manuscrito de Herschel e a reconstrução da órbita estão documentados nas fontes abaixo.",
+    "sources": [
+      {
+        "title": "O manuscrito de Herschel · Royal Society",
+        "url": "https://makingscience.royalsociety.org/items/l-and-p_7_192/paper-of-a-comet-uranus-seen-on-13-march-by-william-herschel",
+        "note": "O próprio título identifica o objeto como cometa."
+      },
+      {
+        "title": "NASA/JPL · descoberta dos planetas",
+        "url": "https://ssd.jpl.nasa.gov/planets/discovery.html",
+        "note": "Como as medições de posição ajudaram a identificar Urano."
       }
     ]
   },
@@ -503,15 +578,15 @@ const selections = [
     "book": "Meditações",
     "category": "Filosofia de vida",
     "concept": "Julgamento",
-    "title": "A mensagem foi lida. A ofensa foi você quem escreveu.",
-    "caption": "A tela mostra duas marcas azuis. Em segundos você já ouviu, na sua cabeça, o tom com que a pessoa o ignorou. Marco Aurélio volta muitas vezes ao intervalo entre o acontecimento e o juízo. Se tivesse de descrever apenas o que viu, quanto da sua raiva caberia na descrição?",
+    "title": "Duas marcas azuis. Quanto da conversa aconteceu só na sua cabeça?",
+    "caption": "Você enviou uma mensagem importante. Apareceram duas marcas azuis. Depois, silêncio. Em dez minutos, você já ouviu na cabeça o tom de desprezo de uma pessoa que não disse uma palavra.",
     "tags": [
       "#filosofia-de-vida",
       "#julgamento"
     ],
     "pages": [
       {
-        "title": "A mensagem foi lida. A ofensa foi você quem escreveu.",
+        "title": "Duas marcas azuis. Quanto da conversa aconteceu só na sua cabeça?",
         "subtitle": "Você enviou uma mensagem importante. Apareceram duas marcas azuis. Depois, silêncio. Em dez minutos, você já ouviu na cabeça o tom de desprezo de uma pessoa que não disse uma palavra.",
         "alt": "celular na mesa à noite",
         "art": "16"
@@ -536,30 +611,38 @@ const selections = [
     "book": "Reivindicação dos direitos da mulher",
     "category": "Direitos das mulheres",
     "concept": "Educação",
-    "title": "Primeiro escondem os livros. Depois perguntam onde estão as pensadoras.",
-    "caption": "Wollstonecraft confronta uma sociedade que oferecia às mulheres uma educação estreita e usava seus efeitos para justificar a desigualdade. É um argumento circular com consequências reais. Que suposta falta de aptidão desapareceria se a oportunidade viesse primeiro?",
+    "title": "Philippa fez a mesma prova de matemática que os homens de Cambridge.",
+    "caption": "Era 1890. As mulheres podiam prestar o exame. Entre os homens, o candidato com o melhor resultado ganhava um título cobiçado. Quando as provas foram corrigidas, Philippa Fawcett tinha superado até ele.",
     "tags": [
       "#direitos-das-mulheres",
       "#educacao"
     ],
     "pages": [
       {
-        "title": "Primeiro escondem os livros. Depois perguntam onde estão as pensadoras.",
-        "subtitle": "Ofereça a um grupo anos de estudo e ensine ao outro que ser agradável é sua maior virtude. Depois, reúna os dois para uma prova de filosofia. O resultado parece explicar alguma coisa?",
-        "alt": "livros atrás de porta de vidro",
-        "art": "17"
+        "art": "r19",
+        "alt": "Estudante resolve uma prova de matemática",
+        "title": "Philippa fez a mesma prova de matemática que os homens de Cambridge.",
+        "subtitle": "Era 1890. As mulheres podiam prestar o exame. Entre os homens, o candidato com o melhor resultado ganhava um título cobiçado. Quando as provas foram corrigidas, Philippa Fawcett tinha superado até ele."
       },
       {
-        "title": "Ele pode explicar exatamente o que fizeram antes da prova.",
-        "subtitle": "Wollstonecraft viu esse círculo na educação das mulheres. Restringia-se o que elas podiam aprender. Depois, a desigualdade produzida pela restrição era apresentada como justificativa para mantê-la.",
-        "alt": "Jovem diante da entrada de uma biblioteca",
-        "art": "17-1"
+        "art": "r20",
+        "alt": "Estudantes diante do quadro de resultados em Cambridge",
+        "title": "Como anunciar o primeiro lugar de quem não podia ser a primeira colocada?",
+        "subtitle": "Na classificação feminina, o resultado foi descrito em relação ao vencedor masculino. Philippa ficara acima dele. Naquele sistema, o título continuou com o homem. Ela também não recebeu o grau universitário."
       },
       {
-        "title": "Quem ganhou a chave antes de a corrida começar?",
-        "subtitle": "Sempre que alguém apontar uma ausência como prova de incapacidade, faça a pergunta que vem antes do resultado. Quem teve tempo, livros e permissão para tentar?",
-        "alt": "Mulher estuda à luz de uma luminária",
-        "art": "17-2"
+        "art": "r21",
+        "alt": "Matemática vitoriana ao lado das colegas",
+        "title": "Imagine contar a história só pela lista dos vencedores.",
+        "subtitle": "Quase cem anos antes, Wollstonecraft já perguntava o que era possível concluir sobre a capacidade das mulheres depois de restringir sua educação. Cambridge deixou uma pista extraordinária. É preciso ler também o nome que ficou fora da lista."
+      }
+    ],
+    "background": "O episódio de Fawcett é posterior ao livro de Wollstonecraft. Aproximamos os dois para mostrar como uma regra institucional pode moldar o que as gerações seguintes tomam por evidência de talento.",
+    "sources": [
+      {
+        "title": "O exame de Philippa Fawcett",
+        "url": "https://oro.open.ac.uk/69834/3/69834.pdf",
+        "note": "Estudo de história da matemática sobre a classificação, o título e as regras de Cambridge."
       }
     ]
   },
@@ -569,32 +652,33 @@ const selections = [
     "book": "As 48 leis do poder",
     "category": "Poder",
     "concept": "Reputação",
-    "title": "Duas pessoas deram a mesma sugestão. Só a segunda foi ouvida.",
-    "caption": "Na quinta lei, Greene trata a reputação como fonte de poder. Experimente ler uma proposta sem o nome do autor e revelar a assinatura depois. Se a ideia pareceu ficar melhor de repente, o que exatamente você acabou de avaliar?",
+    "title": "Ela reconheceu a própria ideia antes de o diretor terminar a frase.",
+    "caption": "Imagine a cena. Na semana passada, ela propôs mudar a ordem das entregas. Ninguém fez uma pergunta. Hoje a proposta entrou na apresentação do diretor. Um colega abre o caderno. Outro já quer testar na segunda.",
     "tags": [
       "#poder",
       "#reputacao"
     ],
     "pages": [
       {
-        "title": "Duas pessoas deram a mesma sugestão. Só a segunda foi ouvida.",
-        "subtitle": "A primeira proposta chegou sem assinatura. Ninguém se animou. Na semana seguinte, a mesma ideia apareceu no slide de um diretor respeitado. Dessa vez, pediram uma reunião para discutir os detalhes.",
-        "alt": "duas propostas anônimas",
-        "art": "18"
+        "art": "r34",
+        "alt": "Mulher observa uma proposta projetada numa reunião",
+        "title": "Ela reconheceu a própria ideia antes de o diretor terminar a frase.",
+        "subtitle": "Imagine a cena. Na semana passada, ela propôs mudar a ordem das entregas. Ninguém fez uma pergunta. Hoje a proposta entrou na apresentação do diretor. Um colega abre o caderno. Outro já quer testar na segunda."
       },
       {
-        "title": "Entre as duas versões, só uma coisa ganhou peso.",
-        "subtitle": "O nome de quem falava. Na quinta de suas 48 leis, Robert Greene examina o poder da reputação. Ela chega à sala antes da pessoa e já começa a trabalhar por ela.",
+        "title": "A parte mais incômoda é que ela também se anima.",
+        "subtitle": "Finalmente vão testar algo em que acredita. Mas o que aconteceu entre uma reunião e outra? O custo é o mesmo. O prazo é o mesmo. Só a voz que pediu atenção naquela sala ganhou peso.",
         "alt": "Comissão examina propostas",
         "art": "18-1"
       },
       {
-        "title": "Faça a experiência ao contrário.",
-        "subtitle": "Leia uma proposta com a assinatura coberta. Anote sua opinião e só então descubra o autor. Se a ideia ficou melhor em dois segundos, o que você acabou de avaliar?",
-        "alt": "Papel circula sobre a mesa",
-        "art": "18-2"
+        "title": "Cubra a assinatura por um minuto.",
+        "subtitle": "A quinta lei de Robert Greene trata da reputação. Experimente avaliar a próxima proposta antes de descobrir quem a escreveu. Anote uma objeção. Depois revele o nome. Você ainda teria coragem de fazê-la?",
+        "alt": "duas propostas anônimas",
+        "art": "18"
       }
-    ]
+    ],
+    "background": "Cena fictícia inspirada na quinta lei de As 48 leis do poder, sobre reputação."
   },
   {
     "id": "anders-ericsson-e-robert-pool-pratica-deliberada",
@@ -635,8 +719,8 @@ const selections = [
     "book": "A grande transformação",
     "category": "Política",
     "concept": "Trabalho",
-    "title": "Quando o preço da mão de obra cai, onde a pessoa guarda as próprias mãos?",
-    "caption": "Polanyi chama o trabalho de mercadoria fictícia. A capacidade de trabalhar vem junto de alguém que precisa comer, morar e cuidar dos seus, mesmo quando a demanda desaparece. O que uma planilha de custos deixa fora ao chamar essa vida de uma linha ajustável?",
+    "title": "A fábrica cancelou o turno de segunda. O aluguel vence na terça.",
+    "caption": "Imagine uma trabalhadora paga por hora diante do aviso. Ela separou a manhã para a fábrica. Agora tem a manhã de volta. No caixa do mercado, aquelas horas livres não compram o jantar.",
     "tags": [
       "#politica",
       "#trabalho",
@@ -644,24 +728,25 @@ const selections = [
     ],
     "pages": [
       {
-        "title": "Quando o preço da mão de obra cai, onde a pessoa guarda as próprias mãos?",
-        "subtitle": "Na planilha, a demanda caiu. Uma linha chamada mão de obra encolhe para acompanhar. Na cozinha do trabalhador, o aluguel e a conta do mercado continuam do mesmo tamanho.",
+        "title": "A fábrica cancelou o turno de segunda. O aluguel vence na terça.",
+        "subtitle": "Imagine uma trabalhadora paga por hora diante do aviso. Ela separou a manhã para a fábrica. Agora tem a manhã de volta. No caixa do mercado, aquelas horas livres não compram o jantar.",
         "alt": "mãos e crachá",
         "art": "20"
       },
       {
-        "title": "O que exatamente a empresa comprava?",
-        "subtitle": "Polanyi chama o trabalho de mercadoria fictícia. A capacidade de trabalhar existe numa pessoa. Ao fim do turno, ela leva as próprias mãos para casa. E precisa delas também quando o mercado não as quer.",
+        "title": "Para a fábrica, as horas podem sair da próxima encomenda.",
+        "subtitle": "É possível adiar a compra de uma chapa de aço até que os pedidos voltem. Com o trabalho, algo estranho acontece. A pessoa que teria vendido a manhã de segunda precisa atravessar a segunda inteira.",
         "alt": "Gestor examina custos",
         "art": "20-1"
       },
       {
-        "title": "A linha diminuiu. A vida da pessoa continua.",
-        "subtitle": "Ao discutir o custo de uma decisão, quem tem o poder de escolher em qual planilha aparece a conta?",
+        "title": "Quem consegue esperar pelo mercado?",
+        "subtitle": "Polanyi chamou o trabalho de mercadoria fictícia. Ele pertence a alguém que continua vivendo enquanto a demanda sobe ou desce. Na próxima notícia sobre redução de custos, procure a terça-feira dessa história. Quem ficou com a conta?",
         "alt": "Família fazendo compras",
         "art": "20-2"
       }
-    ]
+    ],
+    "background": "Cena ilustrativa da discussão sobre trabalho como mercadoria fictícia em A grande transformação."
   },
   {
     "id": "carl-sagan-evidencia",
@@ -702,32 +787,33 @@ const selections = [
     "book": "O mito de Sísifo",
     "category": "Filosofia de vida",
     "concept": "Absurdo",
-    "title": "A pedra rolou de novo. O que acontece na descida?",
-    "caption": "Sísifo sobe empurrando a pedra e volta sozinho para buscá-la. Camus se demora nessa volta: por um instante, o homem vê a própria condição por inteiro. Pense numa tarefa que sempre recomeça. O que você ainda pode escolher na maneira de voltar a ela?",
+    "title": "Você conhece a subida de Sísifo. Camus quer saber da volta.",
+    "caption": "Por um instante, a pedra parece firme no alto. Depois escapa e despenca. Lá vai Sísifo pelo caminho de sempre. Só agora dá para reparar nas mãos dele. Estão vazias.",
     "tags": [
       "#filosofia-de-vida",
       "#absurdo"
     ],
     "pages": [
       {
-        "title": "A pedra rolou de novo. O que acontece na descida?",
-        "subtitle": "Sísifo empurra a pedra até quase o cume. Ela escapa. Ele precisa descer para começar de novo. É fácil imaginar o peso da subida. Camus pede que a gente acompanhe o homem na volta.",
-        "alt": "homem descendo encosta com rocha",
-        "art": "22"
-      },
-      {
-        "title": "Na descida, por um instante, as mãos estão vazias.",
-        "subtitle": "A condenação continua. Mas Sísifo conhece o caminho e enxerga a própria condição. Que liberdade caberia num momento em que ele não pode alterar o destino da pedra?",
+        "title": "Você conhece a subida de Sísifo. Camus quer saber da volta.",
+        "subtitle": "Por um instante, a pedra parece firme no alto. Depois escapa e despenca. Lá vai Sísifo pelo caminho de sempre. Só agora dá para reparar nas mãos dele. Estão vazias.",
         "alt": "Sísifo empurra a pedra",
         "art": "22-1"
       },
       {
-        "title": "Pense numa tarefa que estará esperando por você amanhã.",
-        "subtitle": "Talvez você não possa escolher se ela volta. Quando descer para buscá-la, o que ainda é seu para escolher?",
+        "title": "Durante a descida, ele sabe tudo o que vem depois.",
+        "subtitle": "Nenhuma surpresa espera no vale. Camus se demora nesse intervalo porque Sísifo pode olhar de frente para a condenação inteira. Os deuses conseguiram decidir o que ele fará toda vez que chegar lá embaixo.",
         "alt": "Figura desce sozinha a encosta",
         "art": "22-2"
+      },
+      {
+        "title": "Conseguiram decidir também o que ele pensa enquanto desce?",
+        "subtitle": "É nesse caminho que Camus nos pede que imaginemos Sísifo feliz. A pedra ainda está no vale. Se a cena lhe parece impossível, fique mais um instante com ele. Que parte desse homem precisaria continuar livre para que Camus tivesse razão?",
+        "alt": "homem descendo encosta com rocha",
+        "art": "22"
       }
-    ]
+    ],
+    "background": "Leitura do ensaio final de O mito de Sísifo. A descida é o momento em que Camus se detém na consciência que Sísifo tem do próprio destino."
   },
   {
     "id": "bell-hooks-sexismo",
@@ -801,30 +887,38 @@ const selections = [
     "book": "The Rider",
     "category": "Mentalidade de atleta",
     "concept": "Resistência",
-    "title": "A subida começa antes da curva.",
-    "caption": "No relato de uma corrida, Krabbé mostra como o esforço vem misturado a lembranças, contas e palpites sobre os rivais. Dois ciclistas sobem a mesma ladeira e vivem corridas diferentes. Quando você está prestes a desistir, consegue distinguir o esforço que sente da história que está contando sobre ele?",
+    "title": "Como deixar a bicicleta mais leve sem jogar nada fora?",
+    "caption": "Em The Rider, o narrador ouve uma história sobre Jacques Anquetil. Antes de uma subida, o campeão tiraria a garrafa do quadro e a enfiaria no bolso às costas. A bicicleta ficava mais leve. E o conjunto, claro, pesava a mesma coisa.",
     "tags": [
       "#mentalidade-de-atleta",
       "#resistencia"
     ],
     "pages": [
       {
-        "title": "A subida começa antes da curva.",
-        "subtitle": "No pé da ladeira, um ciclista olha o asfalto. O outro olha o rosto do rival à procura de cansaço. Os dois têm a mesma montanha pela frente. Já começaram a subir montanhas diferentes.",
-        "alt": "ciclista em subida",
-        "art": "25"
+        "art": "r26",
+        "alt": "Ciclista leva a mão ao bolso nas costas",
+        "title": "Como deixar a bicicleta mais leve sem jogar nada fora?",
+        "subtitle": "Em The Rider, o narrador ouve uma história sobre Jacques Anquetil. Antes de uma subida, o campeão tiraria a garrafa do quadro e a enfiaria no bolso às costas. A bicicleta ficava mais leve. E o conjunto, claro, pesava a mesma coisa."
       },
       {
-        "title": "Dentro da cabeça, a corrida tem outro percurso.",
-        "subtitle": "Em The Rider, Krabbé acompanha o esforço por dentro. Cada sensação ganha uma história. Uma fisgada pode parecer o começo do fim. Um suspiro do adversário pode devolver esperança.",
-        "alt": "Ciclista encara uma estrada íngreme",
-        "art": "25-1"
+        "art": "r27",
+        "alt": "Fotografia antiga de ciclista com garrafa presa ao quadro",
+        "title": "Aí o narrador vai procurar as fotografias.",
+        "subtitle": "Nas fotos antigas de Anquetil escalando, lá está a garrafa. Presa ao quadro. A graça da passagem é que o narrador sabe disso e mesmo assim prefere a história que ouviu."
       },
       {
-        "title": "Quando a sua subida aperta, o que você sabe de fato?",
-        "subtitle": "Há a inclinação, o fôlego e a dor. E há a previsão de que você vai fracassar. Qual dessas coisas você está sentindo agora e qual ainda está tentando adivinhar?",
-        "alt": "Dois ciclistas na subida",
-        "art": "25-2"
+        "art": "r36",
+        "alt": "Ciclista ergue a bicicleta com a garrafa no quadro",
+        "title": "O que exatamente aquele gesto tornaria mais leve?",
+        "subtitle": "Pense no instante antes de uma subida. Um gesto minúsculo pode fazer você se sentir pronto para o primeiro metro. A anedota de Krabbé conta algo sobre quem precisa subir, mesmo quando as fotografias contam outra coisa sobre a garrafa."
+      }
+    ],
+    "background": "O romance apresenta a história como algo contado ao narrador e põe as fotografias em conflito com ela. Não atribuímos o hábito como fato a Anquetil.",
+    "sources": [
+      {
+        "title": "Tim Krabbé · a passagem da garrafa",
+        "url": "https://profilebooks.com/wp-content/uploads/wpallimport/files/PDFs/9781781257326_preview.pdf",
+        "note": "A editora reproduz a passagem de The Rider na epígrafe desta amostra."
       }
     ]
   },
@@ -835,7 +929,7 @@ const selections = [
     "category": "Política",
     "concept": "Liberdade real",
     "title": "O ônibus é gratuito. Ela consegue entrar?",
-    "caption": "Para Sen, avaliar uma sociedade exige olhar para o que as pessoas têm condições reais de fazer. Uma passagem gratuita vale pouco para quem encontra três degraus entre a cadeira de rodas e a porta. Quando você declara algo acessível, quem já tentou entrar?",
+    "caption": "A prefeitura anuncia ônibus gratuito. A passagem que ela tem na mão agora custa zero. Entre sua cadeira de rodas e a porta do ônibus continuam existindo três degraus.",
     "tags": [
       "#politica",
       "#liberdade-real",
@@ -855,8 +949,8 @@ const selections = [
         "art": "26-1"
       },
       {
-        "title": "Que pergunta deveria encerrar o relatório?",
-        "subtitle": "Quanto custou a passagem é uma. Quem conseguiu chegar ao destino é outra. Se você estivesse esperando o ônibus seguinte, qual gostaria que alguém fizesse?",
+        "title": "O ônibus seguiu. Ela ficou.",
+        "subtitle": "A tarifa era igual para todo mundo. O degrau também. Da próxima vez que alguém anunciar que uma porta está aberta a todos, lembre de quem ficou na calçada.",
         "alt": "Cadeirante diante do ônibus",
         "art": "26-2"
       }
@@ -868,30 +962,38 @@ const selections = [
     "book": "Primavera silenciosa",
     "category": "Ciência",
     "concept": "Ecologia",
-    "title": "A primavera chegou. Quem desligou o som?",
-    "caption": "Carson abre o livro com uma cidade imaginária onde o canto dos pássaros desapareceu. A imagem prepara uma investigação sobre efeitos de pesticidas que atravessam espécies e lugares. Quando uma intervenção funciona exatamente onde você mediu, até onde foi procurar suas consequências?",
+    "title": "Você costuma ouvir o primeiro pássaro da manhã?",
+    "caption": "Na cidade que Rachel Carson inventou para abrir Primavera silenciosa, os moradores um dia acordam sem aquele som. A falta faz todo mundo prestar atenção em algo que, até ontem, parecia fazer parte da própria manhã.",
     "tags": [
       "#ciencia",
       "#ecologia"
     ],
     "pages": [
       {
-        "title": "A primavera chegou. Quem desligou o som?",
-        "subtitle": "A cidade que abre Primavera silenciosa parece uma boa vizinha. Há pomares e manhãs de primavera. Até o dia em que as pessoas acordam e sentem falta de um ruído que nunca precisaram procurar.",
-        "alt": "galho vazio e pomar ao amanhecer",
-        "art": "27"
+        "art": "r35",
+        "alt": "Comedouro de pássaros vazio ao amanhecer",
+        "title": "Você costuma ouvir o primeiro pássaro da manhã?",
+        "subtitle": "Na cidade que Rachel Carson inventou para abrir Primavera silenciosa, os moradores um dia acordam sem aquele som. A falta faz todo mundo prestar atenção em algo que, até ontem, parecia fazer parte da própria manhã."
       },
       {
-        "title": "Para onde foi o canto dos pássaros?",
-        "subtitle": "Carson inventa a cidade para abrir uma investigação real sobre pesticidas. Um produto pode cumprir seu objetivo no pomar e produzir efeitos que atravessam o campo, a água e a cadeia alimentar.",
+        "title": "Para entender o silêncio, olhe para as folhas.",
+        "subtitle": "Mais adiante, Carson conta um caso real. Olmos foram pulverizados com DDT. No outono, as folhas caíram. As minhocas se alimentaram da matéria que se acumulava no chão. Na primavera, era ali que os tordos vinham buscar comida.",
         "alt": "Pulverização em pomar",
         "art": "27-1"
       },
       {
-        "title": "Onde você parou de medir o sucesso?",
-        "subtitle": "Se o relatório só contasse as pragas que desapareceram, o silêncio dos pássaros entraria em qual coluna?",
+        "title": "Os pássaros não precisaram estar na árvore no dia da pulverização.",
+        "subtitle": "O produto chegou a eles pelo alimento, meses depois. De manhã, quem olhasse só para os galhos poderia perguntar aonde os pássaros tinham ido. Para descobrir o que os atingira, seria preciso lembrar das folhas do outono passado.",
         "alt": "Ninho entre os galhos",
         "art": "27-2"
+      }
+    ],
+    "background": "A abertura é a fábula que inicia Primavera silenciosa. O percurso do DDT pelos olmos, pela serrapilheira e pelas minhocas vem do capítulo 8, sobre a morte das aves.",
+    "sources": [
+      {
+        "title": "Primavera silenciosa · capítulo 8",
+        "url": "https://www.damiantgordon.com/Courses/SDSaAI/Week6/Books/Silent-Spring-1962.pdf#page=86",
+        "note": "Carson reúne relatos e investigações sobre o desaparecimento dos pássaros."
       }
     ]
   },
@@ -901,30 +1003,49 @@ const selections = [
     "book": "A condição humana",
     "category": "Filosofia de vida",
     "concept": "Ação",
-    "title": "Uma frase mudou a reunião. Ninguém conseguiu recolhê-la.",
-    "caption": "Alguém foi o primeiro a dizer em voz alta que o prazo era impossível. Outros começaram a falar. Arendt descreve a ação entre pessoas como algo cujos efeitos escapam a quem começou. Qual conversa depende de uma primeira frase que ninguém pode garantir como vai terminar?",
+    "title": "O panfleto pedia um dia. O boicote durou 381.",
+    "caption": "Em Montgomery, Alabama, em dezembro de 1955, Rosa Parks foi presa ao enfrentar a segregação nos ônibus. Jo Ann Robinson e outras mulheres fizeram circular um pedido concreto aos moradores negros. Na segunda-feira, deixem o ônibus passar.",
     "tags": [
       "#filosofia-de-vida",
       "#acao"
     ],
     "pages": [
       {
-        "title": "Uma frase mudou a reunião. Ninguém conseguiu recolhê-la.",
-        "subtitle": "Todos acham o prazo impossível. Cada um imagina que só ele está preocupado. Até que alguém põe a mão no ar e diz a frase que estava na cabeça de todo mundo.",
-        "alt": "pessoa erguendo mão em reunião",
-        "art": "28"
+        "art": "r22",
+        "alt": "Mulheres reproduzem panfletos em Montgomery",
+        "title": "O panfleto pedia um dia. O boicote durou 381.",
+        "subtitle": "Em Montgomery, Alabama, em dezembro de 1955, Rosa Parks foi presa ao enfrentar a segregação nos ônibus. Jo Ann Robinson e outras mulheres fizeram circular um pedido concreto aos moradores negros. Na segunda-feira, deixem o ônibus passar."
       },
       {
-        "title": "Agora existe uma conversa que antes não existia.",
-        "subtitle": "Um colega admite que já estava cortando etapas. Outro pede ajuda. Quem falou primeiro não escreveu o roteiro do que veio depois. Em A condição humana, Arendt investiga essa imprevisibilidade da ação entre pessoas.",
-        "alt": "Uma mão se ergue na reunião",
-        "art": "28-1"
+        "art": "r23",
+        "alt": "Moradores caminham por uma rua de Montgomery",
+        "title": "Na segunda, a decisão passou de mão em mão.",
+        "subtitle": "Cada pessoa precisava encontrar outro jeito de chegar ao trabalho, à escola, às compras. Para quem caminhava, havia uma descoberta que nenhum panfleto podia garantir. Outras pessoas também estavam caminhando."
       },
       {
-        "title": "Qual frase sua ainda depende de você para existir?",
-        "subtitle": "Talvez você esteja esperando a certeza de como vão responder. Mas essa é justamente a parte da conversa que só os outros podem escrever.",
-        "alt": "Colegas dão continuidade à conversa",
-        "art": "28-2"
+        "art": "r24",
+        "alt": "Assembleia numa igreja no Alabama",
+        "title": "Chegou a noite do dia marcado. E a terça-feira?",
+        "subtitle": "Uma reunião levou adiante o que começara como uma convocação de um dia. Para sustentar o boicote, entraram em cena motoristas, organizadores de caronas e gente disposta a repetir a escolha na manhã seguinte."
+      },
+      {
+        "art": "r25",
+        "alt": "Mulheres organizam caronas por telefone",
+        "title": "Ninguém podia imprimir o que aconteceria no dia 381.",
+        "subtitle": "Hannah Arendt ajuda a enxergar algo nesse episódio. Uma pessoa pode começar uma ação. O que ela se torna depende de quem responde, assume uma parte e acrescenta algo que a primeira pessoa jamais poderia fazer sozinha."
+      }
+    ],
+    "background": "Montgomery é uma aproximação editorial com A condição humana. A cronologia e o trabalho das organizadoras vêm do acervo do King Institute.",
+    "sources": [
+      {
+        "title": "O panfleto de dezembro de 1955",
+        "url": "https://kinginstitute.stanford.edu/king-papers/documents/dont-ride-bus",
+        "note": "Documento e contexto do pedido de um boicote de um dia."
+      },
+      {
+        "title": "O boicote de Montgomery",
+        "url": "https://kinginstitute.stanford.edu/montgomery-bus-boycott",
+        "note": "História da organização coletiva que sustentou o movimento."
       }
     ]
   },
@@ -934,30 +1055,38 @@ const selections = [
     "book": "Mulheres invisíveis",
     "category": "Direitos das mulheres",
     "concept": "Dados",
-    "title": "Quem coube no molde do “usuário médio”?",
-    "caption": "Se os testes de um produto repetem um único tipo de corpo, o resultado pode parecer universal na apresentação. Criado Perez investiga o que acontece quando dados sobre mulheres faltam a decisões cotidianas. Antes de confiar numa média, pergunte quem entrou no teste e quem terá de usar o resultado.",
+    "title": "Antes de bater o carro, alguém escolhe quem vai ao volante.",
+    "caption": "No laboratório, essa escolha parece banal. Um técnico acomoda o manequim, ajusta o cinto e fecha a porta. Durante décadas, o corpo que serviu de referência nesses testes foi o de um homem de tamanho médio.",
     "tags": [
       "#direitos-das-mulheres",
       "#dados"
     ],
     "pages": [
       {
-        "title": "Quem coube no molde do “usuário médio”?",
-        "subtitle": "Imagine testar um equipamento em cem corpos quase iguais. A equipe calcula a média com rigor. Depois imprime na caixa uma palavra muito maior que a amostra. Universal.",
-        "alt": "manequins de teste em laboratório",
-        "art": "29"
-      },
-      {
-        "title": "A conta pode estar certa até a última casa decimal.",
-        "subtitle": "O problema começou na escolha de quem entraria no teste. Em Mulheres invisíveis, Criado Perez investiga as consequências de usar dados que deixam as mulheres de fora de decisões cotidianas.",
+        "title": "Antes de bater o carro, alguém escolhe quem vai ao volante.",
+        "subtitle": "No laboratório, essa escolha parece banal. Um técnico acomoda o manequim, ajusta o cinto e fecha a porta. Durante décadas, o corpo que serviu de referência nesses testes foi o de um homem de tamanho médio.",
         "alt": "Manequim preparado para teste",
         "art": "29-1"
       },
       {
-        "title": "Antes de perguntar qual foi a média, conte as cadeiras.",
-        "subtitle": "Quem esteve presente na hora de medir? E quem só vai descobrir que ficou de fora na hora de usar?",
+        "title": "E quando chegou a vez de testar um corpo feminino?",
+        "subtitle": "Caroline Criado Perez descreve um atalho que parece razoável até você pensar nele. Usou-se um modelo masculino em escala menor. Diminuir todas as medidas na mesma proporção preserva as proporções do corpo original.",
         "alt": "Equipe compara manequins",
         "art": "29-2"
+      },
+      {
+        "art": "r33",
+        "alt": "Motorista afivela o cinto ao volante",
+        "title": "Agora sente uma mulher de verdade nesse banco.",
+        "subtitle": "Ela ajusta a distância até os pedais e passa o cinto pelo próprio ombro. Quando lê que o carro foi testado, deveria poder fazer uma pergunta simples. Quem estava sentado aqui no meu lugar?"
+      }
+    ],
+    "background": "O exemplo vem de Mulheres invisíveis e dos comentários da autora sobre os manequins usados em testes de colisão. O texto trata da prática histórica descrita, que varia conforme o protocolo e a época.",
+    "sources": [
+      {
+        "title": "Caroline Criado Perez sobre os manequins",
+        "url": "https://www.linkedin.com/posts/ccriadoperez_as-readers-of-invisible-women-will-remember-activity-7201178271428857857-dP_7",
+        "note": "A autora retoma o exemplo e explica os limites de reduzir um manequim masculino."
       }
     ]
   },
@@ -1004,7 +1133,7 @@ export const bookPosts = selections.map(entry => ({
   turnLabel: 'o livro',
   reverseKicker: entry.author,
   reverseTitle: entry.book,
-  reverseCopy: 'Ideia explorada neste post: ' + entry.concept.toLocaleLowerCase('pt-BR') + '. O texto é uma leitura editorial da obra.',
-  readings: [{title: 'Localizar uma edição', url: 'https://openlibrary.org/search?q=' + encodeURIComponent(entry.book + ' ' + entry.author), note: entry.book + ' · ' + entry.author}],
+  reverseCopy: entry.background || 'Ideia explorada neste post: ' + entry.concept.toLocaleLowerCase('pt-BR') + '. O texto é uma leitura editorial da obra.',
+  readings: [...(entry.sources || []), {title: 'Localizar uma edição', url: 'https://openlibrary.org/search?q=' + encodeURIComponent(entry.book + ' ' + entry.author), note: entry.book + ' · ' + entry.author}],
   slides: entry.pages.map(({art, ...page}) => ({...page, label: entry.author, image: new URL(`../../assets/books/${art}.webp`, import.meta.url).href}))
 }));
