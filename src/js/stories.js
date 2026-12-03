@@ -10,24 +10,44 @@ export function initStories({feed, slides, vote, onPage, notify}) {
     active = null;
   }
 
+  function tint(stack, direction, strength) {
+    stack.dataset.reaction = direction > 0 ? 'Flip' : 'Flop';
+    stack.style.setProperty('--reaction-strength',Math.min(1,strength));
+  }
+  function clearFeedback(stack) {
+    delete stack.dataset.reaction;
+    stack.style.removeProperty('--reaction-strength');
+    stack.style.removeProperty('transform');
+  }
+
   async function react(article,direction,toggle) {
     const id = article.dataset.id;
     if (submitting.has(id)) return;
     submitting.add(id);
+    const stack = article.querySelector('.deck-stack');
+    const button = article.querySelector('[data-vote="'+direction+'"]');
+    const retracting = toggle && button?.getAttribute('aria-pressed') === 'true';
+    if (stack && !retracting) tint(stack,direction,1);
     const next = article.nextElementSibling?.dataset.id;
     const view = document.querySelector('.mobile-nav-item.active')?.dataset.view;
     try {
       const accepted = await vote(id,direction,toggle);
       if (accepted !== true || view !== document.querySelector('.mobile-nav-item.active')?.dataset.view) return;
-      if (article.isConnected && !reduced()) {
-        const stack = article.querySelector('.deck-stack');
-        if (stack) await stack.animate([{transform: getComputedStyle(stack).transform,opacity:1},{transform:'translateX('+direction*110+'%) rotate('+direction*8+'deg)',opacity:0}],{duration:180,easing:'ease-in'}).finished;
+      if (stack?.isConnected) {
+        const start = getComputedStyle(stack).transform;
+        const lean = stack.style.transform || 'translateX('+direction*12+'px) rotate('+direction*2+'deg)';
+        const frames = reduced() ? [{opacity:1},{opacity:1}] : [
+          {transform:start,opacity:1,offset:0},
+          {transform:lean+' scale(1.015)',opacity:1,offset:.45},
+          {transform:'translateX('+direction*110+'%) rotate('+direction*9+'deg)',opacity:0}
+        ];
+        await stack.animate(frames,{duration:reduced()?220:480,easing:'ease-in'}).finished;
       }
       if (next) feed.querySelector('[data-id="'+next+'"]')?.scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});
       notify(direction === 1 ? 'Flip 👍' : 'Flop 👎');
     } finally {
       submitting.delete(id);
-      article.querySelector('.deck-stack')?.style.removeProperty('transform');
+      if (stack) clearFeedback(stack);
     }
   }
 
@@ -46,7 +66,7 @@ export function initStories({feed, slides, vote, onPage, notify}) {
 
   feed.addEventListener('pointerdown', event => {
     const stack = event.target.closest('.deck-stack');
-    if (!stack || !event.isPrimary || event.button || event.target.closest('button,a,.flip-back,input,textarea') || drag) return;
+    if (!stack || !event.isPrimary || event.button || event.target.closest('button,a,.flip-back,input,textarea') || drag || submitting.has(stack.closest('.post-card').dataset.id)) return;
     drag = {stack,id:event.pointerId,x:event.clientX,y:event.clientY,time:performance.now()};
     stack.setPointerCapture(event.pointerId);
   });
@@ -54,7 +74,11 @@ export function initStories({feed, slides, vote, onPage, notify}) {
     if (drag?.id !== event.pointerId) return;
     const dx = event.clientX-drag.x, dy = event.clientY-drag.y;
     if (!drag.axis && Math.max(Math.abs(dx),Math.abs(dy)) > 9) drag.axis = Math.abs(dx)>1.35*Math.abs(dy) ? 'x' : 'y';
-    if (drag.axis === 'x') drag.stack.style.transform = 'translateX('+dx+'px) rotate('+dx/drag.stack.offsetWidth*7+'deg)';
+    if (drag.axis === 'x') {
+      const ratio = dx / drag.stack.offsetWidth;
+      tint(drag.stack,Math.sign(dx),Math.abs(ratio)*4.5);
+      if (!reduced()) drag.stack.style.transform = 'translateX('+dx+'px) rotate('+ratio*7+'deg)';
+    }
   });
   function release(event) {
     if (drag?.id !== event.pointerId) return;
@@ -63,7 +87,7 @@ export function initStories({feed, slides, vote, onPage, notify}) {
     if (event.type === 'pointerup' && axis === 'x' && Math.abs(dx)>Math.max(54,stack.offsetWidth*.19) && Math.abs(dx)>1.25*Math.abs(dy)) {
       react(stack.closest('.post-card'),Math.sign(dx),false);
     } else {
-      stack.style.removeProperty('transform');
+      clearFeedback(stack);
       if (event.type !== 'pointerup' || axis || Math.hypot(dx,dy)>9 || performance.now()-time>400) return;
       const deck = stack.closest('[data-deck]');
       if (!deck) return;

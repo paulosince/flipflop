@@ -8,6 +8,7 @@ import { initAuth, subscribeAuth, signInWithGoogle, signOut } from './auth.js';
 import { renderPost } from './components/post.js';
 
 const feed = document.querySelector('#feed');
+const scroller = document.querySelector('.app-shell');
 
 const reading = trackReading(feed, posts);
 const toast = document.querySelector('#toast');
@@ -386,7 +387,7 @@ function scheduleAmbient() {
   frame = requestAnimationFrame(() => { frame = 0; syncAmbient(); });
 }
 new MutationObserver(scheduleAmbient).observe(feed, {childList:true});
-window.addEventListener('scroll', scheduleAmbient, {passive:true});
+scroller.addEventListener('scroll', scheduleAmbient, {passive:true});
 window.addEventListener('resize', scheduleAmbient);
 scheduleAmbient();
 
@@ -409,7 +410,7 @@ function resetPull() {
 }
 document.addEventListener('touchstart', event => {
   resetPull();
-  if (refreshing || event.touches.length !== 1 || scrollY > 0 ||
+  if (refreshing || event.touches.length !== 1 || scroller.scrollTop > 0 ||
       event.target.closest('button,a,input,textarea,[role="dialog"],.flip-back')) return;
   const touch = event.touches[0];
   pull = {x:touch.clientX, y:touch.clientY, distance:0};
@@ -420,7 +421,7 @@ document.addEventListener('touchmove', event => {
   const dy = touch.clientY - pull.y;
   const dx = Math.abs(touch.clientX - pull.x);
   if (!pull.distance && Math.max(dx,Math.abs(dy)) < 6) return;
-  if (event.touches.length !== 1 || scrollY > 0 || (!pull.distance && (dy <= dx || dy < 0))) return resetPull();
+  if (event.touches.length !== 1 || scroller.scrollTop > 0 || (!pull.distance && (dy <= dx || dy < 0))) return resetPull();
   if (!event.cancelable) return resetPull();
   event.preventDefault();
   pull.distance = Math.max(0,dy);

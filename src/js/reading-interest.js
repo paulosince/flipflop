@@ -94,7 +94,7 @@ export function trackReading(feed, posts) {
     if (!pending) pending = requestAnimationFrame(() => { pending = 0; sample(); });
   }
   for (const event of ['scroll','pointerdown','keydown','touchstart']) {
-    window.addEventListener(event, activity, {passive:true});
+    window.addEventListener(event, activity, {passive:true,capture:event === 'scroll'});
   }
   window.addEventListener('resize', sample);
   window.addEventListener('blur', () => { focused = false; sample(); });
