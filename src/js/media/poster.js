@@ -6,8 +6,8 @@ export async function makePoster(post, index) {
     const original=await response.blob();
     return new File([original],post.id+'-'+(index+1)+'.jpeg',{type:original.type||'image/jpeg'});
   }
-  const img = new Image(); img.src = slide.image;
-  await img.decode();
+  const img = slide.image ? new Image() : null;
+  if(img){img.src = slide.image;await img.decode();}
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   const ctx = canvas.getContext('2d');
@@ -26,8 +26,11 @@ export async function makePoster(post, index) {
   const body = lines(slide.subtitle,'40px sans-serif');
   canvas.height = Math.max(1440,790 + title.length*63 + body.length*54 + 190);
   ctx.fillStyle='#24232a';ctx.fillRect(0,0,canvas.width,canvas.height);
-  const scale = Math.min(1080/img.width,720/img.height);
-  ctx.drawImage(img,(1080-img.width*scale)/2,(720-img.height*scale)/2,img.width*scale,img.height*scale);
+  if(img){
+    const r=slide.crop??{x:0,y:0,w:img.naturalWidth,h:img.naturalHeight};
+    const scale=Math.min(1080/r.w,720/r.h);
+    ctx.drawImage(img,r.x,r.y,r.w,r.h,(1080-r.w*scale)/2,(720-r.h*scale)/2,r.w*scale,r.h*scale);
+  }
   let y=800;
   function draw(rows,font,height) {
     ctx.font=font;ctx.fillStyle='white';

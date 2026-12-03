@@ -72,16 +72,37 @@ body.immersive-feed .story-bars [data-story-more] {display:none}
 }
 
 
-/* Art already contains all copy. Size the card to the artwork, not over it. */
-.feed .post-card[data-id="a-historia-de-laila"] .deck-stack > .post-visual {
-  /* Match the card width at the artwork’s ratio without auto-sizing an empty grid face. */
-  height:min(112.675vw,647.38px);min-height:0;
+/* Photo-only region, scaled to cover the standard portrait face. */
+.feed .scene-window-cropped {container-type:size}
+.feed .scene-window-cropped .scene-crop {
+  position:absolute;left:50%;top:50%;width:max(100%,var(--crop-fill));
+  transform:translate(-50%,-50%);overflow:hidden;
 }
-.feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image)::after {display:none}
-.feed .post-card[data-id="a-historia-de-laila"] .flip-front .reaction-strip.card-social {
-  inset:auto 12px 5px auto;display:flex;flex-direction:row;gap:3px;width:auto;padding:0;
+.feed .deck .flip-front:has(.scene-window-cropped) [data-slide-caption]:not(.is-expanded) {
+  background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
-.feed .post-card[data-id="a-historia-de-laila"] .flip-front .reaction-strip.card-social button {width:34px}
+.feed .laila-visual .card-sound {display:none}
+.feed .editorial-paper-visual .flip-front {
+  display:block;isolation:isolate;background:#f4ede0;color:#282019;
+}
+.feed .editorial-paper-visual .flip-front :is(.scene-window,.editorial-paper-window) {
+  position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse at 0% 93%,#e3cec3,transparent 64%),#f5efe4;
+}
+.feed .editorial-paper-visual .flip-front [data-slide-caption] {
+  position:absolute;left:0;top:50%;margin:0;transform:translateY(-45%);width:80%;
+  max-height:68%;padding:14px 3% 14px 6%;text-align:left;overflow:auto;
+  color:#2b231d;text-shadow:none;font:700 clamp(24px,6.3vw,34px)/1.05 Georgia,serif;
+}
+.feed .editorial-paper-visual .flip-front [data-slide-caption] :is(small,.caption-more,.topic-chips span) {
+  color:#4e392f;text-shadow:none;
+}
+.feed .editorial-paper-visual .flip-front [data-slide-caption] small {
+  font:430 clamp(15px,3.9vw,18px)/1.4 system-ui;margin-top:13px;
+}
+.feed .editorial-paper-visual .flip-front .reaction-strip.card-social {color:#392b22}
+.feed .editorial-paper-visual .reaction-strip.card-social button {color:#392b22;filter:none}
+.ambient .editorial-paper-visual {background:#d8c6b4}
 
 .magazine-transcribed .magazine-passage {padding:0}
 .magazine-transcribed .magazine-passage + .magazine-passage {margin-top:25px}
@@ -91,3 +112,4 @@ body.immersive-feed .story-bars [data-story-more] {display:none}
 .magazine-extracted-photo img {
   position:absolute;max-width:none;height:auto;display:block;
 }
+

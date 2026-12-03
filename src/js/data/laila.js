@@ -49,11 +49,14 @@ const articles=transcription.map((paragraphs,i)=>{
 export const laila={
   id:'a-historia-de-laila', kind:'ideas', visual:'laila', title:'A história de Laila',
   themes:['Direitos das mulheres','Afeganistão'],category:'Direitos das mulheres',
-  published:'2026-12-03',imageOnly:true,turnLabel:'a fonte',
+  published:'2026-12-03',turnLabel:'a fonte',
   sourceInfo:{
     work:'Laila’s story: A kidney sold and a life plundered',author:'Zan Times',url:source,cover:pages[0].image,
     about:'',focus:'',credit:'',
   },
-  slides:pages,
+  slides:articles.map(({paragraphs,photo},i)=>({
+    title:paragraphs[0],subtitle:paragraphs.slice(1).join('\n\n'),
+    ...(photo?{image:photo.image,alt:photo.alt,crop:i===0?{...photo,x:15,y:105,w:1050,h:637}:photo}:{editorialPaper:true}),
+  })),
   magazine:{title:'A história de Laila',transcribedPages:articles},
 };

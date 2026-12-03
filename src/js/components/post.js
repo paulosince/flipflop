@@ -37,10 +37,19 @@ export function renderPost(post, state) {
   const share = `<button class="card-share" data-share="${post.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>`;
   const comments = `<button class="card-comments" type="button" data-comments="${escapeHtml(post.id)}" aria-label="Comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L3 21l1.8-5.8a8.5 8.5 0 1 1 16.2-3.7Z"/></svg></button>`;
   const progress = post.slides.length > 1 ? `<div class="story-controls"><div class="story-bars" aria-label="Páginas">${post.slides.map((_, page) => `<button data-page="${page}"${page>=FEED_CUBE_LIMIT?' data-after-feed':''} aria-label="Página ${page+1} de ${post.slides.length}"><i style="--fill:0"></i></button>`).join('')}${post.slides.length>FEED_CUBE_LIMIT?`<button type="button" class="story-more" data-story-more aria-label="Continuar a leitura no card ${FEED_CUBE_LIMIT+1}">…</button>`:''}</div><button class="story-pause" data-story-pause aria-label="Pausar avanço automático">Ⅱ</button></div>` : '';
-  const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual" data-post-visual="${post.id}" data-index="${i}">
+  function scene(slide){
+    const label='Abrir post em tela cheia';
+    if(slide.editorialPaper)return `<div class="scene-window editorial-paper-window" tabindex="0" role="button" aria-label="${label}"></div>`;
+    if(!slide.image)return '<div class="visual-grain"></div><div class="orb-ring"></div><div class="orb-ring ring-two"></div><div class="visual-orb"></div>';
+    const crop=slide.crop;
+    const imageStyle=crop?` style="width:${100*crop.width/crop.w}%;height:auto;left:${-100*crop.x/crop.w}%;top:${-100*crop.y/crop.h}%;right:auto;bottom:auto;object-fit:fill"`:'';
+    const image=`<img draggable="false" loading="lazy" decoding="async" class="scene-image" src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.alt)}"${imageStyle}>`;
+    const media=crop?`<div class="scene-crop" style="--crop-fill:${100*crop.w/crop.h}cqh;aspect-ratio:${crop.w}/${crop.h}">${image}</div>`:image;
+    return `<div class="scene-window${crop?' scene-window-cropped':''}" tabindex="0" role="button" aria-label="${label}">${media}</div>`;
+  }
+  const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual${slide.editorialPaper?' editorial-paper-visual':''}" data-post-visual="${post.id}" data-index="${i}">
     <div class="flip-inner">
-      <div class="flip-face flip-front">${slide.image ? `<div class="scene-window" tabindex="0" role="button" aria-label="Abrir post em tela cheia"><img draggable="false" loading="lazy" decoding="async" class="scene-image" src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.alt)}"></div>` : ''}
-        ${slide.image ? '' : '<div class="visual-grain"></div><div class="orb-ring"></div><div class="orb-ring ring-two"></div><div class="visual-orb"></div>'}
+      <div class="flip-face flip-front">${scene(slide)}
         ${post.imageOnly ? '' : `<div class="visual-caption" data-slide-caption><div class="slide-title">${escapeHtml(slide.title)}</div><div class="topic-chips" aria-label="Temas">${themes}</div><small class="slide-subtitle" id="caption-${escapeHtml(post.id)}-${i}">${escapeHtml(slide.subtitle)}${slide.moreText ? `<span class="slide-more-text" hidden>\n\n${escapeHtml(slide.moreText)}</span>` : ''}</small><button type="button" class="caption-more" data-caption-more aria-expanded="false" aria-controls="caption-${escapeHtml(post.id)}-${i}">mais</button></div>`}
         <button class="card-sound" data-play="${post.id}" aria-label="Tocar ${escapeHtml(post.trackName)}" aria-pressed="false"><span aria-hidden="true">♫</span> <span class="sound-state">Ouvir</span></button>
         <div class="reaction-strip card-social" aria-label="Reações e compartilhamento">${voteButton(1,'Flip')}${voteButton(-1,'Flop')}${comments}${share}</div>
