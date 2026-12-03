@@ -74,7 +74,8 @@ body.immersive-feed .story-bars [data-story-more] {display:none}
 
 /* Art already contains all copy. Size the card to the artwork, not over it. */
 .feed .post-card[data-id="a-historia-de-laila"] .deck-stack > .post-visual {
-  height:auto;min-height:0;aspect-ratio:1290 / 1606;
+  /* Match the card width at the artwork’s ratio without auto-sizing an empty grid face. */
+  height:min(112.675vw,647.38px);min-height:0;
 }
 .feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image)::after {display:none}
 .feed .post-card[data-id="a-historia-de-laila"] .flip-front .reaction-strip.card-social {
