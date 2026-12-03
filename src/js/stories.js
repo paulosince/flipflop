@@ -1,6 +1,6 @@
-import { prepareReactionSound, playReactionSound } from './reaction-sound.js';
+import { playReactionSound } from './reaction-sound.js';
 
-export function initStories({feed, slides, voteCount, vote, onPage}) {
+export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
   let drag, active, elapsed = 0, last = performance.now(), duration;
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const submitting = new Set();
@@ -19,11 +19,15 @@ export function initStories({feed, slides, voteCount, vote, onPage}) {
 
     stack.classList.add('paging');
     previous.style.visibility = 'visible';
-    const slide = incoming.animate([
-      {transform:page > current ? 'translateX(100%)' : 'translateX(-100%)'},
-      {transform:'translateX(0)'}
-    ], {duration:340,easing:'cubic-bezier(.22,.68,.24,1)'});
-    slide.finished.catch(() => {}).finally(() => {
+    const direction = page > current ? 1 : -1;
+    const radius = stack.clientWidth / 2;
+    const face = angle => `translateZ(-${radius}px) rotateY(${angle}deg) translateZ(${radius}px)`;
+    const timing = {duration:480,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'};
+    const outgoing = previous.animate([{transform:face(0)},{transform:face(-90*direction)}],timing);
+    const arriving = incoming.animate([{transform:face(90*direction)},{transform:face(0)}],timing);
+    Promise.allSettled([outgoing.finished,arriving.finished]).then(() => {
+      outgoing.cancel();
+      arriving.cancel();
       previous.style.removeProperty('visibility');
       stack.classList.remove('paging');
     });
@@ -46,14 +50,13 @@ export function initStories({feed, slides, voteCount, vote, onPage}) {
     const stack = article.querySelector('.deck-stack');
     const button = article.querySelector('[data-vote="'+direction+'"]');
     const retracting = toggle && button?.getAttribute('aria-pressed') === 'true';
-    const sound = retracting ? null : prepareReactionSound(direction);
+    if (!retracting) playReactionSound(direction,notify);
     if (stack && !retracting) tint(stack,direction,1);
     const next = article.nextElementSibling?.dataset.id;
     const view = document.querySelector('.mobile-nav-item.active')?.dataset.view;
     try {
       const accepted = await vote(id,direction,toggle);
       if (accepted !== true || view !== document.querySelector('.mobile-nav-item.active')?.dataset.view) return;
-      sound?.then(playReactionSound);
       if (stack?.isConnected) {
         const start = getComputedStyle(stack).transform;
         const lean = stack.style.transform || 'translateX('+direction*12+'px) rotate('+direction*2+'deg)';

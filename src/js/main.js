@@ -405,7 +405,7 @@ scroller.addEventListener('scroll', scheduleAmbient, {passive:true});
 window.addEventListener('resize', scheduleAmbient);
 scheduleAmbient();
 
-initStories({feed, slides, voteCount, vote:likePost, onPage(deck,index) {
+initStories({feed, slides, voteCount, notify:showToast, vote:likePost, onPage(deck,index) {
   slides.set(deck.dataset.deck,index);
   arrangeDeck(deck,index);
   scheduleAmbient();
