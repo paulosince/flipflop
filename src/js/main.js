@@ -363,6 +363,45 @@ const ambient = document.createElement('div');
 ambient.className = 'ambient';
 ambient.setAttribute('aria-hidden', 'true');
 document.body.prepend(ambient);
+const header = document.querySelector('.topbar');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const colorBands = new WeakMap();
+let lastTopColor;
+
+function syncTopColor(fallback) {
+  const y = Math.max(1, Math.round(header.getBoundingClientRect().bottom) - 2);
+  const visual = document.elementsFromPoint(innerWidth / 2, y)
+    .map(element => element.closest('[data-post-visual]')).find(Boolean) || fallback;
+  const image = visual?.querySelector('.scene-image');
+  if (!image?.naturalWidth) return;
+  let colors = colorBands.get(image);
+  if (!colors) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1;
+    canvas.height = 24;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    try {
+      ctx.drawImage(image,0,0,1,24);
+      colors = ctx.getImageData(0,0,1,24).data;
+    } catch { return; }
+    colorBands.set(image,colors);
+  }
+  const rect = image.getBoundingClientRect();
+  const height = Math.min(rect.height, rect.width * image.naturalHeight / image.naturalWidth);
+  if (!height) return;
+  const top = rect.top + (rect.height-height)/2;
+  const band = Math.max(0,Math.min(23,Math.floor(24*(y-top)/height)));
+  const rgb = colors.slice(band*4,band*4+3);
+  const color = 'rgb(' + Array.from(rgb,n => Math.round(255*.28+n*.72)).join(',') + ')';
+  if (color === lastTopColor) return;
+  lastTopColor = color;
+  document.documentElement.style.setProperty('--header-tone',color);
+  themeMeta.content = color;
+}
+feed.addEventListener('load',event => {
+  if (event.target.matches?.('.scene-image')) scheduleAmbient();
+},true);
 let selectedArt;
 function syncAmbient() {
   const center = window.innerHeight / 2;
@@ -379,23 +418,13 @@ function syncAmbient() {
     }
   }
   if (currentAudioId && !audio.paused && selected?.dataset.postVisual !== currentAudioId) audio.pause();
+  syncTopColor(selected);
   if (!selected || selectedArt === selected) return;
   selectedArt = selected;
   const art = document.createElement('div');
   art.className = selected.className;
   const scene = selected.querySelector('.scene-image');
   if (scene) {
-    function tintHeader() {
-      if(selected!==selectedArt || !scene.naturalWidth)return;
-      const ctx=document.createElement('canvas').getContext('2d');
-      if(!ctx)return;
-      ctx.drawImage(scene,0,0,1,1);
-      const [r,g,b]=ctx.getImageData(0,0,1,1).data;
-      const color='rgb('+[r,g,b].map(n=>Math.round(112+n*.52)).join(',')+')';
-      document.documentElement.style.setProperty('--header-tone',color);
-      document.querySelector('meta[name="theme-color"]').content=color;
-    }
-    if(scene.complete)tintHeader();else scene.addEventListener('load',tintHeader,{once:true});
     art.style.backgroundImage = `url("${scene.currentSrc || scene.src}")`;
     art.style.backgroundSize = 'cover';
     art.style.backgroundPosition = 'center';
