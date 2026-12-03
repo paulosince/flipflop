@@ -14,14 +14,19 @@
 .magazine-reader[open] {display:flex;flex-direction:column}
 .magazine-reader::backdrop {background:#15161a}
 .magazine-toolbar {
-  position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr 1fr;
+  position:relative;flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);
   align-items:center;padding:calc(4px + env(safe-area-inset-top)) 17px 4px;
   min-height:56px;border-bottom:1px solid #ded6c7;background:#faf6ec;
 }
 .magazine-back {justify-self:start;width:46px;height:44px;text-align:left;
   padding:0 0 5px;background:none;font:350 37px/1 system-ui}
-.magazine-wordmark {text-align:center;font:800 21px/1 system-ui;letter-spacing:-1px;white-space:nowrap}
-.magazine-mode {justify-self:end;font:700 9px/1 system-ui;letter-spacing:.16em;color:#705c4f}
+.magazine-toolbar-title {
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;
+  color:#29241f;font:650 clamp(13px,3.75vw,16px)/1.25 system-ui;
+}
+.magazine-wordmark {
+  justify-self:end;text-align:right;font:800 clamp(15px,4.6vw,20px)/1 system-ui;letter-spacing:-.8px;white-space:nowrap;
+}
 .magazine-progress {position:absolute;bottom:-1px;inset-inline:0;height:2px;pointer-events:none}
 .magazine-progress i {display:block;width:0;height:100%;background:#963d2c}
 .magazine-scroll {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#f7f3e8}
@@ -43,7 +48,7 @@
 .magazine-copy {max-width:610px;margin:auto;padding:0 24px}
 .magazine-copy p {margin:0 0 20px;font:400 clamp(18px,4.8vw,23px)/1.52 Georgia,serif}
 .magazine-copy .magazine-lead::first-letter {
-  float:left;padding:5px 7px 0 0;color:#8c3b2c;font:700 52px/.76 Georgia,serif;
+  float:left;padding:0 .11em 0 0;color:#8c3b2c;font:700 3.65em/.8 Georgia,serif;
 }
 .magazine-copy h2 {margin:31px 0 8px;font:700 clamp(25px,6.7vw,34px)/1.04 Georgia,serif;letter-spacing:-.045em}
 .magazine-pull {margin:28px 0 27px;padding:11px 0 11px 15px;border-left:2px solid #a84b36}
@@ -57,9 +62,9 @@
 .magazine-footer span {margin-left:3px}
 
 .magazine-kicker,.magazine-credit {text-transform:uppercase}
-.magazine-back {display:grid;place-items:center;padding:0;border-radius:8px}
+.magazine-back {display:grid;place-items:center;padding:0;border:0;border-radius:50%;outline:0 solid transparent;color:#302821}
 .magazine-back svg {width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.magazine-back:focus-visible {outline:2px solid #963d2c;outline-offset:-4px}
+.magazine-back:focus-visible {outline:1px solid #876b5766;outline-offset:-5px}
 .magazine-inline-source {display:inline-block;margin:-7px 0 22px;font:650 13px/1.3 system-ui;color:#8c3b2c;text-decoration:underline;text-underline-offset:2px}
 .magazine-cover.magazine-interlude figcaption {padding-inline:0}
 .magazine-cover.magazine-interlude img {aspect-ratio:1.85;border-radius:6px}
@@ -121,4 +126,13 @@ body.immersive-feed .story-bars [data-story-more] {display:none}
 .magazine-reconstructed-photo img {display:block;width:100%;height:auto}
 .magazine-reconstructed-photo figcaption {
   padding:7px 24px 0;color:#6e6257;font:500 11px/1.35 system-ui;
+}
+
+/* True two-line drop capital where the browser supports baseline alignment. */
+@supports (initial-letter:2) or (-webkit-initial-letter:2) {
+  .magazine-copy .magazine-lead::first-letter {
+    float:none;padding:0;margin-inline-end:.12em;font-family:Georgia,serif;
+    font-size:inherit;font-weight:700;line-height:inherit;
+    -webkit-initial-letter:2;initial-letter:2;
+  }
 }

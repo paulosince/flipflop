@@ -22,13 +22,14 @@ export function createMagazineReader(onNext){
   dialog.innerHTML=`
     <div class="magazine-toolbar">
       <button type="button" class="magazine-back" aria-label="Voltar ao carrossel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-      <span class="magazine-wordmark">flip flop</span><span class="magazine-mode">LEITURA</span>
+      <span class="magazine-toolbar-title"></span><span class="magazine-wordmark">flip flop</span>
       <div class="magazine-progress" aria-hidden="true"><i></i></div>
     </div>
     <div class="magazine-scroll"></div>`;
   document.body.append(dialog);
   const scroll=dialog.querySelector('.magazine-scroll');
   const back=dialog.querySelector('.magazine-back');
+  const toolbarTitle=dialog.querySelector('.magazine-toolbar-title');
   const progress=dialog.querySelector('.magazine-progress i');
   const update=()=>{
     const length=scroll.scrollHeight-scroll.clientHeight;
@@ -58,6 +59,8 @@ export function createMagazineReader(onNext){
     open(article,mag,fromPage){
       if(dialog.open)return false;
       origin=article;
+      toolbarTitle.textContent=mag.title;
+      toolbarTitle.title=mag.title;
       returnFocus=document.activeElement;
       if(Array.isArray(mag.transcribedPages)){
         scroll.innerHTML=`<article class="magazine-story magazine-transcribed">
