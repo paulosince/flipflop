@@ -38,7 +38,9 @@ function syncLikes() {
     const mine = currentUser ? row?.mine === direction : getState()[direction === 1 ? 'liked' : 'disliked'].includes(id);
     button.setAttribute('aria-pressed', String(mine));
     button.setAttribute('aria-label', (mine ? 'Retirar ' : 'Dar ') + kind);
-    button.querySelector('[data-total]').textContent = currentUser && row?.[direction === 1 ? 'flips' : 'flops'] || '';
+    const count = row?.[direction === 1 ? 'flips' : 'flops'] || 0;
+    if (currentUser) button.setAttribute('aria-description', count + ' votos');
+    else button.removeAttribute('aria-description');
     button.disabled = pendingLikes.has(id);
   }
 }

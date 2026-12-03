@@ -29,7 +29,7 @@ export function renderPost(post, state) {
     return `<span style="--tag-hue:${hue}">${escapeHtml(theme)}</span>`;
   }).join('');
   const thumb = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10zm3 0 4-7c2-1 3 1 2 4l-1 3h5a2 2 0 0 1 2 2l-2 7c-.3 1.2-1 2-3 2h-7z"/></svg>';
-  const voteButton = (direction, label) => `<button data-post="${post.id}" data-vote="${direction}" aria-label="Dar ${label}" aria-pressed="false">${thumb}<strong>${label}</strong><span data-total></span></button>`;
+  const voteButton = (direction, label) => `<button data-post="${post.id}" data-vote="${direction}" aria-label="Dar ${label}" aria-pressed="false">${thumb}</button>`;
   const progress = index => post.slides.length > 1 ? `<div class="story-controls"><div class="story-bars" aria-label="Páginas">${post.slides.map((_, page) => `<button data-page="${page}" aria-label="Página ${page+1} de ${post.slides.length}" aria-current="${index===page}"><i style="--fill:${page<index ? 1 : 0}"></i></button>`).join('')}</div><button class="story-pause" data-story-pause aria-label="Pausar avanço automático">Ⅱ</button></div>` : '';
   const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual" data-post-visual="${post.id}" data-index="${i}">
     <div class="flip-inner">
