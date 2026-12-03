@@ -44,7 +44,7 @@ export function initStories({feed, slides, vote, onPage, notify}) {
         await stack.animate(frames,{duration:reduced()?220:480,easing:'ease-in'}).finished;
       }
       if (next) feed.querySelector('[data-id="'+next+'"]')?.scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});
-      notify(direction === 1 ? 'Flip 👍' : 'Flop 👎');
+      notify(direction === 1 ? 'Flip ❤️' : 'Flop 💩');
     } finally {
       submitting.delete(id);
       if (stack) clearFeedback(stack);
