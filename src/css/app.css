@@ -292,11 +292,11 @@ html:has(.home-feed) {
 /* Keep snap targets stable as the mobile browser chrome moves. */
 .feed .deck-stack .post-visual {height:max(320px,calc(100svh - 200px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
 .home-feed .feed > .post-card {scroll-snap-stop:normal}
-.feed .book-post .deck {padding-bottom:36px}
-.feed .book-post .flip-front .scene-image {object-fit:cover;object-position:center}
-.feed .book-post .flip-front:has(.scene-image) .visual-caption {font-size:clamp(21px,5.8vw,32px);max-height:78%;overflow:auto;user-select:text}
-.feed .book-post .flip-front:has(.scene-image) .visual-caption small {font-size:clamp(15px,3.9vw,19px);line-height:1.35}
-.feed .book-post .flip-front:has(.scene-image) :is(.visual-caption,.visual-caption small,.visual-label) {color:white;text-shadow:0 1px 4px #161311,0 0 8px #161311}
-.feed .book-post .flip-front :is(.orb-ring,.visual-orb,.visual-count){display:none}
+.feed .news-post .deck {padding-bottom:36px}
+.feed .news-post .flip-front .scene-image {object-fit:cover;object-position:center}
+.feed .news-post .flip-front:has(.scene-image) .visual-caption {font-size:clamp(21px,5.8vw,32px);max-height:78%;overflow:auto;user-select:text}
+.feed .news-post .flip-front:has(.scene-image) .visual-caption small {font-size:clamp(15px,3.9vw,19px);line-height:1.35}
+.feed .news-post .flip-front:has(.scene-image) :is(.visual-caption,.visual-caption small,.visual-label) {color:white;text-shadow:0 1px 4px #161311,0 0 8px #161311}
+.feed .news-post .flip-front :is(.orb-ring,.visual-orb,.visual-count){display:none}
 
 html:has(.home-feed){scroll-behavior:auto}

@@ -22,11 +22,14 @@ export function renderPost(post, state) {
       </div>
       <div class="flip-face flip-back">
         <button class="flip-trigger flip-return" data-flip="${post.id}" aria-label="Voltar para a frente do card">↻<span>voltar</span></button>
-        <div class="flip-back-copy"><span class="flip-kicker">${escapeHtml(post.reverseKicker || 'O outro lado')}</span><h3>${escapeHtml(post.reverseTitle || post.title || post.category)}</h3>${post.reverseCopy ? `<p class="reverse-story">${escapeHtml(post.reverseCopy)}</p>` : ''}${backDetails}${(post.book || post.slides.length > 1) ? '' : `<button class="flop-button" data-flop="${post.id}">↥ flop · anotar uma ideia</button>`}</div>
+        <div class="flip-back-copy"><span class="flip-kicker">${escapeHtml(post.reverseKicker || 'O outro lado')}</span><h3>${escapeHtml(post.reverseTitle || post.title || post.category)}</h3>${post.reverseCopy ? `<p class="reverse-story">${escapeHtml(post.reverseCopy)}</p>` : ''}${backDetails}${(post.book || post.format === 'noticia' || post.slides.length > 1) ? '' : `<button class="flop-button" data-flop="${post.id}">↥ flop · anotar uma ideia</button>`}</div>
       </div>
     </div>
   </div>`;
   const carousel = post.slides.length > 1;
+  if (post.format === 'noticia' && !carousel) {
+    return `<article class="post-card news-post" data-id="${post.id}" data-kind="${post.kind}" data-topics="${escapeHtml(post.tags.join(' '))}"><section class="deck"><div class="deck-stack">${visual(post.slides[0], 0)}</div></section></article>`;
+  }
   const cover = carousel ? `<section class="deck" data-deck="${post.id}" aria-label="Carrossel">
     ${post.sound === "harbor" ? `<button class="harbor-sound" data-harbor-sound aria-label="Som do cais" aria-pressed="false">♫ Som do cais</button>` : ""}
     <div class="deck-stack">

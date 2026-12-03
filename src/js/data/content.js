@@ -8,6 +8,32 @@ export const categories = [
 ];
 
 export const posts = [
+  {
+    id: 'balkh-nome-na-receita',
+    kind: 'ideas',
+    visual: 'reportagem',
+    format: 'noticia',
+    category: 'Política',
+    tags: ['#politica', '#direitos-das-mulheres', '#afeganistao'],
+    title: 'Nome da paciente: “esposa do engenheiro”.',
+    caption: 'Em Balkh, no Afeganistão, uma receita médica identifica a paciente pela profissão do marido.',
+    turnLabel: 'fontes',
+    reverseKicker: 'Política · Afeganistão',
+    reverseTitle: 'O que está escrito na receita',
+    reverseCopy: 'Em 1º de dezembro de 2026, o Afghanistan International publicou a imagem de uma receita de Balkh. No campo do nome da paciente, lê-se “esposa do engenheiro”, em tradução para o português. Uma paciente também contou à reportagem que sua receita trazia o nome e a profissão do marido no lugar do nome dela.',
+    readings: [{
+      title: 'Ver a receita e ler os depoimentos',
+      url: 'https://www.afintl.com/en/202612013091',
+      note: 'Seis profissionais de saúde relataram a aplicação da ordem por autoridades do Talibã em hospitais públicos e privados da província. A reportagem registrou diferenças entre hospitais.'
+    }],
+    slides: [{
+      title: 'Nome da paciente: “esposa do engenheiro”.',
+      subtitle: 'Foi assim que preencheram uma receita médica em Balkh, no Afeganistão. Ela entrou no consultório com um nome. No papel, coube até a profissão do marido. O nome dela, não.',
+      label: 'Política · Balkh',
+      alt: 'Ilustração editorial de uma mão segurando uma receita no balcão de uma clínica.',
+      image: new URL('../../assets/balkh.webp', import.meta.url).href
+    }]
+  },
   ...bookPosts.slice().reverse(),
   {
     "id": "hangar-vazio",
