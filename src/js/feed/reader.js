@@ -1,3 +1,4 @@
+import {captureCard,frameBox,morphCard} from './reader-motion.js';
 import {FEED_CUBE_LIMIT} from './deck-layout.js';
 import {createMagazineReader} from './magazine.js';
 import {focusedPost} from './focused-post.js';
@@ -12,7 +13,11 @@ export function createReader({feed,scroller,magazines=new Map(),getPage=()=>0,se
   closeButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
   closeButton.hidden=true;
   root.append(closeButton);
-  let active=false,returnFocus,entryId;
+  let active=false,returnFocus,entryId,transition;
+  function transitionTo(snapshot,article,mode){
+    transition?.cancel();
+    transition=morphCard(snapshot,frameBox(article),{pane:scroller,mode});
+  }
   const magazine=createMagazineReader(article=>{
     const next=article?.nextElementSibling;
     if(next?.matches('.post-card'))align(next);
@@ -36,6 +41,7 @@ export function createReader({feed,scroller,magazines=new Map(),getPage=()=>0,se
     if(active||!article?.isConnected||!feed.contains(article))return false;
     const story=magazines.get(article.dataset.id);
     if(story)return magazine.open(article,story,fromPage);
+    const snapshot=captureCard(article);
     entryId=article.dataset.id;
     returnFocus=document.activeElement;
     // Browser Back closes the immersive mode instead of leaving the app.
@@ -43,17 +49,20 @@ export function createReader({feed,scroller,magazines=new Map(),getPage=()=>0,se
     apply(article,true);
     const deck=article.querySelector('[data-deck]');
     if(fromPage!==null&&deck?.querySelector('.deck-stack')?.children[fromPage])setPage(deck,fromPage);
+    transitionTo(snapshot,article,'expand');
     closeButton.focus({preventScroll:true});
     return true;
   }
   function exit(){
     if(!active)return;
     const article=focusedPost(feed,innerHeight)||[...feed.querySelectorAll(':scope > .post-card')].find(card=>card.dataset.id===entryId);
+    const snapshot=captureCard(article);
     // A post read beyond the preview may still be at that page when visited later.
     for(const deck of feed.querySelectorAll('[data-deck]')){
       if(getPage(deck)>=FEED_CUBE_LIMIT)setPage(deck,FEED_CUBE_LIMIT-1);
     }
     apply(article,false);
+    transitionTo(snapshot,article,'return');
     if(returnFocus?.isConnected&&article?.contains(returnFocus))returnFocus.focus({preventScroll:true});
   }
   function close(){

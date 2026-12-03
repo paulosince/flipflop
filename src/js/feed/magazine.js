@@ -1,3 +1,5 @@
+import {captureCard,morphCard,viewportBox} from './reader-motion.js';
+
 const esc = (value = '') => String(value).replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const figure = (src,alt,lazy=false) => `<figure class="magazine-cover${lazy?' magazine-interlude':''}"><img src="${esc(src)}" alt="${esc(alt)}"${lazy?' loading="lazy"':''}><figcaption>Imagem ilustrativa do carrossel.</figcaption></figure>`;
 
@@ -20,13 +22,16 @@ export function createMagazineReader(onNext){
   dialog.className='magazine-reader';
   dialog.setAttribute('aria-labelledby','magazine-title');
   dialog.innerHTML=`
+    <div class="magazine-transition-pane">
     <div class="magazine-toolbar">
       <button type="button" class="magazine-back" aria-label="Voltar ao carrossel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <span class="magazine-toolbar-title"></span><span class="magazine-wordmark">flip flop</span>
       <div class="magazine-progress" aria-hidden="true"><i></i></div>
     </div>
-    <div class="magazine-scroll"></div>`;
+    <div class="magazine-scroll"></div>
+    </div>`;
   document.body.append(dialog);
+  const pane=dialog.querySelector('.magazine-transition-pane');
   const scroll=dialog.querySelector('.magazine-scroll');
   const back=dialog.querySelector('.magazine-back');
   const toolbarTitle=dialog.querySelector('.magazine-toolbar-title');
@@ -37,15 +42,37 @@ export function createMagazineReader(onNext){
   };
   scroll.addEventListener('scroll',update,{passive:true});
   scroll.addEventListener('load',update,true);
-  let origin,returnFocus,advance=false;
-  function exit(){
+  let origin,returnFocus,advance=false,closeRequested=false,exiting=false,transition;
+  function animate(snapshot,mode){
+    transition?.cancel();
+    const animation=morphCard(snapshot,viewportBox(),{mount:dialog,pane,mode});
+    transition=animation;
+    dialog.classList.toggle('magazine-morphing',Boolean(animation));
+    animation?.finished.then(()=>{
+      if(transition===animation){transition=null;dialog.classList.remove('magazine-morphing');}
+    });
+    return animation?.finished;
+  }
+  function finishExit(){
     if(!dialog.open)return;
     dialog.close();
+    closeRequested=exiting=false;
     if(advance){advance=false;onNext(origin);}
     else if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
   }
+  async function exit(){
+    if(!dialog.open||exiting)return;
+    exiting=true;
+    // If Back arrives during the opening animation, complete that move first.
+    if(transition)await transition.finished;
+    const snapshot=advance?null:captureCard(origin);
+    const animation=animate(snapshot,'fold');
+    if(animation)await animation;
+    finishExit();
+  }
   function close(next=false){
-    if(!dialog.open)return;
+    if(!dialog.open||closeRequested||exiting)return;
+    closeRequested=true;
     advance=next;
     if(history.state?.flipFlopMagazine)history.back();
     else exit();
@@ -58,6 +85,7 @@ export function createMagazineReader(onNext){
     isOpen:()=>dialog.open,close,
     open(article,mag,fromPage){
       if(dialog.open)return false;
+      const snapshot=captureCard(article);
       origin=article;
       toolbarTitle.textContent=mag.title;
       toolbarTitle.title=mag.title;
@@ -97,6 +125,7 @@ export function createMagazineReader(onNext){
       const start=fromPage==null?null:scroll.querySelector('[data-story-page="'+(fromPage+1)+'"]');
       scroll.scrollTop=start?scroll.scrollTop+start.getBoundingClientRect().top-scroll.getBoundingClientRect().top-14:0;
       update();
+      animate(snapshot,'expand');
       back.focus({preventScroll:true});
       return true;
     }

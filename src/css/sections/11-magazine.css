@@ -136,3 +136,26 @@ body.immersive-feed .story-bars [data-story-more] {display:none}
     -webkit-initial-letter:2;initial-letter:2;
   }
 }
+
+/* The magazine moves independently of the inert feed behind its dialog. */
+.magazine-transition-pane {
+  display:flex;flex-direction:column;width:100%;height:100%;min-height:0;
+  overflow:hidden;background:#f7f3e8;transform-origin:0 0;
+}
+.magazine-reader.magazine-morphing,.magazine-reader.magazine-morphing::backdrop {background:transparent}
+.reader-morph-ghost.feed {
+  display:block!important;position:fixed!important;inset:auto;z-index:1000;
+  padding:0!important;margin:0!important;overflow:hidden!important;
+  transform-origin:0 0;pointer-events:none;border-radius:22px;isolation:isolate;
+}
+.reader-morph-ghost.feed > .post-card,
+.reader-morph-ghost.feed .post-card > .deck,
+.reader-morph-ghost.feed .deck > .card-frame,
+.reader-morph-ghost.feed .card-frame > .deck-stack,
+.reader-morph-ghost.feed .deck-stack > .post-visual {
+  box-sizing:border-box;position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;transform:none;animation:none!important;box-shadow:none!important;
+}
+.reader-morph-ghost.feed .deck-stack > .post-visual,
+.reader-morph-ghost.feed .deck-stack > .post-visual > .flip-inner {border-radius:0}
