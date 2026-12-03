@@ -391,3 +391,4 @@ html,body {background:var(--header-tone,#b8b1ab)}
 #route-state:not([hidden]) {max-width:600px;margin:auto;padding:16px 24px;color:#292737}
 .share-options button:disabled {opacity:.55}
 @media(max-width:360px){.card-social button{min-width:32px}.card-social{left:49%}.card-sound,.feed .deck .flip-front .flip-trigger{padding-inline:7px}}
+.card-social [data-vote][aria-pressed="true"] svg {fill:none;stroke:#ffdc8f;stroke-width:3}

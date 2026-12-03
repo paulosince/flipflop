@@ -1,16 +1,14 @@
 import {rpc, setupSharing} from './social.js';
 import { trackReading } from './reading-interest.js';
 import { initHarbor } from './harbor-sound.js';
-import { categories, posts } from './data/content.js';
-import { getState, subscribe, toggleLiked, toggleSaved, saveNote, setFilter, setView } from './state.js';
+import { posts } from './data/content.js';
+import { getState, subscribe, toggleVote, toggleSaved, saveNote, setFilter, setView } from './state.js';
 import { initAuth, subscribeAuth, signInWithGoogle, signOut } from './auth.js';
 import { renderPost } from './components/post.js';
 
 const feed = document.querySelector('#feed');
-const topicScores = new Map();
-let profileRequest = 0;
+
 const reading = trackReading(feed, posts);
-const stories = document.querySelector('#stories');
 const toast = document.querySelector('#toast');
 const audio = document.querySelector('#audio-player');
 const slides = new Map(posts.map((post) => [post.id, 0]));
@@ -31,31 +29,37 @@ if (sharedPost) {
 }
 
 function syncLikes() {
-  for(const button of feed.querySelectorAll('.card-social [data-like]')) {
-    const id=button.dataset.like, row=totals.get(id);
-    const mine=currentUser ? Boolean(row?.mine) : getState().liked.includes(id);
-    button.setAttribute('aria-pressed',String(mine));
-    button.setAttribute('aria-label',mine?'Remover curtida':'Curtir');
-    button.querySelector('[data-total]').textContent=currentUser && row?.total ? row.total : '';
-    button.disabled=pendingLikes.has(id);
+  for (const button of feed.querySelectorAll('.card-social [data-vote]')) {
+    const id = button.dataset.post, direction = Number(button.dataset.vote);
+    const row = totals.get(id);
+    const kind = direction === 1 ? 'Flip' : 'Flop';
+    const mine = currentUser ? row?.mine === direction : getState()[direction === 1 ? 'liked' : 'disliked'].includes(id);
+    button.setAttribute('aria-pressed', String(mine));
+    button.setAttribute('aria-label', (mine ? 'Retirar ' : 'Dar ') + kind);
+    button.querySelector('[data-total]').textContent = currentUser && row?.[direction === 1 ? 'flips' : 'flops'] || '';
+    button.disabled = pendingLikes.has(id);
   }
+}
+function refreshVotes() {
+  if (['flips','flops'].includes(getState().view)) paintFeed(getState());
+  else syncLikes();
 }
 async function loadLikes() {
   const request=++likesRequest;
   if (!currentUser) return;
-  const rows=await rpc('like_summary');
+  const rows=await rpc('vote_summary');
   if(request!==likesRequest)return;
-  totals=new Map(rows.map(row=>[row.item_id,row]));likesReady=true;syncLikes();
+  totals=new Map(rows.map(row=>[row.item_id,row]));likesReady=true;refreshVotes();
 }
-async function likePost(id) {
-  if(!currentUser){toggleLiked(id);return;}
+async function likePost(id, direction) {
+  if(!currentUser){toggleVote(id,direction);return;}
   if(pendingLikes.has(id))return;
   const owner=currentUser.id;
   pendingLikes.add(id);syncLikes();
   try {
     if(!likesReady)await loadLikes();
     if(currentUser?.id!==owner || !likesReady)return;
-    await rpc('set_like',{post:id,wanted:!totals.get(id)?.mine});
+    await rpc('set_vote',{post:id,choice:totals.get(id)?.mine === direction ? 0 : direction});
     if(currentUser?.id===owner)await loadLikes();
   } catch(err){likesReady=false;showToast(err.message);}
   finally{pendingLikes.delete(id);syncLikes();}
@@ -86,13 +90,18 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove('visible'), 2300);
 }
 
-function renderStories() {
-  stories.innerHTML = categories.map((category) => `<button class="story" data-category="${esc(category.id)}"><span class="story-art"><span>${esc(category.symbol)}</span></span><span class="story-label">${esc(category.label)}</span></button>`).join('');
-}
-
 function visiblePosts(state) {
   let list = sharedPost && state.view === 'home' ? [sharedPost,...posts.filter(p=>p!==sharedPost)] : [...posts];
-  if (state.view === 'flops') list = list.filter((post) => state.saved.includes(post.id) || Boolean(state.notes?.[post.id]?.trim()));
+  if (state.view === 'saved') list = list.filter((post) => state.saved.includes(post.id) || Boolean(state.notes?.[post.id]?.trim()));
+  if (state.view === 'flips' || state.view === 'flops') {
+    const score = post => {
+      if (!currentUser) return Number(state[state.view === 'flips' ? 'liked' : 'disliked'].includes(post.id));
+      const row = totals.get(post.id);
+      const balance = Number(row?.flips || 0) - Number(row?.flops || 0);
+      return state.view === 'flips' ? balance : -balance;
+    };
+    list = list.filter(post => score(post) > 0).sort((a,b) => score(b) - score(a));
+  }
   if (state.filter === 'audio') list = list.filter((post) => post.kind === 'audio');
   if (state.filter === 'ideas') list = list.filter((post) => post.kind !== 'audio');
   return list;
@@ -101,13 +110,13 @@ function visiblePosts(state) {
 function renderFeed(state, animate = false) {
   if (animate && feed.children.length) {
     feed.classList.add('is-leaving');
-    window.setTimeout(() => paintFeed(state), 180);
+    window.setTimeout(() => paintFeed(getState()), 180);
   } else paintFeed(state);
 }
 function paintFeed(state) {
   let list = visiblePosts(state);
-  if (state.view === 'flips') list.sort((a,b) => (topicScores.get(b.tags[0]) || 0) - (topicScores.get(a.tags[0]) || 0));
-  feed.innerHTML = list.length ? list.map((post) => renderPost(post, state)).join('') : `<div class="empty-state"><span>▱</span><h3>Seus Flops começam aqui.</h3><p>Guarde um conteúdo ou anote uma ideia para voltar a ela quando quiser.</p><button class="pill-button" data-view="home">Voltar ao Home</button></div>`;
+  const empty = {flips:'Nenhum post com mais Flips por aqui.',flops:'Nenhum post com mais Flops por aqui.',saved:'Você ainda não guardou nenhum post.'};
+  feed.innerHTML = list.length ? list.map(post => renderPost(post,state)).join('') : `<div class="empty-state"><h3>${empty[state.view] || 'Nenhum post por aqui.'}</h3><button class="pill-button" data-view="home">Voltar ao início</button></div>`;
   feed.classList.remove('is-leaving');
   bindSlidePositions();
   syncPlayer();
@@ -132,7 +141,6 @@ function applyView(state, animate = false) {
   document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === state.view));
   document.body.classList.toggle('home-feed', state.view === 'home');
   const isSocialPlaceholder = ['friends', 'messages'].includes(state.view);
-  document.querySelector('.stories-section').hidden = state.view !== 'flips';
   document.querySelector('.feed-section').hidden = isSocialPlaceholder;
   const routeState = document.querySelector('#route-state');
   routeState.hidden = !isSocialPlaceholder;
@@ -142,17 +150,8 @@ function applyView(state, animate = false) {
 }
 
 
-async function refreshInterests() {
-  const generation = ++profileRequest;
-  const interests = await reading.interests().catch(() => []);
-  if (generation !== profileRequest) return;
-  topicScores.clear();
-  for (const topic of interests) topicScores.set(topic.tag, topic.score);
-  if (getState().view === 'flips') paintFeed(getState());
-}
-
 function navigate(view) {
-  if (view === 'flips') refreshInterests();
+  document.querySelector('#auth-modal').hidden = true;
   if (!view) return;
   setView(view);
   document.querySelector('.main-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -196,13 +195,12 @@ function seek(id, event) {
   audio.currentTime = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)) * (audio.duration || posts.find((post) => post.id === id).duration);
 }
 
-renderStories();
 applyView(getState());
 let previous=getState();
 subscribe(state=>{
   const likesOnly=previous.liked!==state.liked;
   previous=state;
-  if(likesOnly)syncLikes();else applyView(state,true);
+  if(likesOnly)refreshVotes();else applyView(state,true);
 });
 
 document.addEventListener('click', async (event) => {
@@ -253,19 +251,14 @@ document.addEventListener('click', async (event) => {
     feed.querySelector(`[data-id="${id}"]`)?.classList.remove('note-open');
   }
   if (target.matches('[data-filter]')) setPostFilter(target.dataset.filter);
-  if (target.matches('[data-category]')) {
-    const category = categories.find((item) => item.id === target.dataset.category);
-    if (category?.id === 'sound') setPostFilter('audio');
-    else if (category?.id === 'art') setPostFilter('ideas');
-    else showToast(`${category?.label}: estamos preparando esse Flip.`);
-    document.querySelector('.feed-section').scrollIntoView({ behavior: 'smooth' });
-  }
+
   if (target.matches('[data-save]')) {
     const wasSaved = getState().saved.includes(target.dataset.save);
     toggleSaved(target.dataset.save);
     showToast(wasSaved ? 'Removido dos guardados.' : 'Guardado para depois.');
   }
-  if (target.matches('[data-like]')) likePost(target.dataset.like);
+  if (target.matches('[data-vote]')) likePost(target.dataset.post,Number(target.dataset.vote));
+  if (target.matches('[data-like]')) likePost(target.dataset.like,1);
   if (target.matches('[data-page]')) {
     turnDeck(target.closest('[data-deck]'), Number(target.dataset.page));
   }
@@ -292,7 +285,7 @@ function updateAuthUI(user) {
   totals.clear();likesReady=false;syncLikes();
   if(user)loadLikes().catch(()=>{});
   if(getState().view==='messages')showInbox();
-  refreshInterests();
+  refreshVotes();
   document.querySelectorAll('[data-auth-button]').forEach((button) => {
     button.hidden = Boolean(user);
     button.textContent = button.classList.contains('desktop-auth') ? 'Entrar com Google' : 'Entrar';
@@ -321,7 +314,6 @@ async function setReadingPreference(paused) {
     return false;
   } finally {
     syncReadingPreference();
-    refreshInterests();
   }
 }
 preferenceButton.addEventListener('click', () => setReadingPreference(!reading.isPaused()));

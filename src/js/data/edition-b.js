@@ -11,6 +11,7 @@ export const editionB = [
     url: 'https://worldathletics.org/heritage/news/dick-fosbury-flop',
     excerpt: 'helped by advances in landing pits to much safer all-foam beds',
     about: 'A federação internacional reconstitui a final de 1968 e os anos de experimentação de Fosbury e de outros atletas. A fotografia mostra a técnica em uma competição escolar posterior.',
+    secondImage: new URL('../../assets/continuacoes/fosbury.svg', import.meta.url).href, secondAlt: 'Esquema do sarrafo e da trajetória de queda sobre o colchão de espuma.',
     image: art('salto'), alt: 'Atleta arqueia as costas sobre o sarrafo. Fotografia de KevyMulchers, CC BY-SA 4.0.', cover: art('wa'),
     credit: 'Fotografia de KevyMulchers · CC BY-SA 4.0', imageSource: 'https://commons.wikimedia.org/wiki/File:High_School_Track_and_Field_Athlete_in_the_High_Jump.jpg', imageLicense: 'https://creativecommons.org/licenses/by-sa/4.0/'
   },
@@ -23,6 +24,7 @@ export const editionB = [
     work: 'Pale Blue Dot Revisited', url: 'https://www.jpl.nasa.gov/news/pale-blue-dot-revisited/',
     excerpt: 'Rays of sunlight scattered within the camera optics stretch across the scene',
     about: 'Ao publicar uma nova versão da fotografia de 1990, o Laboratório de Propulsão a Jato explicou a posição da Voyager e a origem das faixas luminosas.',
+    secondImage: new URL('../../assets/continuacoes/voyager.svg', import.meta.url).href, secondAlt: 'Esquema da luz atravessando uma lente e alcançando o sensor.',
     image: art('terra'), alt: 'A Terra surge como um ponto minúsculo sobre uma faixa clara na foto da Voyager 1.', cover: art('nasa'),
     credit: 'NASA/JPL-Caltech'
   },
@@ -35,6 +37,7 @@ export const editionB = [
     work: 'Punch Cards', url: 'https://www.si.edu/spotlight/punch-cards',
     excerpt: 'one for each row of the weave',
     about: 'A coleção acompanha os cartões perfurados dos teares às máquinas de processamento de dados. A flor é um exemplo imaginado para seguir o percurso de um desenho.',
+    secondImage: new URL('../../assets/continuacoes/jacquard.svg', import.meta.url).href, secondAlt: 'Quatro cartões perfurados em sequência.',
     image: art('tear'), alt: 'Cartões perfurados pendem de um tear Jacquard no Museu Nacional da Escócia. Foto de Stephencdickson, CC BY-SA 4.0.', cover: art('si'),
     credit: 'Fotografia de Stephencdickson · CC BY-SA 4.0', imageSource: 'https://commons.wikimedia.org/wiki/File:A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg', imageLicense: 'https://creativecommons.org/licenses/by-sa/4.0/'
   },
@@ -60,6 +63,7 @@ export const editionB = [
     work: 'Mars Climate Orbiter', url: 'https://science.nasa.gov/mission/mars-climate-orbiter/',
     excerpt: 'The discrepancy caused errors in trajectory calculations',
     about: 'O histórico da missão descreve seu objetivo científico, o último contato e a incompatibilidade de unidades. A imagem é uma concepção artística da sonda.',
+    secondImage: new URL('../../assets/continuacoes/marte.svg', import.meta.url).href, secondAlt: 'Comparação das unidades de impulso usadas pelas duas equipes.',
     image: art('marte'), alt: 'Ilustração da Mars Climate Orbiter, com sua antena voltada para fora e Marte logo abaixo.', cover: art('nasa'),
     credit: 'Ilustração da NASA/JPL-Caltech'
   },
@@ -85,6 +89,7 @@ export const editionB = [
     work: 'What is SOFAR?', url: 'https://oceanservice.noaa.gov/facts/sofar.html',
     excerpt: 'scientists tested a theory that low-frequency sound could travel long distances in the deep ocean',
     about: 'A agência oceânica americana reconta o teste entre dois navios e ilustra o canal acústico submarino. As 900 milhas do relato correspondem a aproximadamente 1.450 km.',
+    secondImage: new URL('../../assets/continuacoes/som.svg', import.meta.url).href, secondAlt: 'Trajetória esquemática do som dentro do canal oceânico.',
     image: art('som'), alt: 'Ilustração da NOAA mostra os caminhos percorridos pelo som dentro do oceano.', cover: art('noaa'), credit: 'NOAA Ocean Service'
   },
   {
@@ -96,6 +101,7 @@ export const editionB = [
     work: 'How are different map projections used?', url: 'https://www.usgs.gov/faqs/how-are-different-map-projections-used',
     excerpt: "distances and areas on Mercator projection maps are grossly distorted near the map's polar regions",
     about: 'O serviço geológico dos Estados Unidos explica quais propriedades geométricas diferentes projeções conservam e em quais regiões a distorção aumenta.',
+    secondImage: new URL('../../assets/continuacoes/mercator.svg', import.meta.url).href, secondAlt: 'Grade de Mercator com espaçamento crescente entre paralelos em direção aos polos.',
     image: art('mapa'), alt: 'Mapa-múndi de Mercator com meridianos paralelos e regiões polares ampliadas. Mapa de Strebe, CC BY-SA 3.0.', cover: art('usgs'),
     credit: 'Mapa de Strebe · CC BY-SA 3.0', imageSource: 'https://commons.wikimedia.org/wiki/File:Mercator_projection_SW_lo-res.JPG', imageLicense: 'https://creativecommons.org/licenses/by-sa/3.0/'
   },
@@ -109,6 +115,7 @@ export const editionB = [
     excerpt: 'the objects were observed to undergo the same acceleration',
     about: 'A NASA reúne a filmagem e o relato do relatório científico preliminar da missão. O registro descreve a precisão com que os objetos foram soltos e observados.',
     videoUrl: 'https://www.youtube.com/watch?v=oYEgdZ3iEKA',
+    secondImage: new URL('../../assets/continuacoes/lua.svg', import.meta.url).href, secondAlt: 'Esquema da pena e do martelo caindo juntos.',
     image: art('lua'), alt: 'Registro da demonstração da Apollo 15 na superfície da Lua.', cover: art('nasa'), credit: 'NASA · Apollo 15'
   },
   {

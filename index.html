@@ -26,11 +26,6 @@
         <div class="topbar-actions"><button type="button" class="header-account" data-account aria-haspopup="dialog">Entrar</button></div>
       </header>
 
-      <section class="stories-section" aria-label="Temas para explorar">
-        <div class="section-heading"><h2>Assuntos</h2></div>
-        <div class="stories" id="stories"></div>
-      </section>
-
       <section class="feed-section" aria-label="Publicações">
         <div class="feed" id="feed"></div>
       </section>
@@ -40,12 +35,12 @@
   <nav class="mobile-nav" aria-label="Navegação principal">
     <button class="mobile-nav-item active" data-view="home"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></button>
     <button class="mobile-nav-item" data-view="friends"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.5A5.5 5.5 0 0 1 9 13h0a5.5 5.5 0 0 1 5.5 5.5V20M16 5.5a3 3 0 0 1 0 5.8M17 13a4.5 4.5 0 0 1 3.5 4.4V20"/></svg></span><span>Amigos</span></button>
-    <button class="mobile-nav-item" data-view="flips"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 8h8M8 12h5M3 7v13a2 2 0 0 0 2 2h11"/></svg></span><span>Flips</span></button>
-    <button class="mobile-nav-item" data-view="flops"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h11v18l-6.5-4L5.5 21V5A.5.5 0 0 1 6 4.5z"/><path d="M5.5 6H18"/></svg></span><span>Flops</span></button>
+    <button class="mobile-nav-item" data-view="flips"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></span><span>Flips</span></button>
+    <button class="mobile-nav-item" data-view="flops"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></span><span>Flops</span></button>
     <button class="mobile-nav-item" data-view="messages"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3-.6L4 20l1.6-4.4A7.4 7.4 0 0 1 5 12a7.5 7.5 0 1 1 15 .5Z"/><path d="M9 12h.01M12.5 12h.01M16 12h.01"/></svg></span><span>Mensagens</span></button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="auth-backdrop" id="auth-modal" hidden><section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="auth-close" data-auth-close aria-label="Fechar">×</button><img class="brand-mark auth-mark" src="src/assets/flipflop-icon.png" alt=""><p class="eyebrow">UM LUGAR PARA IDEIAS QUE FICAM</p><h2 id="auth-title">Entre no Flip Flop<span>.</span></h2><p>Guarde cards, vire páginas e anote o que ficou com você.</p><button class="google-button" id="google-sign-in"><span class="google-g">G</span> Continuar com Google</button><button class="google-button" id="google-sign-out" hidden>Sair da conta</button><button class="google-button" id="reading-preference">Pausar e zerar meu tempo de leitura</button><small class="auth-legal" id="auth-status-copy">Sua estante e suas notas ficam na sua conta.</small></section></div>
+  <div class="auth-backdrop" id="auth-modal" hidden><section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="auth-close" data-auth-close aria-label="Fechar">×</button><img class="brand-mark auth-mark" src="src/assets/flipflop-icon.png" alt=""><p class="eyebrow">UM LUGAR PARA IDEIAS QUE FICAM</p><h2 id="auth-title">Entre no Flip Flop<span>.</span></h2><p>Guarde cards, vire páginas e anote o que ficou com você.</p><button class="google-button" id="google-sign-in"><span class="google-g">G</span> Continuar com Google</button><button class="google-button" id="google-sign-out" hidden>Sair da conta</button><button class="google-button" data-view="saved">Meus guardados e notas</button><button class="google-button" id="reading-preference">Pausar e zerar meu tempo de leitura</button><small class="auth-legal" id="auth-status-copy">Sua estante e suas notas ficam na sua conta.</small></section></div>
   <dialog id="share-sheet" aria-labelledby="share-title">
     <div class="share-head"><h2 id="share-title">Compartilhar</h2><button data-close aria-label="Fechar">×</button></div>
     <p id="share-post-title"></p>

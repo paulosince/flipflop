@@ -5,8 +5,8 @@ Feed mobile-first de conhecimento, ideias e sons, em JavaScript vanilla com mód
 ## Identidade e navegação
 
 - Fundo de papel quente (`#FFF8EE`) com acentos em cobalto, goiaba, pistache e lavanda.
-- **Flips** são os assuntos que exploramos, como engenharia, política e psicologia.
-- **Flops** são os conteúdos que guardamos e as notas pessoais que fazemos.
+- **Flips** reúnem posts com saldo positivo de votos.
+- **Flops** reúnem posts com saldo negativo. Guardados e notas ficam acessíveis pelo perfil.
 - A navegação principal tem Home, Amigos, Flips, Flops e Mensagens. Amigos e Mensagens ainda são áreas iniciais; a prioridade da V1 é a curadoria do conteúdo.
 
 ## Rodar localmente
@@ -25,7 +25,7 @@ Abra `http://localhost:5173`. O build de produção usa `/flipflop/` como base p
 - `database/migrations/0001_initial.sql` define o modelo Postgres para conteúdo, slides, perfil, guardados, reações, notas e coleções.
 - O primeiro card de áudio está semeado no banco com URL de origem, informação de direitos e atribuição.
 
-O workflow em `.github/workflows/pages.yml` publica a pasta `dist` no GitHub Pages após cada push em `main`. A URL esperada é `https://paulosince.github.io/flipflop/`. A interface de login usa `@neon/auth`. As curtidas de visitantes ficam no navegador. As curtidas de contas autenticadas e os envios privados de posts usam a Neon Data API e as funções de 0002_social.sql. Guardados e notas permanecem locais. O navegador nunca deve receber `DATABASE_URL`.
+O workflow em `.github/workflows/pages.yml` publica a pasta `dist` no GitHub Pages após cada push em `main`. A URL esperada é `https://paulosince.github.io/flipflop/`. A interface de login usa `@neon/auth`. Os votos de visitantes ficam no navegador. Os votos de contas autenticadas e os envios privados de posts usam a Neon Data API e as funções de 0002_social.sql e 0003_votes.sql. Guardados e notas permanecem locais. O navegador nunca deve receber `DATABASE_URL`.
 
 ## Conteúdo de áudio
 

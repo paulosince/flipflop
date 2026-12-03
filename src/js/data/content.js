@@ -295,7 +295,7 @@ function dailyPost(story) {
     sourceInfo: {work, author, url, cover, excerpt, about, focus:story.focus || story.lesson, credit:story.credit, imageSource:story.imageSource, imageLicense:story.imageLicense, videoUrl:story.videoUrl},
     slides: [
       {title:story.title, subtitle:story.lead, image:story.image, alt:story.alt},
-      {title:story.turn, subtitle:story.lesson, image:story.secondImage || story.image, alt:story.secondAlt || story.alt}
+      {title:story.turn, subtitle:story.lesson, image:story.secondImage || story.cover, alt:story.secondAlt || `Capa de ${work}, de ${author}.`}
     ],
   };
 }
