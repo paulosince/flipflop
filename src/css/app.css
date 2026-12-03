@@ -424,7 +424,7 @@ html:has(.home-feed) {scroll-snap-type:none;scroll-padding-top:0}
 .mobile-nav {position:absolute;inset-inline:0;top:auto;margin-inline:auto;transform:none}
 
 .feed .deck:has(.side-votes) {padding-bottom:16px}
-.card-frame {isolation:isolate}
+.card-frame {isolation:isolate;--reaction-size:64px}
 .card-frame .deck-stack {z-index:1}
 .card-frame .deck-stack.paging {overflow:hidden;border-radius:22px}
 .feed .card-social.side-votes {
@@ -440,7 +440,7 @@ html:has(.home-feed) {scroll-snap-type:none;scroll-padding-top:0}
 .feed .side-votes button[data-vote] {
   position:absolute;z-index:1;top:50%;bottom:auto;translate:0 -50%;width:84px;height:84px;
   padding:0;background:transparent;border:none;box-shadow:none;border-radius:0;
-  font:64px/1 "Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  font:var(--reaction-size)/1 "Apple Color Emoji","Segoe UI Emoji",sans-serif;
 }
 .feed .side-votes button[data-vote="-1"] {left:max(-58px,-12.5vw);rotate:-12deg}
 .feed .side-votes button[data-vote="1"] {right:max(-58px,-12.5vw);rotate:12deg}
@@ -463,9 +463,11 @@ html:has(.home-feed) {scroll-snap-type:none;scroll-padding-top:0}
   padding:8px 22px;font:800 32px/1.1 system-ui,sans-serif;box-shadow:0 4px 24px #1114;opacity:var(--reaction-strength)
 }
 
-.side-votes .vote-particle {
-  position:absolute;z-index:2;top:calc(50% - 18px);
-  pointer-events:none;font:17px/1 "Apple Color Emoji","Segoe UI Emoji",sans-serif;
+.vote-plume {position:absolute;inset:0;z-index:3;pointer-events:none}
+.card-frame:has(.post-visual.show-back:not([inert])) .vote-plume {visibility:hidden}
+.vote-plume .vote-particle {
+  position:absolute;top:50%;pointer-events:none;
+  font:var(--reaction-size)/1 "Apple Color Emoji","Segoe UI Emoji",sans-serif;
 }
-.side-votes .vote-particle.flops {left:calc(32px - min(58px,12.5vw))}
-.side-votes .vote-particle.flips {left:calc(100% - 32px + min(58px,12.5vw))}
+.vote-particle.flops {left:calc(42px - min(58px,12.5vw))}
+.vote-particle.flips {left:calc(100% - 42px + min(58px,12.5vw))}

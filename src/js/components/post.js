@@ -50,7 +50,7 @@ export function renderPost(post, state) {
   const carousel = post.slides.length > 1;
   const stack = `<div class="deck-stack">${post.slides.map(visual).join('')}</div>`;
   const harbor = post.sound === 'harbor' ? '<button class="harbor-sound" data-harbor-sound aria-label="Som do cais" aria-pressed="false">♫ Som do cais</button>' : '';
-  const frame = `<div class="card-frame"><div class="card-social side-votes">${voteButton(-1,'Flop')}${voteButton(1,'Flip')}</div>${stack}${harbor}</div>`;
+  const frame = `<div class="card-frame"><div class="card-social side-votes">${voteButton(-1,'Flop')}${voteButton(1,'Flip')}</div>${stack}${harbor}<div class="vote-plume" aria-hidden="true"></div></div>`;
   if (post.format === 'noticia' && !carousel) {
     return `<article class="post-card news-post" data-id="${post.id}" data-kind="${post.kind}" data-topics="${escapeHtml(post.tags.join(' '))}"><section class="deck">${frame}</section></article>`;
   }

@@ -116,7 +116,7 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
 
   let plumeLayer, emitted, nextEmission = 0;
   function showVotePlumes(article, now) {
-    const layer = article?.querySelector('.side-votes');
+    const layer = article?.querySelector('.vote-plume');
     if (layer !== plumeLayer) {
       plumeLayer?.querySelectorAll('.vote-particle').forEach(particle => particle.remove());
       plumeLayer = layer;
@@ -135,16 +135,19 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
       particle.className = 'vote-particle ' + field;
       particle.setAttribute('aria-hidden','true');
       particle.textContent = direction === 1 ? '❤️' : '💩';
-      const drift = (Math.random()-.5)*18;
-      const height = 68 + Math.random()*68;
-      const tilt = (Math.random()-.5)*36;
+      // Both sides drift toward the photo as the reaction rises.
+      const inward = -direction * (48 + Math.random()*32);
+      const height = 104 + Math.random()*68;
+      const tilt = (Math.random()-.5)*32;
+      const pose = (x,y,scale,angle) =>
+        `translate(calc(-50% + ${x}px),calc(-50% - ${y}px)) rotate(${angle}deg) scale(${scale})`;
       layer.append(particle);
       const lift = particle.animate([
-        {opacity:0,transform:'translate(-50%,0) scale(.45)'},
-        {opacity:.98,offset:.18,transform:'translate(-50%,-18px) scale(1)'},
-        {opacity:.8,offset:.64,transform:'translate(calc(-50% + '+drift+'px),-'+height*.62+'px) rotate('+tilt+'deg) scale(.87)'},
-        {opacity:0,transform:'translate(calc(-50% - '+drift+'px),-'+height+'px) scale(.55)'}
-      ],{duration:1250+Math.random()*550,easing:'ease-out'});
+        {opacity:1,transform:pose(0,0,1,direction*12)},
+        {opacity:.76,offset:.32,transform:pose(inward*.55,height*.3,.72,0)},
+        {opacity:.38,offset:.7,transform:pose(inward*.75,height*.72,.42,tilt*.6)},
+        {opacity:0,transform:pose(inward,height,.16,tilt)}
+      ],{duration:1450+Math.random()*450,easing:'ease-out'});
       lift.finished.then(() => particle.remove(),() => particle.remove());
     }
   }
