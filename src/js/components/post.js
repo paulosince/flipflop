@@ -1,3 +1,5 @@
+import {FEED_CUBE_LIMIT} from '../feed/deck-layout.js';
+
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const duration = (seconds = 0) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
@@ -34,7 +36,7 @@ export function renderPost(post, state) {
   const voteButton = (direction, label) => `<button type="button" data-post="${post.id}" data-vote="${direction}" aria-label="Dar ${label}">${reactionIcon(direction)}<span class="reaction-count" data-total></span></button>`;
   const share = `<button class="card-share" data-share="${post.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>`;
   const comments = `<button class="card-comments" type="button" data-comments="${escapeHtml(post.id)}" aria-label="Comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L3 21l1.8-5.8a8.5 8.5 0 1 1 16.2-3.7Z"/></svg></button>`;
-  const progress = post.slides.length > 1 ? `<div class="story-controls"><div class="story-bars" aria-label="Páginas">${post.slides.map((_, page) => `<button data-page="${page}" aria-label="Página ${page+1} de ${post.slides.length}"><i style="--fill:0"></i></button>`).join('')}</div><button class="story-pause" data-story-pause aria-label="Pausar avanço automático">Ⅱ</button></div>` : '';
+  const progress = post.slides.length > 1 ? `<div class="story-controls"><div class="story-bars" aria-label="Páginas">${post.slides.map((_, page) => `<button data-page="${page}"${page>=FEED_CUBE_LIMIT?' data-after-feed':''} aria-label="Página ${page+1} de ${post.slides.length}"><i style="--fill:0"></i></button>`).join('')}${post.slides.length>FEED_CUBE_LIMIT?`<button type="button" class="story-more" data-story-more aria-label="Continuar a leitura no card ${FEED_CUBE_LIMIT+1}">…</button>`:''}</div><button class="story-pause" data-story-pause aria-label="Pausar avanço automático">Ⅱ</button></div>` : '';
   const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual" data-post-visual="${post.id}" data-index="${i}">
     <div class="flip-inner">
       <div class="flip-face flip-front">${slide.image ? `<div class="scene-window" tabindex="0" role="button" aria-label="Abrir post em tela cheia"><img draggable="false" loading="lazy" decoding="async" class="scene-image" src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.alt)}"></div>` : ''}

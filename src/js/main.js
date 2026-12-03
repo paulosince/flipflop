@@ -12,7 +12,7 @@ import {createToast} from './core/toast.js';
 import {createAudioPlayer} from './media/audio-player.js';
 import {createFeedController} from './feed/controller.js';
 import {createNavigation} from './feed/navigation.js';
-import {arrangeDeck} from './feed/deck-layout.js';
+import {arrangeDeck,FEED_CUBE_LIMIT} from './feed/deck-layout.js';
 import {initAmbient} from './feed/ambient.js';
 import {createAccountUI} from './auth/account-ui.js';
 import {createPostActions} from './posts/actions.js';
@@ -30,10 +30,13 @@ let currentUser=null;
 const user=()=>currentUser;
 const openShare=setupSharing({user,login:()=>{document.querySelector('#auth-modal').hidden=false;}});
 const sharedParams = new URLSearchParams(location.search);
+let sharedReaderPage=null;
 const sharedPost = posts.find(post=>post.id === sharedParams.get('post'));
 if (sharedPost) {
   const page=Number(sharedParams.get('pagina'));
-  slides.set(sharedPost.id,Number.isInteger(page) ? Math.max(0,Math.min(sharedPost.slides.length-1,page-1)) : 0);
+  const index=Number.isInteger(page) ? Math.max(0,Math.min(sharedPost.slides.length-1,page-1)) : 0;
+  if(index>=FEED_CUBE_LIMIT)sharedReaderPage=index;
+  slides.set(sharedPost.id,Math.min(index,FEED_CUBE_LIMIT-1));
   setView('home');setFilter('all');
 }
 const showInbox=createInbox({posts,user,getState,rpc});
@@ -69,10 +72,19 @@ document.addEventListener('click',async event=>{
 
 const ambient=initAmbient({feed,scroller,onFocus:player.pauseUnless});
 const captions=initCaptions(feed);
-const reader=createReader({feed,scroller,onLayout(){captions.schedule();ambient.schedule();}});
-initStories({feed,slides,reader,voteCount:votes.voteCount,notify:showToast,vote:votes.addReaction,onTransition:ambient.transition,onPage(deck,index){
+function positionPage(deck,index){
   slides.set(deck.dataset.deck,index);arrangeDeck(deck,index);captions.schedule();ambient.schedule();
-}});
+}
+const reader=createReader({
+  feed,scroller,magazines:new Map(posts.filter(p=>p.magazine).map(p=>[p.id,p.magazine])),
+  getPage:deck=>slides.get(deck.dataset.deck)||0,setPage:positionPage,
+  onLayout(){captions.schedule();ambient.schedule();}
+});
+initStories({feed,slides,reader,voteCount:votes.voteCount,notify:showToast,vote:votes.addReaction,onTransition:ambient.transition,onPage:positionPage});
+if(sharedReaderPage!==null)requestAnimationFrame(()=>{
+  const article=Array.from(feed.children).find(el=>el.dataset.id===sharedPost.id);
+  if(article)reader.open(article,{fromPage:sharedReaderPage});
+});
 initComments({feed,rpc,user,showToast,login:()=>{document.querySelector('#auth-modal').hidden=false;}});
 initPwa({scroller,showToast});
 initHarbor(feed,showToast);

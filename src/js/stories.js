@@ -1,3 +1,4 @@
+import {FEED_CUBE_LIMIT} from './feed/deck-layout.js';
 import {focusedPost as findFocusedPost} from './feed/focused-post.js';
 import {createStoryPlayback} from './interactions/story-playback.js';
 import {createArrival} from './interactions/arrival.js';
@@ -21,8 +22,13 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
 
   const {prepare,cleanup,show,settle}=createCube({slides,reduced,onStart:stopArrival,onTransition,onPage});
   const playback=createStoryPlayback({turn,reduced});
+  const compactCount=count=>reader.isOpen()?count:Math.min(count,FEED_CUBE_LIMIT);
+  function continueReading(deck){
+    return reader.open(deck?.closest('.post-card'),{fromPage:FEED_CUBE_LIMIT});
+  }
   function turn(deck,page){
     if(!deck?.dataset.deck||drag)return;
+    if(!reader.isOpen() && page>=FEED_CUBE_LIMIT)return;
     const cube=prepare(deck,page);
     if(cube)settle(cube,true);
   }
@@ -41,6 +47,7 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
       // Each click is a separate increment; never toggle, debounce or advance the feed.
       Promise.resolve(vote(id,direction)).catch(err=>notify(err.message));
     }
+    if(button.hasAttribute('data-story-more'))continueReading(button.closest('[data-deck]'));
     if(button.hasAttribute('data-page'))turn(button.closest('[data-deck]'),Number(button.dataset.page));
     if(button.hasAttribute('data-story-pause')){
       const deck=button.closest('[data-deck]');
@@ -48,7 +55,7 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
       const index=slides.get(deck?.dataset.deck)||0;
       const card=stack?.children[index];
       if(!card)return;
-      playback.toggle(deck,index,card,stack.children.length);
+      playback.toggle(deck,index,card,compactCount(stack.children.length));
     }
   });
 
@@ -72,7 +79,7 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
     const current=slides.get(drag.deck.dataset.deck)||0;
     const direction=dx<0?1:-1,page=current+direction;
     if(drag.cube&&drag.cube.page!==page){cleanup(drag.cube,false);drag.cube=null;}
-    if(!drag.cube)drag.cube=prepare(drag.deck,page);
+    if(!drag.cube&&page<compactCount(drag.stack.children.length))drag.cube=prepare(drag.deck,page);
     if(drag.cube)show(drag.cube,Math.abs(dx)/(drag.stack.clientWidth*.8));
   });
   function release(event){
@@ -84,6 +91,12 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
       const fast=performance.now()-gesture.lastTime<100&&Math.abs(gesture.velocity)>.5&&Math.sign(gesture.velocity)===Math.sign(dx);
       const commit=event.type==='pointerup'&&(cube.progress>=.32||(fast&&Math.abs(dx)>24));
       settle(cube,commit);return;
+    }
+    if(event.type==='pointerup'&&axis==='x'&&deck&&!reader.isOpen()&&dx<0&&
+       stack.children.length>FEED_CUBE_LIMIT&&(slides.get(deck.dataset.deck)||0)===FEED_CUBE_LIMIT-1){
+      const fast=performance.now()-gesture.lastTime<100&&gesture.velocity<-.5;
+      if(-dx>=stack.clientWidth*.8*.32||(fast&&-dx>24))continueReading(deck);
+      return;
     }
     if(event.type!=='pointerup'||axis||Math.hypot(dx,dy)>9||performance.now()-time>400)return;
     if(!reader.isOpen()){reader.open(stack.closest('.post-card'));return;}
@@ -112,7 +125,7 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
     const index = slides.get(deck.dataset.deck)||0;
     const stack = deck.querySelector('.deck-stack'), card = stack.children[index];
     if (!card||stack.classList.contains('paging')||card.classList.contains('show-back')||card.dataset.turning||card.querySelector('.visual-caption.is-expanded'))return;
-    playback.tick(deck,index,card,stack.children.length,delta);
+    playback.tick(deck,index,card,compactCount(stack.children.length),delta);
   }
   setInterval(tick,100);
 }

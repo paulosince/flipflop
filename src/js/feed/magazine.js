@@ -1,0 +1,76 @@
+const esc = (value = '') => String(value).replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const figure = (src,alt,lazy=false) => `<figure class="magazine-cover${lazy?' magazine-interlude':''}"><img src="${esc(src)}" alt="${esc(alt)}"${lazy?' loading="lazy"':''}><figcaption>Imagem ilustrativa do carrossel.</figcaption></figure>`;
+
+export function createMagazineReader(onNext){
+  const dialog=document.createElement('dialog');
+  dialog.className='magazine-reader';
+  dialog.setAttribute('aria-labelledby','magazine-title');
+  dialog.innerHTML=`
+    <div class="magazine-toolbar">
+      <button type="button" class="magazine-back" aria-label="Voltar ao carrossel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span class="magazine-wordmark">flip flop</span><span class="magazine-mode">LEITURA</span>
+      <div class="magazine-progress" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="magazine-scroll"></div>`;
+  document.body.append(dialog);
+  const scroll=dialog.querySelector('.magazine-scroll');
+  const back=dialog.querySelector('.magazine-back');
+  const progress=dialog.querySelector('.magazine-progress i');
+  const update=()=>{
+    const length=scroll.scrollHeight-scroll.clientHeight;
+    progress.style.width=(length?Math.min(1,scroll.scrollTop/length)*100:100)+'%';
+  };
+  scroll.addEventListener('scroll',update,{passive:true});
+  scroll.addEventListener('load',update,true);
+  let origin,returnFocus,advance=false;
+  function exit(){
+    if(!dialog.open)return;
+    dialog.close();
+    if(advance){advance=false;onNext(origin);}
+    else if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
+  }
+  function close(next=false){
+    if(!dialog.open)return;
+    advance=next;
+    if(history.state?.flipFlopMagazine)history.back();
+    else exit();
+  }
+  back.addEventListener('click',()=>close());
+  dialog.addEventListener('click',event=>{if(event.target.closest('[data-magazine-next]'))close(true);});
+  dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
+  window.addEventListener('popstate',()=>{if(dialog.open&&!history.state?.flipFlopMagazine)exit();});
+  return {
+    isOpen:()=>dialog.open,close,
+    open(article,mag,fromPage){
+      if(dialog.open)return false;
+      origin=article;
+      returnFocus=document.activeElement;
+      const byline=mag.source?`<a href="${esc(mag.source)}" target="_blank" rel="noreferrer">${esc(mag.outlet)}</a>`:esc(mag.outlet);
+      scroll.innerHTML=`<article class="magazine-story">
+        <header class="magazine-title">
+          <p class="magazine-kicker">${mag.topics.map(esc).join(' <b>·</b> ')}</p>
+          <h1 id="magazine-title">${esc(mag.title)}</h1><p class="magazine-deck">${esc(mag.lead)}</p>
+          <p class="magazine-credit">RELATO PUBLICADO NO ${byline} <b>·</b> ${esc(mag.date)}</p>
+        </header>
+        ${mag.cover?figure(mag.cover,mag.coverAlt):''}
+        <div class="magazine-copy">
+          ${mag.passages.map((part,i)=>`<section class="magazine-passage" data-story-page="${i+1}">
+            ${part.heading?`<h2>${esc(part.heading)}</h2>`:''}
+            <p${i===0?' class="magazine-lead"':''}>${esc(part.text)}</p>
+            ${part.image?figure(part.image,part.alt,true):''}
+            ${part.url?`<a class="magazine-inline-source" href="${esc(part.url)}" target="_blank" rel="noreferrer">${esc(part.label)} ↗</a>`:''}
+          </section>`).join('')}
+          ${mag.source?`<a class="magazine-source" href="${esc(mag.source)}" target="_blank" rel="noreferrer"><span>FONTE ORIGINAL</span><strong>${esc(mag.sourceLabel)} ↗</strong></a>`:''}
+        </div>
+        ${article.nextElementSibling?.matches('.post-card')?`<footer class="magazine-footer"><button type="button" data-magazine-next>Próximo post <span>↓</span></button></footer>`:''}
+      </article>`;
+      history.pushState({...history.state,flipFlopMagazine:true},'',location.href);
+      dialog.showModal();
+      const start=fromPage==null?null:scroll.querySelector('[data-story-page="'+(fromPage+1)+'"]');
+      scroll.scrollTop=start?scroll.scrollTop+start.getBoundingClientRect().top-scroll.getBoundingClientRect().top-14:0;
+      update();
+      back.focus({preventScroll:true});
+      return true;
+    }
+  };
+}

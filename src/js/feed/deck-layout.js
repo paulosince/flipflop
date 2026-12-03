@@ -1,3 +1,5 @@
+export const FEED_CUBE_LIMIT = 4;
+
 export function arrangeDeck(deck, index, direction = 1) {
   const cards = [...deck.querySelector('.deck-stack').children];
   cards.forEach((card, i) => {

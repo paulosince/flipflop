@@ -1,3 +1,4 @@
+import {laila} from './laila.js';
 import { editionA } from './edition-a.js';
 import { editionB } from './edition-b.js';
 import { archiveSources } from './archive.js';
@@ -314,7 +315,7 @@ function mixTopics(items) {
 const [balkh, ...older] = archive.map(post => ({...post, ...archiveSources[post.id]}));
 const edition = editionB.flatMap((story, index) => [story, editionA[index]]).map(dailyPost);
 const opening = mixTopics([balkh, ...edition]);
-export const posts = [...opening, ...mixTopics(older)].map((post, index) => {
+export const posts = [laila, ...opening, ...mixTopics(older)].map((post, index) => {
   const track = post.id === balkh.id ? tracks[2] : tracks[index % tracks.length];
   return {
     ...post, tags: post.themes,
