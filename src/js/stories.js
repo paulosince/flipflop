@@ -19,14 +19,16 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
     arrivalFrame=frame;
     // Move the frame, not the stack whose transform owns the finger-driven cube.
     const lateral=stack.children.length>1 ? 1 : 0;
-    const start=opening ? Math.round(innerHeight*.5) : 15;
+    // Viscoelastic settling: one restrained overshoot, then a slow return.
+    // Keep the initial entrance from below, but avoid alternating large tilts.
+    const start=opening ? Math.round(innerHeight*.5) : 9;
     const poses=opening
-      ? [[0,start,0,0],[0,0,0,.39],[-12,-20,-1.1,.54],[7,8,.59,.70],[-3,-4,-.23,.83],[1,1,.08,.93],[0,0,0,1]]
-      : [[0,start,0,0],[-13,-14,-1.2,.24],[8,6,.72,.44],[-4,-4,-.3,.64],[2,2,.12,.81],[0,0,0,1]];
-    const motion=frame.animate(poses.map(([x,y,angle,offset])=>({
+      ? [[0,start,0,0],[-2,3,-.12,.57],[-4,-6,-.24,.72],[0,0,0,1]]
+      : [[0,start,0,0],[-4,-5,-.26,.43],[0,0,0,1]];
+    const motion=frame.animate(poses.map(([x,y,angle,offset],index)=>({
       transform:`translate(${x*lateral}px,${y}px) rotate(${angle*lateral}deg)`,
-      offset,easing:offset===0 ? 'cubic-bezier(.18,.72,.27,1)' : 'ease-in-out'
-    })),{duration:opening?1060:890});
+      offset,easing:index===0 ? 'cubic-bezier(.16,.72,.28,1)' : 'cubic-bezier(.42,0,.25,1)'
+    })),{duration:opening?1120:680});
     arrivalMotion=motion;
     const clear=()=>{
       if(arrivalMotion===motion)arrivalMotion=arrivalFrame=null;
