@@ -16,7 +16,14 @@ html:has(.home-feed) {scroll-snap-type:none;scroll-padding-top:0}
 @media(prefers-reduced-motion:reduce){.mobile-nav::before {transition:none}}
 
 .feed .deck:has(.side-votes) {padding-bottom:16px}
-.card-frame {isolation:isolate;--reaction-size:64px}
+/* Raise the article, not just the cube: articles form their own stacking contexts. */
+.feed .post-card:has(.deck-stack.paging) {z-index:4}
+/* Shadow the projected silhouette from outside the preserve-3d scene.
+   Applying a filter to the rotating stack itself would flatten its faces. */
+.card-frame {
+  isolation:isolate;--reaction-size:64px;
+  filter:drop-shadow(0 8px 13px rgb(0 0 0 / .24)) drop-shadow(0 2px 3px rgb(0 0 0 / .12));
+}
 .card-frame .deck-stack {z-index:1}
 .deck:has(.deck-stack.paging) {overflow:visible}
 .card-frame .deck-stack.paging {

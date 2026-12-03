@@ -78,9 +78,10 @@
 .feed .cobra-visual .visual-caption small {font:500 clamp(15px,2vw,19px)/1.35 system-ui}
 
 .feed .post-card:has(.deck) {background:transparent}
-.deck {padding:calc(78px + env(safe-area-inset-top)) 0 8px;overflow:clip}
+.deck {padding:calc(78px + env(safe-area-inset-top)) 0 12px;overflow:visible}
 .deck-stack {position:relative;isolation:isolate;width:min(90.5vw,520px);margin:auto;touch-action:pan-y pinch-zoom}
-.deck-layer,.deck-stack .post-visual {border-radius:22px;box-shadow:0 4px 16px #0004}
+.deck-layer,.deck-stack .post-visual {border-radius:22px}
+.deck-layer {box-shadow:0 4px 16px #0004}
 .deck-layer {position:absolute;inset:0;background:#494739 var(--poster,none) center/cover;transform:translateY(calc(var(--depth)*2px)) rotate(calc(var(--depth)*1.7deg));border:1px solid #fff5}
 .deck-layer[hidden]{display:none}
 .feed .deck-stack .post-visual {position:relative;height:max(320px,calc(100dvh - 200px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));transform:translateX(var(--drag,0px))}
