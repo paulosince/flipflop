@@ -37,7 +37,7 @@ export function renderPost(post, state) {
         ${slide.image ? '' : '<div class="visual-grain"></div><div class="orb-ring"></div><div class="orb-ring ring-two"></div><div class="visual-orb"></div>'}
         ${progress(i)}<div class="visual-caption" data-slide-caption><div class="topic-chips" aria-label="Temas">${themes}</div>${escapeHtml(slide.title)}<small>${escapeHtml(slide.subtitle)}</small></div>
         <button class="card-sound" data-play="${post.id}" aria-label="Tocar ${escapeHtml(post.trackName)}" aria-pressed="false"><span aria-hidden="true">♫</span> <span class="sound-state">Ouvir</span></button>
-        <div class="card-social">${voteButton(-1,'Flop')}${voteButton(1,'Flip')}<button data-share="${post.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg></button></div>
+        <div class="card-social share-only"><button data-share="${post.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg></button></div>
         <span class="visual-count" data-slide-count>${i + 1} / ${post.slides.length}</span>
         <button class="flip-trigger" data-flip="${post.id}" aria-label="Flip: ver o outro lado do card">↻<span>${escapeHtml(post.turnLabel || 'flip')}</span></button>
       </div>
@@ -48,13 +48,13 @@ export function renderPost(post, state) {
     </div>
   </div>`;
   const carousel = post.slides.length > 1;
-  if (post.format === 'noticia' && !carousel) {
-    return `<article class="post-card news-post" data-id="${post.id}" data-kind="${post.kind}" data-topics="${escapeHtml(post.tags.join(' '))}"><section class="deck"><div class="deck-stack">${visual(post.slides[0], 0)}</div></section></article>`;
-  }
   const stack = `<div class="deck-stack">${post.slides.map(visual).join('')}</div>`;
-  const cover = carousel ? `<section class="deck" data-deck="${post.id}" aria-label="Carrossel">
-    ${post.sound === 'harbor' ? `<div class="harbor-frame">${stack}<button class="harbor-sound" data-harbor-sound aria-label="Som do cais" aria-pressed="false">♫ Som do cais</button></div>` : stack}
-  </section>` : visual(post.slides[0], 0);
+  const harbor = post.sound === 'harbor' ? '<button class="harbor-sound" data-harbor-sound aria-label="Som do cais" aria-pressed="false">♫ Som do cais</button>' : '';
+  const frame = `<div class="card-frame">${stack}${harbor}<div class="card-social vote-circles">${voteButton(-1,'Flop')}${voteButton(1,'Flip')}</div></div>`;
+  if (post.format === 'noticia' && !carousel) {
+    return `<article class="post-card news-post" data-id="${post.id}" data-kind="${post.kind}" data-topics="${escapeHtml(post.tags.join(' '))}"><section class="deck">${frame}</section></article>`;
+  }
+  const cover = carousel ? `<section class="deck" data-deck="${post.id}" aria-label="Carrossel">${frame}</section>` : frame;
   if (carousel) return `<article class="post-card" data-topics="${escapeHtml(post.tags.join(' '))}" data-kind="${post.kind}" data-id="${post.id}">${cover}</article>`;
   const player = post.audioUrl ? `<div class="audio-player" data-audio-card="${post.id}">
     <button class="play-button" data-play="${post.id}" aria-label="Reproduzir ${escapeHtml(post.title)}">▶</button>
