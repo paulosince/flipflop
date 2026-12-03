@@ -46,14 +46,14 @@ export function initStories({feed, slides, voteCount, vote, onPage}) {
     const stack = article.querySelector('.deck-stack');
     const button = article.querySelector('[data-vote="'+direction+'"]');
     const retracting = toggle && button?.getAttribute('aria-pressed') === 'true';
-    const sound = retracting ? null : prepareReactionSound();
+    const sound = retracting ? null : prepareReactionSound(direction);
     if (stack && !retracting) tint(stack,direction,1);
     const next = article.nextElementSibling?.dataset.id;
     const view = document.querySelector('.mobile-nav-item.active')?.dataset.view;
     try {
       const accepted = await vote(id,direction,toggle);
       if (accepted !== true || view !== document.querySelector('.mobile-nav-item.active')?.dataset.view) return;
-      sound?.then(audio => playReactionSound(audio,direction));
+      sound?.then(playReactionSound);
       if (stack?.isConnected) {
         const start = getComputedStyle(stack).transform;
         const lean = stack.style.transform || 'translateX('+direction*12+'px) rotate('+direction*2+'deg)';

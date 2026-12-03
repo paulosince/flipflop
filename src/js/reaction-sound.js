@@ -1,39 +1,38 @@
-let context;
+import flip from '../assets/reactions/flip.mp3?url';
+import flop from '../assets/reactions/flop.mp3?url';
 
-// Resume during the tap or swipe, while the browser still has user activation.
-export async function prepareReactionSound() {
+let context;
+const clips = new Map();
+
+export async function prepareReactionSound(direction) {
   try {
     context ??= new AudioContext();
-    if (context.state !== 'running') await context.resume();
-    return context;
+    // Start the audio session during the tap or swipe for iOS.
+    const ready = context.state === 'running' ? null : context.resume();
+    const url = direction === 1 ? flip : flop;
+    if (!clips.has(url)) {
+      clips.set(url,fetch(url).then(response => {
+        if (!response.ok) throw new Error('Áudio indisponível');
+        return response.arrayBuffer();
+      }).then(bytes => context.decodeAudioData(bytes)).catch(error => {
+        clips.delete(url);
+        throw error;
+      }));
+    }
+    const [,buffer] = await Promise.all([ready,clips.get(url)]);
+    return buffer;
   } catch {
     return null;
   }
 }
 
-export function playReactionSound(audio, direction) {
-  if (!audio || document.hidden || audio.state !== 'running') return;
-  const start = audio.currentTime;
-  function chirp(type, delay, duration, from, to, volume) {
-    const oscillator = audio.createOscillator();
-    const envelope = audio.createGain();
-    const time = start + delay;
-    oscillator.type = type;
-    oscillator.frequency.setValueAtTime(from,time);
-    oscillator.frequency.exponentialRampToValueAtTime(to,time + duration);
-    envelope.gain.setValueAtTime(.0001,time);
-    envelope.gain.exponentialRampToValueAtTime(volume,time + .007);
-    envelope.gain.exponentialRampToValueAtTime(.0001,time + duration);
-    oscillator.connect(envelope).connect(audio.destination);
-    oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
-    oscillator.start(time);
-    oscillator.stop(time + duration);
-  }
-  if (direction === 1) {
-    chirp('triangle',0,.09,460,860,.11);
-    chirp('sine',.055,.13,820,1340,.09);
-  } else {
-    chirp('triangle',0,.105,420,180,.11);
-    chirp('sine',.035,.20,290,105,.17);
-  }
+export function playReactionSound(buffer) {
+  if (!buffer || document.hidden || context?.state !== 'running') return;
+  const source = context.createBufferSource();
+  const gain = context.createGain();
+  source.buffer = buffer;
+  gain.gain.value = .65;
+  source.connect(gain).connect(context.destination);
+  source.onended = () => { source.disconnect(); gain.disconnect(); };
+  source.start();
 }
