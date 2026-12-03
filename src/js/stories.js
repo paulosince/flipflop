@@ -6,6 +6,33 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
   const submitting = new Set();
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // A small lateral sway hints at the voting gesture without moving the feed.
+  // Only the card in focus animates; never compete for its transform.
+  let idleStack, idleMotion;
+  function stopIdle() {
+    idleMotion?.cancel();
+    idleMotion = idleStack = null;
+  }
+  function floatCard(stack) {
+    if (!stack || reduced() || stack.classList.contains('paging') ||
+        stack.hasAttribute('data-reaction') ||
+        stack.querySelector('.post-visual.show-back:not([inert])')) {
+      stopIdle();
+      return;
+    }
+    if (idleStack === stack && idleMotion) return;
+    stopIdle();
+    idleStack = stack;
+    idleMotion = stack.animate([
+      {transform:'translate(0,0) rotate(0deg)',offset:0},
+      {transform:'translate(-5px,-2px) rotate(-.65deg)',offset:.25},
+      {transform:'translate(0,-3px) rotate(0deg)',offset:.5},
+      {transform:'translate(5px,-2px) rotate(.65deg)',offset:.75},
+      {transform:'translate(0,0) rotate(0deg)',offset:1}
+    ].map(frame => ({...frame,easing:'ease-in-out'})),
+    {duration:5800,iterations:Infinity});
+  }
+
   function turn(deck, page) {
     if (!deck?.dataset.deck) return;
     const stack = deck.querySelector('.deck-stack');
@@ -13,6 +40,7 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
     const incoming = stack.children[page];
     if (!incoming || current === page || stack.classList.contains('paging')) return;
     const previous = stack.children[current];
+    stopIdle();
     onPage(deck,page);
     active = null;
     if (reduced()) return;
@@ -27,7 +55,7 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
     const camera = Math.round(radius*3.9);
     const pose = angle => `perspective(${camera}px) translateZ(-${radius}px) rotateY(${angle}deg)`;
     const rotation = stack.animate([{transform:pose(0)},{transform:pose(-direction*90)}], {
-      duration:740,easing:'cubic-bezier(.38,.08,.38,.96)',fill:'both'
+      duration:640,easing:'cubic-bezier(.38,.08,.38,.96)',fill:'both'
     });
     rotation.finished.catch(() => {}).finally(() => {
       rotation.cancel();
@@ -52,6 +80,7 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
     const id = article.dataset.id;
     if (submitting.has(id)) return;
     submitting.add(id);
+    stopIdle();
     const stack = article.querySelector('.deck-stack');
     const button = article.querySelector('[data-vote="'+direction+'"]');
     const retracting = toggle && button?.getAttribute('aria-pressed') === 'true';
@@ -95,6 +124,7 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
   feed.addEventListener('pointerdown', event => {
     const stack = event.target.closest('.deck-stack');
     if (!stack || stack.classList.contains('paging') || !event.isPrimary || event.button || event.target.closest('button,a,.flip-back,input,textarea') || drag || submitting.has(stack.closest('.post-card').dataset.id)) return;
+    stopIdle();
     drag = {stack,id:event.pointerId,x:event.clientX,y:event.clientY,time:performance.now()};
     stack.setPointerCapture(event.pointerId);
   });
@@ -166,14 +196,18 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
   function tick() {
     const now = performance.now(), delta = Math.min(now-last,200);
     last = now;
-    if (document.hidden || drag || submitting.size || document.querySelector('dialog[open],#auth-modal:not([hidden])')) return;
+    if (document.hidden || drag || submitting.size || document.querySelector('dialog[open],#auth-modal:not([hidden])')) {
+      stopIdle();
+      return;
+    }
     const article = document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('.post-card');
+    floatCard(article?.querySelector('.deck-stack'));
     if (!article?.querySelector('.post-visual.show-back:not([inert])')) showVotePlumes(article,now);
     const deck = article?.querySelector('[data-deck]');
     if (!deck) return;
     const index = slides.get(deck.dataset.deck)||0;
     const stack = deck.querySelector('.deck-stack'), card = stack.children[index];
-    if (card.classList.contains('show-back') || card.dataset.turning) return;
+    if (stack.classList.contains('paging') || card.classList.contains('show-back') || card.dataset.turning) return;
     const bar = deck.querySelector('[data-page="'+index+'"] i');
     if (!bar) return;
     if (active !== card) {
