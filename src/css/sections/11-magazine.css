@@ -1,17 +1,4 @@
-/* Preserve text already printed on this carousel’s artwork. */
-.feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image) {
-  background:radial-gradient(ellipse at 50% 26%,#34302d,#15181e 63%,#111319);
-}
-.feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image)::after {display:none}
-.feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image) .scene-window {
-  inset:76px 7px 153px;
-}
-body.immersive-feed .feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image) .scene-window {
-  inset:calc(120px + env(safe-area-inset-top)) 8px calc(155px + env(safe-area-inset-bottom));
-}
-.feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image) .scene-window .scene-image {
-  object-fit:contain;object-position:center;
-}
+/* Keep the compact action spacing; image sizing comes from the shared full-bleed layout. */
 .feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image) .visual-caption {padding-bottom:22px}
 .feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image) .visual-caption.is-expanded {
   background:#15181efa;box-shadow:0 -10px 25px #15181e60;
