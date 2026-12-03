@@ -5,9 +5,26 @@ export function initStories({feed, slides, vote, onPage, notify}) {
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function turn(deck, page) {
-    if (!deck?.dataset.deck || page < 0 || page >= deck.querySelector('.deck-stack').children.length) return;
+    if (!deck?.dataset.deck) return;
+    const stack = deck.querySelector('.deck-stack');
+    const current = slides.get(deck.dataset.deck) || 0;
+    const incoming = stack.children[page];
+    if (!incoming || current === page || stack.classList.contains('paging')) return;
+    const previous = stack.children[current];
     onPage(deck,page);
     active = null;
+    if (reduced()) return;
+
+    stack.classList.add('paging');
+    previous.style.visibility = 'visible';
+    const slide = incoming.animate([
+      {transform:page > current ? 'translateX(100%)' : 'translateX(-100%)'},
+      {transform:'translateX(0)'}
+    ], {duration:340,easing:'cubic-bezier(.22,.68,.24,1)'});
+    slide.finished.catch(() => {}).finally(() => {
+      previous.style.removeProperty('visibility');
+      stack.classList.remove('paging');
+    });
   }
 
   function tint(stack, direction, strength) {
@@ -66,7 +83,7 @@ export function initStories({feed, slides, vote, onPage, notify}) {
 
   feed.addEventListener('pointerdown', event => {
     const stack = event.target.closest('.deck-stack');
-    if (!stack || !event.isPrimary || event.button || event.target.closest('button,a,.flip-back,input,textarea') || drag || submitting.has(stack.closest('.post-card').dataset.id)) return;
+    if (!stack || stack.classList.contains('paging') || !event.isPrimary || event.button || event.target.closest('button,a,.flip-back,input,textarea') || drag || submitting.has(stack.closest('.post-card').dataset.id)) return;
     drag = {stack,id:event.pointerId,x:event.clientX,y:event.clientY,time:performance.now()};
     stack.setPointerCapture(event.pointerId);
   });
