@@ -409,7 +409,7 @@ initStories({feed, slides, voteCount, vote:likePost, onPage(deck,index) {
   slides.set(deck.dataset.deck,index);
   arrangeDeck(deck,index);
   scheduleAmbient();
-}, notify:showToast});
+}});
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js').catch(console.error);

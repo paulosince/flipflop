@@ -1,4 +1,6 @@
-export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
+import { prepareReactionSound, playReactionSound } from './reaction-sound.js';
+
+export function initStories({feed, slides, voteCount, vote, onPage}) {
   let drag, active, elapsed = 0, last = performance.now(), duration;
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const submitting = new Set();
@@ -44,12 +46,14 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
     const stack = article.querySelector('.deck-stack');
     const button = article.querySelector('[data-vote="'+direction+'"]');
     const retracting = toggle && button?.getAttribute('aria-pressed') === 'true';
+    const sound = retracting ? null : prepareReactionSound();
     if (stack && !retracting) tint(stack,direction,1);
     const next = article.nextElementSibling?.dataset.id;
     const view = document.querySelector('.mobile-nav-item.active')?.dataset.view;
     try {
       const accepted = await vote(id,direction,toggle);
       if (accepted !== true || view !== document.querySelector('.mobile-nav-item.active')?.dataset.view) return;
+      sound?.then(audio => playReactionSound(audio,direction));
       if (stack?.isConnected) {
         const start = getComputedStyle(stack).transform;
         const lean = stack.style.transform || 'translateX('+direction*12+'px) rotate('+direction*2+'deg)';
@@ -61,7 +65,6 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
         await stack.animate(frames,{duration:reduced()?220:480,easing:'ease-in'}).finished;
       }
       if (next) feed.querySelector('[data-id="'+next+'"]')?.scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});
-      notify(direction === 1 ? 'Flip ❤️' : 'Flop 💩');
     } finally {
       submitting.delete(id);
       if (stack) clearFeedback(stack);

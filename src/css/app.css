@@ -451,16 +451,16 @@ html:has(.home-feed) {scroll-snap-type:none;scroll-padding-top:0}
   width:46px;height:46px;display:grid;place-items:center;background:transparent;color:white;
 }
 .card-share svg {width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.deck-stack[data-reaction] {--vote-color:#d92848}
-.deck-stack[data-reaction="Flop"] {--vote-color:#804522}
+.deck-stack[data-reaction] {--vote-color:#d92848;--vote-icon:"❤️"}
+.deck-stack[data-reaction="Flop"] {--vote-color:#804522;--vote-icon:"💩"}
 .deck-stack[data-reaction]::before,.deck-stack[data-reaction]::after {position:absolute;pointer-events:none;z-index:100}
 .deck-stack[data-reaction]::before {
   content:'';inset:0;border-radius:22px;background:linear-gradient(160deg,transparent,var(--vote-color));
   box-shadow:inset 0 0 0 4px var(--vote-color);opacity:calc(var(--reaction-strength)*.76)
 }
 .deck-stack[data-reaction]::after {
-  content:attr(data-reaction);place-self:center;background:white;color:var(--vote-color);border-radius:999px;
-  padding:8px 22px;font:800 32px/1.1 system-ui,sans-serif;box-shadow:0 4px 24px #1114;opacity:var(--reaction-strength)
+  content:var(--vote-icon);place-self:center;font:72px/1 "Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  filter:drop-shadow(0 4px 10px #21122055);opacity:var(--reaction-strength)
 }
 
 .vote-plume {position:absolute;inset:0;z-index:3;pointer-events:none}
