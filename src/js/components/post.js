@@ -33,6 +33,7 @@ export function renderPost(post, state) {
     : '<svg class="reaction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21a4 4 0 0 1-.9-7.9 3.5 3.5 0 0 1 3-5.2h.9C8.5 5.5 11 4 11 2.5c3.4.7 5.5 3 4.8 5.4h.6a3.5 3.5 0 0 1 3 5.2 4 4 0 0 1-.9 7.9Z"/></svg>';
   const voteButton = (direction, label) => `<button type="button" data-post="${post.id}" data-vote="${direction}" aria-label="Dar ${label}">${reactionIcon(direction)}<span class="reaction-count" data-total></span></button>`;
   const share = `<button class="card-share" data-share="${post.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>`;
+  const comments = `<button class="card-comments" type="button" data-comments="${escapeHtml(post.id)}" aria-label="Comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L3 21l1.8-5.8a8.5 8.5 0 1 1 16.2-3.7Z"/></svg></button>`;
   const progress = post.slides.length > 1 ? `<div class="story-controls"><div class="story-bars" aria-label="Páginas">${post.slides.map((_, page) => `<button data-page="${page}" aria-label="Página ${page+1} de ${post.slides.length}"><i style="--fill:0"></i></button>`).join('')}</div><button class="story-pause" data-story-pause aria-label="Pausar avanço automático">Ⅱ</button></div>` : '';
   const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual" data-post-visual="${post.id}" data-index="${i}">
     <div class="flip-inner">
@@ -40,7 +41,7 @@ export function renderPost(post, state) {
         ${slide.image ? '' : '<div class="visual-grain"></div><div class="orb-ring"></div><div class="orb-ring ring-two"></div><div class="visual-orb"></div>'}
         <div class="visual-caption" data-slide-caption><div class="slide-title">${escapeHtml(slide.title)}</div><div class="topic-chips" aria-label="Temas">${themes}</div><small class="slide-subtitle" id="caption-${escapeHtml(post.id)}-${i}">${escapeHtml(slide.subtitle)}${slide.moreText ? `<span class="slide-more-text" hidden>\n\n${escapeHtml(slide.moreText)}</span>` : ''}</small><button type="button" class="caption-more" data-caption-more aria-expanded="false" aria-controls="caption-${escapeHtml(post.id)}-${i}">mais</button></div>
         <button class="card-sound" data-play="${post.id}" aria-label="Tocar ${escapeHtml(post.trackName)}" aria-pressed="false"><span aria-hidden="true">♫</span> <span class="sound-state">Ouvir</span></button>
-        <div class="reaction-strip card-social" aria-label="Reações e compartilhamento">${voteButton(1,'Flip')}${voteButton(-1,'Flop')}${share}</div>
+        <div class="reaction-strip card-social" aria-label="Reações e compartilhamento">${voteButton(1,'Flip')}${voteButton(-1,'Flop')}${comments}${share}</div>
         <span class="visual-count" data-slide-count>${i + 1} / ${post.slides.length}</span>
         <button class="flip-trigger" data-flip="${post.id}" aria-label="Flip: ver o outro lado do card">↻<span>${escapeHtml(post.turnLabel || 'flip')}</span></button>
       </div>

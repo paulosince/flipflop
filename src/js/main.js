@@ -19,6 +19,7 @@ import {createPostActions} from './posts/actions.js';
 import {initPwa} from './core/pwa.js';
 import {createReader} from './feed/reader.js';
 import {initCaptions} from './posts/caption.js';
+import {initComments} from './social/comments.js';
 
 const feed=document.querySelector('#feed'),scroller=document.querySelector('.app-shell');
 const reading=trackReading(feed,posts);
@@ -72,5 +73,6 @@ const reader=createReader({feed,scroller,onLayout(){captions.schedule();ambient.
 initStories({feed,slides,reader,voteCount:votes.voteCount,notify:showToast,vote:votes.addReaction,onTransition:ambient.transition,onPage(deck,index){
   slides.set(deck.dataset.deck,index);arrangeDeck(deck,index);captions.schedule();ambient.schedule();
 }});
+initComments({feed,rpc,user,showToast,login:()=>{document.querySelector('#auth-modal').hidden=false;}});
 initPwa({scroller,showToast});
 initHarbor(feed,showToast);
