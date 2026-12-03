@@ -23,4 +23,4 @@ Navigation and legacy saves/notes: state.js/localStorage. Reading: IndexedDB in 
 4. Consolidate local/remote reaction semantics and privacy of account-specific notes. Existing data model and API are unchanged.
 5. Plan bounded feed rendering, selective service-worker cache, media validation, optional references, author permissions, upload and moderation. No video/editor feature implemented here.
 
-Run npm test and npm run build. CI also runs a Chromium smoke test at a mobile viewport; this is not a substitute for real iPhone/Safari testing. Do not merge until checks and manual comparison are accepted.
+Run npm test and npm run build. CI also runs a Chromium smoke test at a mobile viewport; this is not a substitute for real iPhone/Safari testing. The production branch may be used for the explicitly requested device comparison, preserving the baseline commit for rollback. Browser checks use Ubuntu 24.04 to avoid Playwright incompatibility with newer runner images.
