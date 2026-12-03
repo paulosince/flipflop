@@ -48,8 +48,18 @@ export function captureCard(article){
   return {box,shell};
 }
 
-const pose=(base,target)=>`translate3d(${target.x-base.x}px,${target.y-base.y}px,0) scale(${target.w/base.w},${target.h/base.h})`;
-const identity='translate3d(0,0,0) scale(1,1)';
+// Animate the clipping box, not a non-uniform scale of the picture.
+const rectFrame=(base,target,radius)=>({
+  transform:`translate3d(${target.x-base.x}px,${target.y-base.y}px,0)`,
+  width:target.w+'px',height:target.h+'px',borderRadius:radius+'px'
+});
+const clipTo=(outer,inner,radius)=>{
+  const top=Math.max(0,inner.y-outer.y);
+  const left=Math.max(0,inner.x-outer.x);
+  const right=Math.max(0,outer.x+outer.w-inner.x-inner.w);
+  const bottom=Math.max(0,outer.y+outer.h-inner.y-inner.h);
+  return `inset(${top}px ${right}px ${bottom}px ${left}px round ${radius}px)`;
+};
 
 export function morphCard(snapshot,other,{mount=document.body,pane=null,mode='expand'}={}){
   if(!snapshot||!other||prefersStill())return null;
@@ -57,8 +67,7 @@ export function morphCard(snapshot,other,{mount=document.body,pane=null,mode='ex
   const closing=mode!=='expand';
   const foldReader=mode==='fold';
   const duration=closing?360:440;
-  const endpoint=pose(box,other);
-  Object.assign(shell.style,{left:box.x+'px',top:box.y+'px',width:box.w+'px',height:box.h+'px'});
+  Object.assign(shell.style,{left:box.x+'px',top:box.y+'px',width:box.w+'px',height:box.h+'px',contain:'layout paint'});
   shell.dataset.direction=closing?'close':'open';
   mount.append(shell);
   const handles=[];
@@ -75,22 +84,36 @@ export function morphCard(snapshot,other,{mount=document.body,pane=null,mode='ex
     finish();
   };
   try{
+    const geometry={duration,easing,fill:'both'};
+    const fade={duration,easing:'linear',fill:'both'};
     if(foldReader){
+      handles.push(shell.animate([rectFrame(box,other,0),rectFrame(box,box,22)],geometry));
       handles.push(shell.animate([
-        {transform:endpoint,opacity:0,borderRadius:'0px'},
-        {transform:identity,opacity:1,borderRadius:'22px'},
-      ],{duration,easing,fill:'both'}));
-      if(pane)handles.push(pane.animate([
-        {transform:identity,opacity:1,borderRadius:'0px'},
-        {transform:pose(other,box),opacity:0,borderRadius:'22px'},
-      ],{duration:duration*.95,easing,fill:'both'}));
+        {opacity:0,offset:0},{opacity:0,offset:.14,easing:'ease-in-out'},
+        {opacity:1,offset:.69},{opacity:1,offset:1}
+      ],fade));
+      if(pane){
+        // Clip the reader in place while it folds, so its photo and type never squash.
+        handles.push(pane.animate([
+          {clipPath:'inset(0px 0px 0px 0px round 0px)'},
+          {clipPath:clipTo(other,box,22)}
+        ],geometry));
+        handles.push(pane.animate([
+          {opacity:1,offset:0},{opacity:1,offset:.14,easing:'ease-in-out'},
+          {opacity:0,offset:.69},{opacity:0,offset:1}
+        ],fade));
+      }
     }else{
       handles.push(shell.animate([
-        {transform:identity,opacity:1,borderRadius:closing?'0px':'22px'},
-        {transform:endpoint,opacity:1,borderRadius:closing?'22px':'0px'},
-      ],{duration,easing,fill:'both'}));
-      handles.push(shell.animate([{opacity:1},{opacity:1,offset:.48},{opacity:0}],{duration,easing:'ease-out',fill:'both'}));
-      if(pane)handles.push(pane.animate([{opacity:0},{opacity:0,offset:.26},{opacity:1}],{duration,easing:'ease-out',fill:'both'}));
+        rectFrame(box,box,closing?0:22),rectFrame(box,other,closing?22:0)
+      ],geometry));
+      const revealAt=closing ? .45 : .6;
+      handles.push(shell.animate([
+        {opacity:1,offset:0},{opacity:1,offset:revealAt,easing:'ease-in-out'},{opacity:0,offset:1}
+      ],fade));
+      if(pane)handles.push(pane.animate([
+        {opacity:0,offset:0},{opacity:0,offset:revealAt,easing:'ease-in-out'},{opacity:1,offset:1}
+      ],fade));
     }
     Promise.allSettled(handles.map(animation=>animation.finished)).then(clean);
     timer=setTimeout(clean,duration+180);
