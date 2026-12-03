@@ -1,12 +1,12 @@
+import {focusedPost as findFocusedPost} from './feed/focused-post.js';
+import {createStoryPlayback} from './interactions/story-playback.js';
 import {createArrival} from './interactions/arrival.js';
 import {createCube} from './interactions/cube.js';
 import {emitReaction} from './interactions/reaction-particles.js';
 import { playReactionSound } from './reaction-sound.js';
 
 export function initStories({feed, slides, voteCount, vote, onPage, notify, onTransition}) {
-  let drag, active, elapsed=0, last=performance.now(), duration;
-  // Manual by default; the existing play control can resume automatic advance.
-  let paused=true;
+  let drag,last=performance.now();
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const arrival=createArrival({reduced});
   const stopArrival=arrival.stop, arrive=arrival.arrive;
@@ -19,7 +19,8 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
     arrive(first,true);
   }
 
-  const {prepare,cleanup,show,settle}=createCube({slides,reduced,onStart:stopArrival,onTransition,onPage(deck,page){onPage(deck,page);active=null;}});
+  const {prepare,cleanup,show,settle}=createCube({slides,reduced,onStart:stopArrival,onTransition,onPage});
+  const playback=createStoryPlayback({turn,reduced});
   function turn(deck,page){
     if(!deck?.dataset.deck||drag)return;
     const cube=prepare(deck,page);
@@ -41,13 +42,15 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
       Promise.resolve(vote(id,direction)).catch(err=>notify(err.message));
     }
     if(button.hasAttribute('data-page'))turn(button.closest('[data-deck]'),Number(button.dataset.page));
-    if(button.hasAttribute('data-story-pause')){paused=!paused;updatePause(button);}
+    if(button.hasAttribute('data-story-pause')){
+      const deck=button.closest('[data-deck]');
+      const stack=deck?.querySelector('.deck-stack');
+      const index=slides.get(deck?.dataset.deck)||0;
+      const card=stack?.children[index];
+      if(!card)return;
+      playback.toggle(deck,index,card,stack.children.length);
+    }
   });
-  function updatePause(button){
-    if(!button)return;
-    button.textContent=paused?'▶':'Ⅱ';
-    button.setAttribute('aria-label',paused?'Retomar avanço automático':'Pausar avanço automático');
-  }
 
   feed.addEventListener('pointerdown',event=>{
     const stack=event.target.closest('.deck-stack'),deck=stack?.closest('[data-deck]');
@@ -94,7 +97,7 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
       stopArrival();
       return;
     }
-    const article = document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('.post-card');
+    const article = findFocusedPost(feed,innerHeight);
     if(arrival.frame && (!arrival.frame.isConnected || reduced() ||
        arrival.frame.querySelector('.post-visual.show-back:not([inert]),.post-visual[data-turning]')))stopArrival();
     if(article?.dataset.id!==focusedPost){
@@ -106,18 +109,8 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
     if (!deck) return;
     const index = slides.get(deck.dataset.deck)||0;
     const stack = deck.querySelector('.deck-stack'), card = stack.children[index];
-    if (stack.classList.contains('paging') || card.classList.contains('show-back') || card.dataset.turning) return;
-    const bar = deck.querySelector('[data-page="'+index+'"] i');
-    if (!bar) return;
-    if (active !== card) {
-      active = card; elapsed = 0;
-      duration = Math.max(6500,2100+card.querySelector('.slide-subtitle').textContent.trim().split(/\s+/).length*330);
-      updatePause(deck.querySelector('[data-story-pause]'));
-    }
-    if (paused) return;
-    elapsed = Math.min(duration,elapsed+delta);
-    bar.style.setProperty('--fill',elapsed/duration);
-    if (elapsed===duration && index+1<stack.children.length) turn(deck,index+1);
+    if (!card||stack.classList.contains('paging')||card.classList.contains('show-back')||card.dataset.turning)return;
+    playback.tick(deck,index,card,stack.children.length,delta);
   }
   setInterval(tick,100);
 }
