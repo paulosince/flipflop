@@ -315,8 +315,14 @@ function syncAmbient() {
   const art = document.createElement('div');
   art.className = selected.className;
   const scene = selected.querySelector('.scene-image');
-  if (scene) art.style.backgroundImage = `url("${scene.src}")`;
-  art.append(selected.querySelector('.visual-orb').cloneNode(true));
+  if (scene) {
+    art.style.backgroundImage = `url("${scene.currentSrc || scene.src}")`;
+    art.style.backgroundSize = 'cover';
+    art.style.backgroundPosition = 'center';
+  } else {
+    const orb = selected.querySelector('.visual-orb');
+    if (orb) art.append(orb.cloneNode(true));
+  }
   ambient.replaceChildren(art);
 }
 let frame = 0;
