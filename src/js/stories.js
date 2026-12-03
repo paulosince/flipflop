@@ -21,13 +21,18 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
     previous.style.visibility = 'visible';
     const direction = page > current ? 1 : -1;
     const radius = stack.clientWidth / 2;
-    const face = angle => `translateZ(-${radius}px) rotateY(${angle}deg) translateZ(${radius}px)`;
-    const timing = {duration:480,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'};
-    const outgoing = previous.animate([{transform:face(0)},{transform:face(-90*direction)}],timing);
-    const arriving = incoming.animate([{transform:face(90*direction)},{transform:face(0)}],timing);
-    Promise.allSettled([outgoing.finished,arriving.finished]).then(() => {
-      outgoing.cancel();
-      arriving.cancel();
+    // Mount both pages on perpendicular faces, then rotate their common parent.
+    previous.style.transform = `translateZ(${radius}px)`;
+    incoming.style.transform = `rotateY(${direction*90}deg) translateZ(${radius}px)`;
+    const camera = Math.round(radius*3.9);
+    const pose = angle => `perspective(${camera}px) translateZ(-${radius}px) rotateY(${angle}deg)`;
+    const rotation = stack.animate([{transform:pose(0)},{transform:pose(-direction*90)}], {
+      duration:740,easing:'cubic-bezier(.38,.08,.38,.96)',fill:'both'
+    });
+    rotation.finished.catch(() => {}).finally(() => {
+      rotation.cancel();
+      previous.style.removeProperty('transform');
+      incoming.style.removeProperty('transform');
       previous.style.removeProperty('visibility');
       stack.classList.remove('paging');
     });

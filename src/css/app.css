@@ -438,7 +438,12 @@ html:has(.home-feed) {scroll-snap-type:none;scroll-padding-top:0}
 .feed .deck:has(.side-votes) {padding-bottom:16px}
 .card-frame {isolation:isolate;--reaction-size:64px}
 .card-frame .deck-stack {z-index:1}
-.card-frame .deck-stack.paging {overflow:clip;border-radius:22px;perspective:1100px;transform-style:preserve-3d}
+.deck:has(.deck-stack.paging) {overflow:visible}
+.card-frame .deck-stack.paging {
+  overflow:visible;isolation:auto;perspective:none;transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+}
+.feed .deck-stack.paging > .post-visual {perspective:none;border-radius:0;box-shadow:none}
 .deck-stack.paging > .post-visual {transform-origin:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .feed .card-social.side-votes {
   position:absolute;inset:0;transform:none;z-index:0;pointer-events:none;
