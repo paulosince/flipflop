@@ -153,6 +153,10 @@ function arrangeDeck(deck, index, direction = 1) {
     card.style.zIndex = 2 * (cards.length - depth);
     card.inert = depth !== 0;
   });
+  deck.querySelectorAll('.story-bars [data-page]').forEach((button,page) => {
+    button.setAttribute('aria-current',String(page === index));
+    button.firstElementChild.style.setProperty('--fill',page < index ? 1 : 0);
+  });
 
 }
 

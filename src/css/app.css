@@ -248,7 +248,7 @@ html {background:#51473f}
 
 .card-frame {position:relative;width:min(81vw,470px);margin-inline:auto}
 .card-frame .deck-stack {width:100%}
-.card-frame:has(.post-visual.show-back:not([inert])) :is(.harbor-sound,.side-votes) {visibility:hidden}
+.card-frame:has(.post-visual.show-back:not([inert])) :is(.harbor-sound,.side-votes,.story-controls) {visibility:hidden}
 .harbor-sound{position:absolute;z-index:2;inset:84px auto auto 12px;height:34px;white-space:nowrap;padding:9px 12px;border:1px solid #ffffff8a;border-radius:99px;background:#14242bcc;color:white;backdrop-filter:blur(10px);font:600 12px/1.2 system-ui}
 .harbor-sound[aria-pressed=true]{background:#fff;color:#18373c}
 

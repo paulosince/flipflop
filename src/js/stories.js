@@ -163,12 +163,12 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
     const index = slides.get(deck.dataset.deck)||0;
     const stack = deck.querySelector('.deck-stack'), card = stack.children[index];
     if (card.classList.contains('show-back') || card.dataset.turning) return;
-    const bar = card.querySelector('[data-page="'+index+'"] i');
+    const bar = deck.querySelector('[data-page="'+index+'"] i');
     if (!bar) return;
     if (active !== card) {
       active = card; elapsed = 0;
       duration = Math.max(6500,2100+card.querySelector('.visual-caption').textContent.trim().split(/\s+/).length*330);
-      updatePause(card.querySelector('[data-story-pause]'));
+      updatePause(deck.querySelector('[data-story-pause]'));
     }
     if (paused) return;
     elapsed = Math.min(duration,elapsed+delta);
