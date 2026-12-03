@@ -1,0 +1,35 @@
+export async function makePoster(post, index) {
+  const slide = post.slides[index];
+  const img = new Image(); img.src = slide.image;
+  await img.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  const ctx = canvas.getContext('2d');
+  function lines(text,font) {
+    ctx.font = font;
+    const rows = [''];
+    for (const word of text.split(/\s+/)) {
+      const last = rows.length - 1;
+      const next = (rows[last]+' '+word).trim();
+      if (rows[last] && ctx.measureText(next).width > 940) rows.push(word);
+      else rows[last] = next;
+    }
+    return rows;
+  }
+  const title = lines(slide.title,'bold 54px sans-serif');
+  const body = lines(slide.subtitle,'40px sans-serif');
+  canvas.height = Math.max(1440,790 + title.length*63 + body.length*54 + 190);
+  ctx.fillStyle='#24232a';ctx.fillRect(0,0,canvas.width,canvas.height);
+  const scale = Math.min(1080/img.width,720/img.height);
+  ctx.drawImage(img,(1080-img.width*scale)/2,(720-img.height*scale)/2,img.width*scale,img.height*scale);
+  let y=800;
+  function draw(rows,font,height) {
+    ctx.font=font;ctx.fillStyle='white';
+    for(const row of rows){ctx.fillText(row,70,y);y+=height;}
+  }
+  draw(title,'bold 54px sans-serif',63);y+=18;draw(body,'40px sans-serif',54);
+  draw(['flip flop  ·  '+(index+1)+' / '+post.slides.length],'bold 28px sans-serif',36);
+  const blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if (!blob) throw new Error('Imagem indisponível');
+  return new File([blob],post.id+'-'+(index+1)+'.png',{type:'image/png'});
+}

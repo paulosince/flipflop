@@ -1,0 +1,101 @@
+/* Only the face being read participates in painting and focus. */
+.post-visual .flip-inner {transform:none;transform-style:flat;transition:none}
+.post-visual .flip-face {transform:none}
+.post-visual:not(.show-back) .flip-back,
+.post-visual.show-back .flip-front {display:none}
+.post-visual.show-back .flip-back {overflow-y:auto;padding:64px 22px 28px}
+.feed .post-visual .flip-back .flip-return {top:12px;bottom:auto;background:#383a31;color:#fff}
+.post-visual .flip-back p {font-size:15px;line-height:1.45;color:#383b30}
+.post-visual .flip-back a {font-size:14px}
+.marx-visual .flip-back p {color:#fff0da}
+
+.feed .deck .flip-front:has(.scene-image) .visual-caption {
+  box-sizing:border-box;width:100%;max-width:none;margin:0;bottom:54px;
+  padding:12px 7%;border-radius:0;background:transparent;color:white;text-shadow:none;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+
+.deck-stack {perspective:1200px}
+.post-visual.show-back .flip-back {display:block;overscroll-behavior:contain}
+.post-visual .flip-back-copy {margin:0 auto;text-align:left}
+.post-visual .flip-back-copy :is(h3,p) {max-width:none;margin-inline:0}
+.post-visual .flip-back-copy h4 {margin:1.3em 0 .5em}
+.post-visual .flip-back-copy small {display:block;margin-top:1em}
+
+.topbar,.home-feed .topbar {
+  position:fixed;inset:0 0 auto;width:100%;max-width:none;margin:0;
+  height:calc(64px + env(safe-area-inset-top));
+  padding:env(safe-area-inset-top) max(18px,calc((100vw - 680px)/2)) 0;
+  box-sizing:border-box;background:transparent;border:0;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+.topbar-brand {font-size:24px;font-weight:550;letter-spacing:-.8px}
+.topbar-brand span {position:absolute;left:50%;transform:translateX(-50%)}
+.topbar-brand .brand-mark {transform:scale(1.2);background:transparent;border-radius:0;object-fit:contain}
+body:not(.home-feed) .main-content {padding-top:calc(64px + env(safe-area-inset-top))}
+
+html,body {overscroll-behavior-y:none}
+html {background:#51473f}
+.refresh-indicator {position:fixed;z-index:20;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translate(-50%,var(--pull,0px));pointer-events:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#222a;backdrop-filter:blur(12px)}
+.refresh-indicator[hidden]{display:none}
+.refresh-indicator i {width:19px;height:19px;border:2px solid #fff6;border-top-color:white;border-right-color:white;border-radius:50%;transform:rotate(var(--angle,0deg))}
+.refresh-indicator.loading i {animation:refresh-spin .65s linear infinite}
+@keyframes refresh-spin {to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.refresh-indicator.loading i {animation:none}}
+
+.card-frame {position:relative;width:min(81vw,470px);margin-inline:auto}
+.card-frame .deck-stack {width:100%}
+.card-frame:has(.post-visual.show-back:not([inert])) :is(.harbor-sound,.side-votes,.story-controls) {visibility:hidden}
+.harbor-sound{position:absolute;z-index:2;inset:84px auto auto 12px;height:34px;white-space:nowrap;padding:9px 12px;border:1px solid #ffffff8a;border-radius:99px;background:#14242bcc;color:white;backdrop-filter:blur(10px);font:600 12px/1.2 system-ui}
+.harbor-sound[aria-pressed=true]{background:#fff;color:#18373c}
+
+.feed .deck .post-visual .flip-back .flip-return {left:12px;right:auto;top:12px}
+
+.feed .deck .flip-front:has(.scene-image) {background:var(--scene-tone,var(--paper))}
+.feed .deck .flip-front:has(.scene-image) :is(.visual-caption,.visual-caption small,.visual-label) {
+  color:var(--scene-ink,white);text-shadow:0 1px 3px var(--scene-halo,#0008);
+}
+
+/* Only the first deck clears the fixed header. */
+.feed .post-card:has(> .deck) {min-height:0}
+.feed .post-card:not(:first-child) > .deck {
+  --next-deck-gap:calc(30px + env(safe-area-inset-bottom) - max(10px,env(safe-area-inset-bottom)));
+  padding-top:var(--next-deck-gap);
+}
+
+.feed .post-card:not(:first-child) .deck .scene-image {object-position:center top}
+
+.header-account {min-height:36px;padding:0 14px;border:1px solid white;border-radius:999px;background:transparent;color:inherit;font:600 15px/1 system-ui}
+.home-feed .header-account {color:white}
+
+/* Align the visible stack below the header, including the first deck's inset. */
+html:has(.home-feed) {
+  scroll-snap-type:y mandatory;
+  scroll-padding-top:calc(78px + env(safe-area-inset-top));
+}
+.home-feed .feed > .post-card {
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+}
+.home-feed .feed > .post-card:has(> .deck) {
+  scroll-margin-top:calc(0px - (30px + env(safe-area-inset-bottom) - max(10px,env(safe-area-inset-bottom))));
+}
+.home-feed .feed > .post-card:first-child:has(> .deck) {
+  scroll-margin-top:calc(-78px - env(safe-area-inset-top));
+}
+.home-feed .feed:has(> .post-card:last-child) {
+  padding-bottom:calc(84px + max(10px,env(safe-area-inset-bottom)));
+}
+
+/* Keep snap targets stable as the mobile browser chrome moves. */
+.feed .deck-stack .post-visual {height:max(320px,calc(100svh - 200px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+.home-feed .feed > .post-card {scroll-snap-stop:normal}
+.feed .news-post .deck {padding-bottom:36px}
+.feed .news-post .flip-front .scene-image {object-fit:cover;object-position:center}
+.feed .news-post .flip-front:has(.scene-image) .visual-caption {font-size:clamp(21px,5.8vw,32px);max-height:78%;overflow:auto;user-select:text}
+.feed .news-post .flip-front:has(.scene-image) .visual-caption small {font-size:clamp(15px,3.9vw,19px);line-height:1.35}
+.feed .news-post .flip-front:has(.scene-image) :is(.visual-caption,.visual-caption small,.visual-label) {color:white;text-shadow:0 1px 4px #161311,0 0 8px #161311}
+.feed .news-post .flip-front :is(.orb-ring,.visual-orb,.visual-count){display:none}
+
+html:has(.home-feed){scroll-behavior:auto}
+
