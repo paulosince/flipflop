@@ -462,3 +462,10 @@ html:has(.home-feed) {scroll-snap-type:none;scroll-padding-top:0}
   content:attr(data-reaction);place-self:center;background:white;color:var(--vote-color);border-radius:999px;
   padding:8px 22px;font:800 32px/1.1 system-ui,sans-serif;box-shadow:0 4px 24px #1114;opacity:var(--reaction-strength)
 }
+
+.side-votes .vote-particle {
+  position:absolute;z-index:2;top:calc(50% - 18px);
+  pointer-events:none;font:17px/1 "Apple Color Emoji","Segoe UI Emoji",sans-serif;
+}
+.side-votes .vote-particle.flops {left:calc(32px - min(58px,12.5vw))}
+.side-votes .vote-particle.flips {left:calc(100% - 32px + min(58px,12.5vw))}

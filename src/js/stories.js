@@ -1,4 +1,4 @@
-export function initStories({feed, slides, vote, onPage, notify}) {
+export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
   let drag, active, elapsed = 0, last = performance.now(), duration;
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const submitting = new Set();
@@ -114,11 +114,48 @@ export function initStories({feed, slides, vote, onPage, notify}) {
   }
   for (const type of ['pointerup','pointercancel','lostpointercapture']) feed.addEventListener(type,release);
 
+  let plumeLayer, emitted, nextEmission = 0;
+  function showVotePlumes(article, now) {
+    const layer = article?.querySelector('.side-votes');
+    if (layer !== plumeLayer) {
+      plumeLayer?.querySelectorAll('.vote-particle').forEach(particle => particle.remove());
+      plumeLayer = layer;
+      emitted = {flips:0,flops:0};
+      nextEmission = 0;
+    }
+    if (!layer || reduced() || now < nextEmission || !layer.getClientRects().length) return;
+    nextEmission = now + 160;
+    for (const direction of [-1,1]) {
+      const field = direction === 1 ? 'flips' : 'flops';
+      const total = voteCount(article.dataset.id,direction);
+      emitted[field] = Math.min(emitted[field],total);
+      if (emitted[field] >= total) continue;
+      emitted[field]++;
+      const particle = document.createElement('i');
+      particle.className = 'vote-particle ' + field;
+      particle.setAttribute('aria-hidden','true');
+      particle.textContent = direction === 1 ? '❤️' : '💩';
+      const drift = (Math.random()-.5)*18;
+      const height = 68 + Math.random()*68;
+      const tilt = (Math.random()-.5)*36;
+      layer.append(particle);
+      const lift = particle.animate([
+        {opacity:0,transform:'translate(-50%,0) scale(.45)'},
+        {opacity:.98,offset:.18,transform:'translate(-50%,-18px) scale(1)'},
+        {opacity:.8,offset:.64,transform:'translate(calc(-50% + '+drift+'px),-'+height*.62+'px) rotate('+tilt+'deg) scale(.87)'},
+        {opacity:0,transform:'translate(calc(-50% - '+drift+'px),-'+height+'px) scale(.55)'}
+      ],{duration:1250+Math.random()*550,easing:'ease-out'});
+      lift.finished.then(() => particle.remove(),() => particle.remove());
+    }
+  }
+
   function tick() {
     const now = performance.now(), delta = Math.min(now-last,200);
     last = now;
     if (document.hidden || drag || submitting.size || document.querySelector('dialog[open],#auth-modal:not([hidden])')) return;
-    const deck = document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('[data-deck]');
+    const article = document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('.post-card');
+    if (!article?.querySelector('.post-visual.show-back:not([inert])')) showVotePlumes(article,now);
+    const deck = article?.querySelector('[data-deck]');
     if (!deck) return;
     const index = slides.get(deck.dataset.deck)||0;
     const stack = deck.querySelector('.deck-stack'), card = stack.children[index];

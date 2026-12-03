@@ -1,3 +1,4 @@
+import demoVotes from './data/demo-votes.json';
 import { initStories } from './stories.js';
 import {rpc, setupSharing} from './social.js';
 import { trackReading } from './reading-interest.js';
@@ -17,6 +18,7 @@ const slides = new Map(posts.map((post) => [post.id, 0]));
 let currentAudioId = null;
 let toastTimer;
 let currentUser = null;
+const demoTotals = new Map(demoVotes.map(row => [row.item_id,row]));
 let totals = new Map();
 let likesRequest = 0;
 let likesReady = false;
@@ -30,6 +32,12 @@ if (sharedPost) {
   setView('home');setFilter('all');
 }
 
+function voteCount(id, direction, state = getState()) {
+  const field = direction === 1 ? 'flips' : 'flops';
+  const row = totals.get(id) || demoTotals.get(id);
+  const local = !currentUser && state[direction === 1 ? 'liked' : 'disliked'].includes(id);
+  return Number(row?.[field] || 0) + Number(local);
+}
 function syncLikes() {
   for (const button of feed.querySelectorAll('.card-social [data-vote]')) {
     const id = button.dataset.post, direction = Number(button.dataset.vote);
@@ -38,9 +46,11 @@ function syncLikes() {
     const mine = currentUser ? row?.mine === direction : getState()[direction === 1 ? 'liked' : 'disliked'].includes(id);
     button.setAttribute('aria-pressed', String(mine));
     button.setAttribute('aria-label', (mine ? 'Retirar ' : 'Dar ') + kind);
-    const count = row?.[direction === 1 ? 'flips' : 'flops'] || 0;
-    if (currentUser) button.setAttribute('aria-description', count + ' votos');
-    else button.removeAttribute('aria-description');
+    const simulated = demoTotals.get(id)?.[direction === 1 ? 'flips' : 'flops'] || 0;
+    const count = voteCount(id,direction);
+    const description = count + ' votos' + (simulated ? ' (' + simulated + ' simulados)' : '');
+    button.setAttribute('aria-description',description);
+    button.title = kind + ' · ' + description;
     button.disabled = pendingLikes.has(id);
   }
 }
@@ -106,9 +116,7 @@ function visiblePosts(state) {
   if (state.view === 'saved') list = list.filter((post) => state.saved.includes(post.id) || Boolean(state.notes?.[post.id]?.trim()));
   if (state.view === 'flips' || state.view === 'flops') {
     const score = post => {
-      if (!currentUser) return Number(state[state.view === 'flips' ? 'liked' : 'disliked'].includes(post.id));
-      const row = totals.get(post.id);
-      const balance = Number(row?.flips || 0) - Number(row?.flops || 0);
+      const balance = voteCount(post.id,1,state) - voteCount(post.id,-1,state);
       return state.view === 'flips' ? balance : -balance;
     };
     list = list.filter(post => score(post) > 0).sort((a,b) => score(b) - score(a));
@@ -393,7 +401,7 @@ scroller.addEventListener('scroll', scheduleAmbient, {passive:true});
 window.addEventListener('resize', scheduleAmbient);
 scheduleAmbient();
 
-initStories({feed, slides, vote:likePost, onPage(deck,index) {
+initStories({feed, slides, voteCount, vote:likePost, onPage(deck,index) {
   slides.set(deck.dataset.deck,index);
   arrangeDeck(deck,index);
   scheduleAmbient();

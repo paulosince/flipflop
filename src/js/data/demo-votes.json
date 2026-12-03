@@ -1,0 +1,42 @@
+[
+  {
+    "item_id": "balkh-nome-na-receita",
+    "flips": 35,
+    "flops": 4
+  },
+  {
+    "item_id": "fosbury-colchao",
+    "flips": 22,
+    "flops": 2
+  },
+  {
+    "item_id": "gilman-caderno-escondido",
+    "flips": 4,
+    "flops": 21
+  },
+  {
+    "item_id": "jacquard-desenho-em-furos",
+    "flips": 8,
+    "flops": 26
+  },
+  {
+    "item_id": "machado-a-emenda",
+    "flips": 17,
+    "flops": 11
+  },
+  {
+    "item_id": "onda-fuji",
+    "flips": 28,
+    "flops": 3
+  },
+  {
+    "item_id": "smith-oficina-de-alfinetes",
+    "flips": 3,
+    "flops": 19
+  },
+  {
+    "item_id": "terra-reflexo-voyager",
+    "flips": 41,
+    "flops": 0
+  }
+]
