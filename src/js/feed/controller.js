@@ -1,7 +1,9 @@
+import {createImageWarmup} from '../media/image-warmup.js';
 import {selectPosts} from './select-posts.js';
 import {arrangeDeck} from './deck-layout.js';
 import {renderPost} from '../components/post.js';
 export function createFeedController({feed,posts,sharedPost,slides,getState,voteCount,syncLikes,player,showInbox}) {
+  const warmImages=createImageWarmup(feed);
   function renderFeed(state, animate = false) {
     if (animate && feed.children.length) {
       feed.classList.add('is-leaving');
@@ -14,6 +16,7 @@ export function createFeedController({feed,posts,sharedPost,slides,getState,vote
     feed.innerHTML = list.length ? list.map(post => renderPost(post,state)).join('') : `<div class="empty-state"><h3>${empty[state.view] || 'Nenhum post por aqui.'}</h3><button class="pill-button" data-view="home">Voltar ao início</button></div>`;
     feed.classList.remove('is-leaving');
     bindSlidePositions();
+    warmImages();
     player.sync();
     syncLikes();
     player.pauseIfMissing();
