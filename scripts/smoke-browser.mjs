@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
+import {chromium} from 'playwright';
+import {preview} from 'vite';
+
+const server=await preview({preview:{host:'127.0.0.1',port:4173,strictPort:true}});
+let browser,page;
+await mkdir('artifacts',{recursive:true});
+try {
+  browser=await chromium.launch({headless:true});
+  page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,reducedMotion:'reduce'});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:4173/flipflop/?post=jacquard-desenho-em-furos',{waitUntil:'networkidle'});
+  const card=page.locator('#feed > .post-card').first();
+  await card.waitFor();
+  const stack=card.locator('.deck-stack');
+  const face=()=>stack.locator('.post-visual:not([inert])');
+  const slideCount=await stack.locator(':scope > .post-visual').count();
+  assert.ok(slideCount>=2,'reference post must have multiple pages');
+  await page.waitForFunction(()=>document.querySelector('#feed > .post-card .post-visual:not([inert]) .scene-image')?.naturalWidth>0);
+  assert.equal(await face().count(),1);
+  const image=face().locator('.scene-image');
+  assert.equal(await image.evaluate(el=>getComputedStyle(el).objectFit),'cover');
+  assert.equal(await face().evaluate(el=>getComputedStyle(el).borderTopLeftRadius),'22px');
+  await page.screenshot({path:'artifacts/01-feed.png'});
+  await card.locator('.story-bars [data-page="1"]').click();
+  assert.equal(await face().getAttribute('data-index'),'1');
+  await card.locator('.story-bars [data-page="0"]').click();
+  assert.equal(await face().getAttribute('data-index'),'0');
+  const reaction=face().locator('[data-vote="1"]');
+  const counter=reaction.locator('[data-total]');
+  const before=Number(await counter.textContent());
+  for(let i=0;i<3;i++)await reaction.click();
+  assert.equal(Number(await counter.textContent()),before+3);
+  assert.equal(await face().getAttribute('data-index'),'0');
+  await face().locator('.flip-front [data-flip]').click();
+  await face().locator('.flip-back').waitFor({state:'visible'});
+  await face().locator('.flip-return').click();
+  await face().locator('.flip-front').waitFor({state:'visible'});
+  await page.reload({waitUntil:'networkidle'});
+  await card.waitFor();
+  assert.equal(Number(await counter.textContent()),before+3,'repeat reactions persist');
+  await page.screenshot({path:'artifacts/02-reactions.png'});
+  assert.deepEqual(errors,[],'uncaught browser exceptions');
+  console.log('Mobile Chromium smoke passed: images, layout, page navigation, repeated reactions, source card and reload.');
+} finally {
+  if(page)await page.screenshot({path:'artifacts/final.png'}).catch(()=>{});
+  await browser?.close();
+  await new Promise(resolve=>server.httpServer.close(resolve));
+}

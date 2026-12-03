@@ -54,8 +54,8 @@
 .feed .visual-count {top:calc(70px + env(safe-area-inset-top));bottom:auto}
 .feed .flip-back .flip-trigger {top:18%;bottom:auto}
 
-.marx-visual {--poster:url("../assets/marx.webp")}
-.einstein-visual {--poster:url("../assets/einstein.webp")}
+.marx-visual {--poster:url("../../assets/marx.webp")}
+.einstein-visual {--poster:url("../../assets/einstein.webp")}
 :is(.feed,.ambient) :is(.marx-visual,.einstein-visual,.cobra-visual,.teseu-visual,.wald-visual) {background:#101316 var(--poster) center 32% / cover no-repeat}
 :is(.marx-visual,.einstein-visual,.cobra-visual,.teseu-visual,.wald-visual) :is(.visual-orb,.orb-ring,.visual-grain,.visual-count) {display:none}
 .feed :is(.marx-visual,.einstein-visual,.cobra-visual,.teseu-visual,.wald-visual) .flip-front {background:linear-gradient(0deg,#080909c9,transparent 74%)}
@@ -72,7 +72,7 @@
 .marx-visual .flip-back :is(.flip-kicker,p,a) {color:#ebc49d}
 .marx-visual .flip-front .visual-caption small {font:600 14px/1.5 monospace;letter-spacing:.04em}
 
-.cobra-visual {--poster:url("../assets/cobra.webp")}
+.cobra-visual {--poster:url("../../assets/cobra.webp")}
 .feed .post-card:has(.cobra-visual) {--surface-tone:#18231f}
 .feed .cobra-visual .visual-caption {width:78%;margin-inline:11%;margin-bottom:33svh;font-size:clamp(29px,5.6vw,55px)}
 .feed .cobra-visual .visual-caption small {font:500 clamp(15px,2vw,19px)/1.35 system-ui}

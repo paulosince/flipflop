@@ -11,7 +11,7 @@ Baseline: 78226dc2054f085ba4e44acaacf650275ac2a44a27da647ca4ad38b2976c9833. This
 - social: inbox, sharing, votes; reaction-lab remains experimental.
 - auth: existing Neon session adapter and account UI.
 - storage: authenticated RPC transport, configurable VITE_NEON_RPC_URL; old social.js is a compatibility facade.
-- CSS: ordered sections imported from app.css. Original concatenated contents preserved byte-for-byte. This is a safe first split, NOT a completed selector/override cleanup.
+- CSS: ordered sections imported from app.css. Original cascade preserved in order; three relative asset URLs were rebased for their new directory. This is a safe first split, NOT a completed selector/override cleanup.
 
 ## State ownership
 Navigation and legacy saves/notes: state.js/localStorage. Reading: IndexedDB in reading-interest.js. Account and existing votes: Neon. Repeat reactions: reaction-lab, local by default. No new persistence or migration. For publishing, use a content repository that can combine curated and authored posts and introduce validated author/media/draft contracts. Do not put video blobs in the DB or build bundle.
@@ -23,4 +23,4 @@ Navigation and legacy saves/notes: state.js/localStorage. Reading: IndexedDB in 
 4. Consolidate local/remote reaction semantics and privacy of account-specific notes. Existing data model and API are unchanged.
 5. Plan bounded feed rendering, selective service-worker cache, media validation, optional references, author permissions, upload and moderation. No video/editor feature implemented here.
 
-Run npm test and npm run build. Do not merge until checks and manual comparison are accepted.
+Run npm test and npm run build. CI also runs a Chromium smoke test at a mobile viewport; this is not a substitute for real iPhone/Safari testing. Do not merge until checks and manual comparison are accepted.
