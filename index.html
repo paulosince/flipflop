@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#51473f">
+  <meta name="theme-color" content="#b8b1ab">
   <meta name="description" content="Um feed de conhecimento, ideias e sons para virar, folhear e guardar.">
   <title>Flip Flop — ideias que viram outras</title>
   <link rel="icon" type="image/png" href="src/assets/flipflop-icon.png">
@@ -46,6 +46,19 @@
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="auth-backdrop" id="auth-modal" hidden><section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="auth-close" data-auth-close aria-label="Fechar">×</button><img class="brand-mark auth-mark" src="src/assets/flipflop-icon.png" alt=""><p class="eyebrow">UM LUGAR PARA IDEIAS QUE FICAM</p><h2 id="auth-title">Entre no Flip Flop<span>.</span></h2><p>Guarde cards, vire páginas e anote o que ficou com você.</p><button class="google-button" id="google-sign-in"><span class="google-g">G</span> Continuar com Google</button><button class="google-button" id="google-sign-out" hidden>Sair da conta</button><button class="google-button" id="reading-preference">Pausar e zerar meu tempo de leitura</button><small class="auth-legal" id="auth-status-copy">Sua estante e suas notas ficam na sua conta.</small></section></div>
+  <dialog id="share-sheet" aria-labelledby="share-title">
+    <div class="share-head"><h2 id="share-title">Compartilhar</h2><button data-close aria-label="Fechar">×</button></div>
+    <p id="share-post-title"></p>
+    <div class="share-options">
+      <button data-destination="internal">Mensagem no Flip Flop</button>
+      <a data-destination="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a data-destination="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <button data-destination="instagram">Instagram</button><button data-destination="tiktok">TikTok</button>
+      <button data-destination="copy">Copiar link</button>
+    </div>
+    <form id="share-recipient" hidden><label>E-mail da conta no Flip Flop<input type="email" name="email" required autocomplete="email"></label><button>Enviar post</button></form>
+    <p id="share-status" role="status"></p><a id="share-download" download hidden>Salvar imagem do card</a>
+  </dialog>
   <audio id="audio-player" preload="none"></audio>
   <script type="module" src="src/js/main.js"></script>
 </body>

@@ -1,7 +1,9 @@
-import { createAuthClient } from '@neon/auth';
+import { createInternalNeonAuth } from '@neon/auth';
 
 const authUrl = import.meta.env.VITE_NEON_AUTH_URL;
+let session;
 let client = null;
+export const accessToken = () => session?.getJWTToken();
 let currentUser = null;
 const listeners = new Set();
 
@@ -9,7 +11,8 @@ function publish() { listeners.forEach((listener) => listener(currentUser)); }
 
 export async function initAuth() {
   if (!authUrl) return { configured: false, user: null };
-  client = createAuthClient(authUrl);
+  session = createInternalNeonAuth(authUrl);
+  client = session.adapter;
   try {
     const { data, error } = await client.getSession();
     if (error) throw error;
@@ -29,7 +32,7 @@ export function subscribeAuth(listener) {
 
 export async function signInWithGoogle() {
   if (!client) throw new Error('Neon Auth não está configurado.');
-  const { error } = await client.signIn.social({ provider: 'google', callbackURL: window.location.origin });
+  const { error } = await client.signIn.social({ provider: 'google', callbackURL: window.location.href });
   if (error) throw error;
 }
 

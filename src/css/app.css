@@ -373,3 +373,21 @@ html {background:#f4ebe2}
 .feed .deck .flip-front :is(.flip-trigger,.card-sound) {color:white;background:transparent;border-color:currentColor}
 
 .flip-back-copy blockquote cite {display:block;margin-top:6px;color:#4a585b;font:500 13px/1.4 system-ui}
+
+html,body {background:var(--header-tone,#b8b1ab)}
+.topbar,.home-feed .topbar {top:0;background:var(--header-tone,#b8b1ab);backdrop-filter:none;-webkit-backdrop-filter:none}
+.card-social {position:absolute;z-index:3;bottom:5px;left:50%;transform:translateX(-50%);display:flex;color:#fff}
+.card-social button {display:flex;align-items:center;justify-content:center;gap:3px;min-width:40px;min-height:44px;padding:0 4px;background:none;color:inherit;font-size:12px}
+.card-social svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.card-social [aria-pressed="true"] svg {fill:#ff859a;stroke:#ff859a}
+#share-sheet {width:min(90vw,390px);max-height:82svh;overflow:auto;border:0;border-radius:22px;padding:22px;background:#fffaf5;color:#292737;box-shadow:0 15px 64px #0004}
+#share-sheet::backdrop {background:#18161c77;backdrop-filter:blur(6px)}
+.share-head {display:flex;align-items:center;justify-content:space-between}.share-head h2 {margin:0}.share-head button {background:none;font-size:27px}
+.share-options {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share-options :is(button,a),#share-recipient button,.inbox-post {display:grid;place-items:center;text-align:center;background:#ece7e3;color:#302e36;padding:12px 8px;border-radius:12px;font-weight:600}
+#share-recipient {margin-top:16px}#share-recipient input {display:block;width:100%;padding:10px;margin:6px 0;font:inherit}
+#share-status:empty {margin:0}#share-download {text-decoration:underline}
+.inbox-post {margin:8px 0;width:100%;text-align:left;justify-items:start}.inbox-post small {font-weight:400}
+#route-state:not([hidden]) {max-width:600px;margin:auto;padding:16px 24px;color:#292737}
+.share-options button:disabled {opacity:.55}
+@media(max-width:360px){.card-social button{min-width:32px}.card-social{left:49%}.card-sound,.feed .deck .flip-front .flip-trigger{padding-inline:7px}}

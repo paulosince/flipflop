@@ -1,3 +1,4 @@
+import {rpc, setupSharing} from './social.js';
 import { trackReading } from './reading-interest.js';
 import { initHarbor } from './harbor-sound.js';
 import { categories, posts } from './data/content.js';
@@ -16,6 +17,65 @@ const slides = new Map(posts.map((post) => [post.id, 0]));
 let currentAudioId = null;
 let toastTimer;
 let currentUser = null;
+let totals = new Map();
+let likesRequest = 0;
+let likesReady = false;
+const pendingLikes = new Set();
+const openShare = setupSharing({user:()=>currentUser,login:()=>{document.querySelector('#auth-modal').hidden=false;}});
+const sharedParams = new URLSearchParams(location.search);
+const sharedPost = posts.find(post=>post.id === sharedParams.get('post'));
+if (sharedPost) {
+  const page=Number(sharedParams.get('pagina'));
+  slides.set(sharedPost.id,Number.isInteger(page) ? Math.max(0,Math.min(sharedPost.slides.length-1,page-1)) : 0);
+  setView('home');setFilter('all');
+}
+
+function syncLikes() {
+  for(const button of feed.querySelectorAll('.card-social [data-like]')) {
+    const id=button.dataset.like, row=totals.get(id);
+    const mine=currentUser ? Boolean(row?.mine) : getState().liked.includes(id);
+    button.setAttribute('aria-pressed',String(mine));
+    button.setAttribute('aria-label',mine?'Remover curtida':'Curtir');
+    button.querySelector('[data-total]').textContent=currentUser && row?.total ? row.total : '';
+    button.disabled=pendingLikes.has(id);
+  }
+}
+async function loadLikes() {
+  const request=++likesRequest;
+  if (!currentUser) return;
+  const rows=await rpc('like_summary');
+  if(request!==likesRequest)return;
+  totals=new Map(rows.map(row=>[row.item_id,row]));likesReady=true;syncLikes();
+}
+async function likePost(id) {
+  if(!currentUser){toggleLiked(id);return;}
+  if(pendingLikes.has(id))return;
+  const owner=currentUser.id;
+  pendingLikes.add(id);syncLikes();
+  try {
+    if(!likesReady)await loadLikes();
+    if(currentUser?.id!==owner || !likesReady)return;
+    await rpc('set_like',{post:id,wanted:!totals.get(id)?.mine});
+    if(currentUser?.id===owner)await loadLikes();
+  } catch(err){likesReady=false;showToast(err.message);}
+  finally{pendingLikes.delete(id);syncLikes();}
+}
+
+let inboxRequest=0;
+async function showInbox() {
+  const request=++inboxRequest, panel=document.querySelector('#route-state');
+  panel.innerHTML='<h2>Mensagens</h2>';
+  if(!currentUser){panel.insertAdjacentHTML('beforeend','<p>Entre para receber posts compartilhados com você.</p><button class="pill-button" data-account>Entrar</button>');return;}
+  try {
+    const rows=await rpc('inbox');
+    if(request!==inboxRequest||getState().view!=='messages')return;
+    const links=rows.flatMap(row=>{
+      const post=posts.find(p=>p.id===row.item_id);
+      return post ? ['<a class="inbox-post" href="?post='+encodeURIComponent(post.id)+'"><small>'+esc(row.sender_name||'Leitor do Flip Flop')+'</small>'+esc(post.title)+'</a>'] : [];
+    });
+    panel.insertAdjacentHTML('beforeend',links.join('') || '<p>Os posts que enviarem para você aparecem aqui.</p>');
+  } catch(err){if(request===inboxRequest && getState().view==='messages')panel.append(err.message);}
+}
 
 const esc = (value) => value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 
@@ -31,7 +91,7 @@ function renderStories() {
 }
 
 function visiblePosts(state) {
-  let list = [...posts];
+  let list = sharedPost && state.view === 'home' ? [sharedPost,...posts.filter(p=>p!==sharedPost)] : [...posts];
   if (state.view === 'flops') list = list.filter((post) => state.saved.includes(post.id) || Boolean(state.notes?.[post.id]?.trim()));
   if (state.filter === 'audio') list = list.filter((post) => post.kind === 'audio');
   if (state.filter === 'ideas') list = list.filter((post) => post.kind !== 'audio');
@@ -51,6 +111,7 @@ function paintFeed(state) {
   feed.classList.remove('is-leaving');
   bindSlidePositions();
   syncPlayer();
+  syncLikes();
   if (currentAudioId && !feed.querySelector('[data-id="' + currentAudioId + '"]')) audio.pause();
 }
 function bindSlidePositions() {
@@ -76,6 +137,7 @@ function applyView(state, animate = false) {
   const routeState = document.querySelector('#route-state');
   routeState.hidden = !isSocialPlaceholder;
   routeState.replaceChildren();
+  if(state.view==='messages')showInbox();
   renderFeed(state, animate);
 }
 
@@ -136,7 +198,12 @@ function seek(id, event) {
 
 renderStories();
 applyView(getState());
-subscribe((state) => applyView(state, true));
+let previous=getState();
+subscribe(state=>{
+  const likesOnly=previous.liked!==state.liked;
+  previous=state;
+  if(likesOnly)syncLikes();else applyView(state,true);
+});
 
 document.addEventListener('click', async (event) => {
   const target = event.target.closest('button, a, .audio-track');
@@ -198,7 +265,7 @@ document.addEventListener('click', async (event) => {
     toggleSaved(target.dataset.save);
     showToast(wasSaved ? 'Removido dos guardados.' : 'Guardado para depois.');
   }
-  if (target.matches('[data-like]')) toggleLiked(target.dataset.like);
+  if (target.matches('[data-like]')) likePost(target.dataset.like);
   if (target.matches('[data-page]')) {
     turnDeck(target.closest('[data-deck]'), Number(target.dataset.page));
   }
@@ -206,9 +273,7 @@ document.addEventListener('click', async (event) => {
   if (target.matches('[data-play]')) togglePlayback(target.dataset.play);
   if (target.matches('[data-share]')) {
     const post = posts.find((item) => item.id === target.dataset.share);
-    if (navigator.share) navigator.share({ title: post.title || post.category, text: post.caption }).catch(() => {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(post.caption).then(() => showToast('Texto copiado para compartilhar.'));
-    else showToast('Compartilhamento: chegando logo.');
+    if(post)openShare(post, slides.get(post.id) || 0);
   }
 });
 
@@ -222,7 +287,11 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) audio
 function updateAuthUI(user) {
   reading.setReader(user?.id || user?.uid || user?.sub);
   syncReadingPreference();
+  ++likesRequest;
   currentUser = user;
+  totals.clear();likesReady=false;syncLikes();
+  if(user)loadLikes().catch(()=>{});
+  if(getState().view==='messages')showInbox();
   refreshInterests();
   document.querySelectorAll('[data-auth-button]').forEach((button) => {
     button.hidden = Boolean(user);
@@ -293,6 +362,17 @@ function syncAmbient() {
   art.className = selected.className;
   const scene = selected.querySelector('.scene-image');
   if (scene) {
+    function tintHeader() {
+      if(selected!==selectedArt || !scene.naturalWidth)return;
+      const ctx=document.createElement('canvas').getContext('2d');
+      if(!ctx)return;
+      ctx.drawImage(scene,0,0,1,1);
+      const [r,g,b]=ctx.getImageData(0,0,1,1).data;
+      const color='rgb('+[r,g,b].map(n=>Math.round(112+n*.52)).join(',')+')';
+      document.documentElement.style.setProperty('--header-tone',color);
+      document.querySelector('meta[name="theme-color"]').content=color;
+    }
+    if(scene.complete)tintHeader();else scene.addEventListener('load',tintHeader,{once:true});
     art.style.backgroundImage = `url("${scene.currentSrc || scene.src}")`;
     art.style.backgroundSize = 'cover';
     art.style.backgroundPosition = 'center';

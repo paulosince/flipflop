@@ -44,8 +44,8 @@ const archive = [
       alt: 'Uma mulher de preto está de costas na areia. À sua frente, um homem segura uma criança no mar.',
       image: new URL('../../assets/praia-referencia.webp', import.meta.url).href
     }, {
-      title: 'O que estamos fazendo com as mulheres no mundo?',
-      subtitle: 'Em O conto da aia, Offred veste vermelho porque Gilead decidiu para que serve o corpo dela. No Afeganistão, o Talibã dita como uma mulher deve se cobrir para sair de casa. E mesmo vestida como mandam, ela pode chegar à entrada de um parque e ser barrada por ser mulher.',
+      title: 'Quando a última página acaba, quem pode sair?',
+      subtitle: 'Em O conto da aia, Gilead escolhe até a roupa de Offred. No Afeganistão, o Talibã decide o que uma mulher deve vestir e se ela pode entrar num parque. A gente fecha o livro e vai dar uma volta. Ela ainda encontra o portão fechado.',
       alt: 'Capa da edição brasileira de O conto da aia, de Margaret Atwood, publicada pela Rocco.',
       image: new URL('../../assets/aia-capa.webp', import.meta.url).href
     }]

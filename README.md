@@ -25,7 +25,7 @@ Abra `http://localhost:5173`. O build de produção usa `/flipflop/` como base p
 - `database/migrations/0001_initial.sql` define o modelo Postgres para conteúdo, slides, perfil, guardados, reações, notas e coleções.
 - O primeiro card de áudio está semeado no banco com URL de origem, informação de direitos e atribuição.
 
-O workflow em `.github/workflows/pages.yml` publica a pasta `dist` no GitHub Pages após cada push em `main`. A URL esperada é `https://paulosince.github.io/flipflop/`. A interface de login usa `@neon/auth`. Nesta etapa, likes, guardados e notas da interface ainda persistem apenas no `localStorage`; a sincronização autenticada com Postgres depende da API server-side, próxima etapa. O navegador nunca deve receber `DATABASE_URL`.
+O workflow em `.github/workflows/pages.yml` publica a pasta `dist` no GitHub Pages após cada push em `main`. A URL esperada é `https://paulosince.github.io/flipflop/`. A interface de login usa `@neon/auth`. As curtidas de visitantes ficam no navegador. As curtidas de contas autenticadas e os envios privados de posts usam a Neon Data API e as funções de 0002_social.sql. Guardados e notas permanecem locais. O navegador nunca deve receber `DATABASE_URL`.
 
 ## Conteúdo de áudio
 
