@@ -392,3 +392,25 @@ html,body {background:var(--header-tone,#b8b1ab)}
 .share-options button:disabled {opacity:.55}
 @media(max-width:360px){.card-social button{min-width:32px}.card-social{left:49%}.card-sound,.feed .deck .flip-front .flip-trigger{padding-inline:7px}}
 .card-social [data-vote][aria-pressed="true"] svg {fill:none;stroke:#ffdc8f;stroke-width:3}
+
+.feed .deck-stack .post-visual[inert] {visibility:hidden}
+.feed .deck-stack .post-visual {transform:none}
+.feed .deck .visual-count {display:none}
+.story-controls {position:absolute;z-index:5;top:4px;left:12px;right:9px;display:flex;align-items:center;gap:6px}
+.story-bars {display:flex;flex:1}
+.story-bars button {flex:1;min-width:0;height:32px;background:none;padding:0 2px}
+.story-bars i {display:block;height:4px;border-radius:8px;background:#0007;box-shadow:0 0 0 1px #fff6;overflow:hidden}
+.story-bars i::after {content:'';display:block;height:100%;background:white;transform-origin:left;transform:scaleX(var(--fill,0))}
+.story-pause {background:#191923ab;color:white;width:34px;height:32px;border-radius:50%;font-size:15px}
+.feed .deck .flip-front .card-sound,.feed .deck .flip-front .flip-trigger {top:43px;bottom:auto;background:#181920b8;min-height:34px;border-color:#ffffff60;z-index:4}
+.feed .deck .flip-front .card-sound {left:12px}
+.feed .deck .flip-front .flip-trigger {right:12px}
+.feed .card-social {bottom:5px;left:6%;right:6%;transform:none;align-items:center;justify-content:space-between;pointer-events:none}
+.feed .card-social button {pointer-events:auto}
+.feed .card-social [data-vote] {width:44px;height:44px;border-radius:50%;position:relative;background:#f7dce5;color:#6a2640;order:0}
+.feed .card-social [data-vote="1"] {background:#d3f0db;color:#214e3a;order:2}
+.feed .card-social [data-share] {order:1}
+.feed .card-social [data-vote="-1"] svg {transform:rotate(180deg)}
+.feed .card-social [data-vote][aria-pressed="true"] svg {fill:currentColor;stroke:currentColor;stroke-width:1.5}
+.feed .card-social [data-total]:not(:empty) {position:absolute;right:-7px;top:0;background:#25242b;color:white;padding:2px 5px;border-radius:10px;font-size:10px}
+.feed .deck .harbor-sound {z-index:3;top:auto;bottom:65px;right:12%}

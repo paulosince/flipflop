@@ -28,13 +28,16 @@ export function renderPost(post, state) {
     const hue = [...theme].reduce((hash, char) => (hash * 31 + char.codePointAt(0)) % 360, 0);
     return `<span style="--tag-hue:${hue}">${escapeHtml(theme)}</span>`;
   }).join('');
+  const thumb = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10zm3 0 4-7c2-1 3 1 2 4l-1 3h5a2 2 0 0 1 2 2l-2 7c-.3 1.2-1 2-3 2h-7z"/></svg>';
+  const voteButton = (direction, label) => `<button data-post="${post.id}" data-vote="${direction}" aria-label="Dar ${label}" aria-pressed="false">${thumb}<span data-total></span></button>`;
+  const progress = index => post.slides.length > 1 ? `<div class="story-controls"><div class="story-bars" aria-label="Páginas">${post.slides.map((_, page) => `<button data-page="${page}" aria-label="Página ${page+1} de ${post.slides.length}" aria-current="${index===page}"><i style="--fill:${page<index ? 1 : 0}"></i></button>`).join('')}</div><button class="story-pause" data-story-pause aria-label="Pausar avanço automático">Ⅱ</button></div>` : '';
   const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual" data-post-visual="${post.id}" data-index="${i}">
     <div class="flip-inner">
-      <div class="flip-face flip-front">${slide.image ? `<img class="scene-bleed" aria-hidden="true" alt="" loading="lazy" decoding="async" src="${escapeHtml(slide.image)}"><div class="scene-window"><img loading="lazy" decoding="async" class="scene-image" src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.alt)}"></div>` : ''}
+      <div class="flip-face flip-front">${slide.image ? `<img class="scene-bleed" aria-hidden="true" alt="" loading="lazy" decoding="async" src="${escapeHtml(slide.image)}"><div class="scene-window"><img draggable="false" loading="lazy" decoding="async" class="scene-image" src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.alt)}"></div>` : ''}
         ${slide.image ? '' : '<div class="visual-grain"></div><div class="orb-ring"></div><div class="orb-ring ring-two"></div><div class="visual-orb"></div>'}
-        <div class="visual-caption" data-slide-caption><div class="topic-chips" aria-label="Temas">${themes}</div>${escapeHtml(slide.title)}<small>${escapeHtml(slide.subtitle)}</small></div>
+        ${progress(i)}<div class="visual-caption" data-slide-caption><div class="topic-chips" aria-label="Temas">${themes}</div>${escapeHtml(slide.title)}<small>${escapeHtml(slide.subtitle)}</small></div>
         <button class="card-sound" data-play="${post.id}" aria-label="Tocar ${escapeHtml(post.trackName)}" aria-pressed="false"><span aria-hidden="true">♫</span> <span class="sound-state">Ouvir</span></button>
-        <div class="card-social"><button data-post="${post.id}" data-vote="1" aria-label="Dar Flip" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span data-total></span></button><button data-post="${post.id}" data-vote="-1" aria-label="Dar Flop" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg><span data-total></span></button><button data-share="${post.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg></button></div>
+        <div class="card-social">${voteButton(-1,'Flop')}${voteButton(1,'Flip')}<button data-share="${post.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg></button></div>
         <span class="visual-count" data-slide-count>${i + 1} / ${post.slides.length}</span>
         <button class="flip-trigger" data-flip="${post.id}" aria-label="Flip: ver o outro lado do card">↻<span>${escapeHtml(post.turnLabel || 'flip')}</span></button>
       </div>
@@ -53,7 +56,7 @@ export function renderPost(post, state) {
     <div class="deck-stack">
       ${post.slides.map(visual).join("")}
     </div>
-    <div class="deck-dots" aria-label="Páginas">${post.slides.map((_, i) => `<button data-page="${i}" aria-label="Página ${i + 1} de ${post.slides.length}"></button>`).join('')}</div>
+
   </section>` : visual(post.slides[0], 0);
   if (carousel) return `<article class="post-card" data-topics="${escapeHtml(post.tags.join(' '))}" data-kind="${post.kind}" data-id="${post.id}">${cover}</article>`;
   const player = post.audioUrl ? `<div class="audio-player" data-audio-card="${post.id}">

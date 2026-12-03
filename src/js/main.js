@@ -1,3 +1,4 @@
+import { initStories } from './stories.js';
 import {rpc, setupSharing} from './social.js';
 import { trackReading } from './reading-interest.js';
 import { initHarbor } from './harbor-sound.js';
@@ -51,16 +52,23 @@ async function loadLikes() {
   if(request!==likesRequest)return;
   totals=new Map(rows.map(row=>[row.item_id,row]));likesReady=true;refreshVotes();
 }
-async function likePost(id, direction) {
-  if(!currentUser){toggleVote(id,direction);return;}
+async function likePost(id, direction, toggle = true) {
+  if (!currentUser) {
+    const chosen = getState()[direction === 1 ? 'liked' : 'disliked'].includes(id);
+    if (toggle || !chosen) toggleVote(id,direction);
+    return !(toggle && chosen);
+  }
   if(pendingLikes.has(id))return;
   const owner=currentUser.id;
   pendingLikes.add(id);syncLikes();
   try {
     if(!likesReady)await loadLikes();
     if(currentUser?.id!==owner || !likesReady)return;
-    await rpc('set_vote',{post:id,choice:totals.get(id)?.mine === direction ? 0 : direction});
-    if(currentUser?.id===owner)await loadLikes();
+    const choice = toggle && totals.get(id)?.mine === direction ? 0 : direction;
+    await rpc('set_vote',{post:id,choice});
+    if(currentUser?.id!==owner)return;
+    await loadLikes();
+    return choice !== 0;
   } catch(err){likesReady=false;showToast(err.message);}
   finally{pendingLikes.delete(id);syncLikes();}
 }
@@ -134,7 +142,7 @@ function arrangeDeck(deck, index, direction = 1) {
     card.style.zIndex = 2 * (cards.length - depth);
     card.inert = depth !== 0;
   });
-  deck.querySelectorAll('[data-page]').forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+
 }
 
 function applyView(state, animate = false) {
@@ -257,11 +265,9 @@ document.addEventListener('click', async (event) => {
     toggleSaved(target.dataset.save);
     showToast(wasSaved ? 'Removido dos guardados.' : 'Guardado para depois.');
   }
-  if (target.matches('[data-vote]')) likePost(target.dataset.post,Number(target.dataset.vote));
+
   if (target.matches('[data-like]')) likePost(target.dataset.like,1);
-  if (target.matches('[data-page]')) {
-    turnDeck(target.closest('[data-deck]'), Number(target.dataset.page));
-  }
+
   if (target.matches('[data-harbor-sound]')) audio.pause();
   if (target.matches('[data-play]')) togglePlayback(target.dataset.play);
   if (target.matches('[data-share]')) {
@@ -384,66 +390,11 @@ window.addEventListener('scroll', scheduleAmbient, {passive:true});
 window.addEventListener('resize', scheduleAmbient);
 scheduleAmbient();
 
-let drag;
-async function turnDeck(deck, next, dx = 0) {
-  const id = deck.dataset.deck;
-  const current = slides.get(id) || 0;
-  if (deck.dataset.busy || current === next) return;
-  const stack = deck.querySelector('.deck-stack');
-  const card = stack.children[current];
-  const incoming = stack.children[next];
-  const side = Math.sign(dx) || (next > current ? -1 : 1);
-  const away = 'translateX(' + side * Math.max(stack.offsetWidth * 1.12, Math.abs(dx)) + 'px) rotate(' + side * 9 + 'deg)';
-  const start = getComputedStyle(card).transform;
-  deck.dataset.busy = '1';
-  const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 165;
-  incoming.style.zIndex = 2 * stack.children.length - 1;
-  incoming.style.setProperty('--depth', 0);
-  const out = card.animate([{transform:start},{transform:away}], {duration,fill:'forwards',easing:'ease-out'});
-  await out.finished;
-  slides.set(id, next);
-  arrangeDeck(deck, next);
+initStories({feed, slides, vote:likePost, onPage(deck,index) {
+  slides.set(deck.dataset.deck,index);
+  arrangeDeck(deck,index);
   scheduleAmbient();
-  card.style.removeProperty('transform');
-  out.cancel();
-  const rest = getComputedStyle(card).transform;
-  const back = card.animate([{transform:away},{transform:rest}], {duration, easing:'ease-out'});
-  await back.finished;
-  delete deck.dataset.busy;
-}
-feed.addEventListener('pointerdown', event => {
-  const stack = event.target.closest('.deck-stack');
-  if (!stack?.parentElement.hasAttribute('data-deck') || drag || stack.parentElement.dataset.busy || !event.isPrimary || event.button || event.target.closest('button,a,.flip-back')) return;
-  const deck = stack.parentElement;
-  const index = slides.get(deck.dataset.deck) || 0;
-  drag = {stack, deck, index, card:stack.children[index], id:event.pointerId, x:event.clientX, y:event.clientY};
-  stack.setPointerCapture(event.pointerId);
-});
-feed.addEventListener('pointermove', event => {
-  if (drag?.id !== event.pointerId) return;
-  const dx = event.clientX - drag.x;
-  if (!drag.horizontal && Math.abs(dx) <= Math.abs(event.clientY - drag.y)) return;
-  drag.horizontal = true;
-  arrangeDeck(drag.deck, drag.index, dx > 0 ? -1 : 1);
-  drag.card.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / drag.stack.offsetWidth * 9 + 'deg)';
-});
-function endDrag(event) {
-  if (drag?.id !== event.pointerId) return;
-  const {card, deck, stack, x, y, index, horizontal} = drag;
-  drag = null;
-  const dx = event.clientX - x;
-  if (horizontal && event.type === 'pointerup' && Math.abs(dx) >= 10 && Math.abs(dx) > Math.abs(event.clientY - y)) {
-    const next = (index - Math.sign(dx) + stack.children.length) % stack.children.length;
-    turnDeck(deck, next, dx);
-  } else {
-    const start = getComputedStyle(card).transform;
-    card.style.removeProperty('transform');
-    arrangeDeck(deck,index);
-    if (horizontal) card.animate([{transform:start},{transform:getComputedStyle(card).transform}],{duration:150,easing:'ease-out'});
-  }
-}
-feed.addEventListener('pointerup', endDrag);
-feed.addEventListener('pointercancel', endDrag);
+}, notify:showToast});
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js').catch(console.error);
