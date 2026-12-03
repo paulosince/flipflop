@@ -10,6 +10,27 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
     arrivalMotion?.cancel();
     arrivalMotion=arrivalFrame=null;
   }
+  let lastArrivalDirection;
+  function arrivalTrajectory(opening,height){
+    const range=(min,max)=>min+(max-min)*Math.random();
+    // Exclude a narrow arc around the last direction, not an entire side.
+    const direction=lastArrivalDirection===undefined
+      ? range(0,2*Math.PI)
+      : (lastArrivalDirection+range(Math.PI/5,9*Math.PI/5))%(2*Math.PI);
+    lastArrivalDirection=direction;
+    const amplitude=range(2.5,5.5), x=Math.cos(direction)*amplitude,y=Math.sin(direction)*amplitude;
+    const tilt=range(-.26,.26);
+    // A small tangential component makes the return curve gently toward rest.
+    const bend=range(-.14,.14);
+    const start=opening ? Math.round(height*.5) : range(6,10);
+    const peak=opening ? range(.68,.74) : range(.38,.47);
+    const tail=peak+(1-peak)*.48;
+    const poses=[[0,start,0,0]];
+    if(opening)poses.push([x*.24,3,tilt*.25,.54]);
+    poses.push([x,y,tilt,peak],
+      [x*.28-y*bend,y*.28+x*bend,tilt*.28,tail],[0,0,0,1]);
+    return {poses,duration:Math.round(opening?range(1060,1160):range(620,760))};
+  }
   function arrive(article, opening=false){
     const frame=article?.querySelector('.card-frame');
     const stack=frame?.querySelector('.deck-stack');
@@ -18,17 +39,12 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
     stopArrival();
     arrivalFrame=frame;
     // Move the frame, not the stack whose transform owns the finger-driven cube.
-    const lateral=stack.children.length>1 ? 1 : 0;
-    // Viscoelastic settling: one restrained overshoot, then a slow return.
-    // Keep the initial entrance from below, but avoid alternating large tilts.
-    const start=opening ? Math.round(innerHeight*.5) : 9;
-    const poses=opening
-      ? [[0,start,0,0],[-2,3,-.12,.57],[-4,-6,-.24,.72],[0,0,0,1]]
-      : [[0,start,0,0],[-4,-5,-.26,.43],[0,0,0,1]];
+    // Sample a fresh, bounded trajectory once per arrival; never jitter per frame.
+    const {poses,duration}=arrivalTrajectory(opening,innerHeight);
     const motion=frame.animate(poses.map(([x,y,angle,offset],index)=>({
-      transform:`translate(${x*lateral}px,${y}px) rotate(${angle*lateral}deg)`,
-      offset,easing:index===0 ? 'cubic-bezier(.16,.72,.28,1)' : 'cubic-bezier(.42,0,.25,1)'
-    })),{duration:opening?1120:680});
+      transform:`translate(${x}px,${y}px) rotate(${angle}deg)`,
+      offset,easing:index===0 ? 'cubic-bezier(.16,.72,.28,1)' : 'cubic-bezier(.30,.15,.32,1)'
+    })),{duration});
     arrivalMotion=motion;
     const clear=()=>{
       if(arrivalMotion===motion)arrivalMotion=arrivalFrame=null;
