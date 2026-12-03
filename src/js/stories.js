@@ -5,29 +5,47 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
   // Manual by default; the existing play control can resume automatic advance.
   let paused=true;
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let idleStack,idleMotion;
-  function stopIdle(){idleMotion?.cancel();idleMotion=idleStack=null;}
-  function floatCard(stack){
-    if(!stack || reduced() || stack.children.length<2 || stack.classList.contains('paging') ||
-       stack.querySelector('.post-visual.show-back:not([inert]),.post-visual[data-turning]')){
-      stopIdle();return;
-    }
-    if(idleStack===stack&&idleMotion)return;
-    stopIdle();idleStack=stack;
-    idleMotion=stack.animate([
-      {transform:'translate(0,0) rotate(0deg)'},
-      {transform:'translate(-4px,-2px) rotate(-.5deg)'},
-      {transform:'translate(0,-3px)'},
-      {transform:'translate(4px,-2px) rotate(.5deg)'},
-      {transform:'translate(0,0) rotate(0deg)'}
-    ].map(f=>({...f,easing:'ease-in-out'})),{duration:5800,iterations:Infinity});
+  let arrivalFrame, arrivalMotion, focusedPost;
+  function stopArrival(){
+    arrivalMotion?.cancel();
+    arrivalMotion=arrivalFrame=null;
+  }
+  function arrive(article, opening=false){
+    const frame=article?.querySelector('.card-frame');
+    const stack=frame?.querySelector('.deck-stack');
+    if(!stack || reduced() || stack.classList.contains('paging') ||
+       stack.querySelector('.post-visual.show-back:not([inert]),.post-visual[data-turning]'))return;
+    stopArrival();
+    arrivalFrame=frame;
+    // Move the frame, not the stack whose transform owns the finger-driven cube.
+    const lateral=stack.children.length>1 ? 1 : 0;
+    const start=opening ? Math.round(innerHeight*.5) : 15;
+    const poses=opening
+      ? [[0,start,0,0],[0,0,0,.39],[-12,-20,-1.1,.54],[7,8,.59,.70],[-3,-4,-.23,.83],[1,1,.08,.93],[0,0,0,1]]
+      : [[0,start,0,0],[-13,-14,-1.2,.24],[8,6,.72,.44],[-4,-4,-.3,.64],[2,2,.12,.81],[0,0,0,1]];
+    const motion=frame.animate(poses.map(([x,y,angle,offset])=>({
+      transform:`translate(${x*lateral}px,${y}px) rotate(${angle*lateral}deg)`,
+      offset,easing:offset===0 ? 'cubic-bezier(.18,.72,.27,1)' : 'ease-in-out'
+    })),{duration:opening?1060:890});
+    arrivalMotion=motion;
+    const clear=()=>{
+      if(arrivalMotion===motion)arrivalMotion=arrivalFrame=null;
+    };
+    motion.finished.then(clear,clear);
+  }
+
+  const first=feed.querySelector(':scope > .post-card:first-child');
+  if(first && document.body.classList.contains('home-feed') &&
+     !document.hidden && feed.closest('.app-shell')?.scrollTop<=1){
+    focusedPost=first.dataset.id;
+    arrive(first,true);
   }
 
   function prepare(deck,page){
     const stack=deck.querySelector('.deck-stack'),current=slides.get(deck.dataset.deck)||0;
     const previous=stack.children[current],incoming=stack.children[page];
     if(!incoming||page===current||stack.classList.contains('paging'))return null;
-    stopIdle();
+    stopArrival();
     const direction=page>current?1:-1,radius=stack.clientWidth/2,camera=Math.round(radius*3.9);
     const pose=progress=>`perspective(${camera}px) translateZ(-${radius}px) rotateY(${-direction*90*progress}deg)`;
     stack.classList.add('paging');
@@ -90,7 +108,7 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
       const direction=Number(button.dataset.vote);
       const id=button.closest('.post-card')?.dataset.id;
       if(!id)return;
-      stopIdle();
+      stopArrival();
       emitReaction(button,direction);
       playReactionSound(direction,notify);
       // Each click is a separate increment; never toggle, debounce or advance the feed.
@@ -107,9 +125,10 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
 
   feed.addEventListener('pointerdown',event=>{
     const stack=event.target.closest('.deck-stack'),deck=stack?.closest('[data-deck]');
+    if(arrivalFrame?.contains(event.target))stopArrival();
     if(!deck||stack.classList.contains('paging')||!event.isPrimary||event.button||drag||
        event.target.closest('button,a,.flip-back,input,textarea'))return;
-    stopIdle();
+    stopArrival();
     drag={stack,deck,id:event.pointerId,x:event.clientX,y:event.clientY,time:performance.now(),lastX:event.clientX,lastTime:performance.now(),velocity:0};
     stack.setPointerCapture(event.pointerId);
   });
@@ -146,11 +165,17 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
     const now = performance.now(), delta = Math.min(now-last,200);
     last = now;
     if (document.hidden || drag || document.querySelector('dialog[open],#auth-modal:not([hidden])')) {
-      stopIdle();
+      stopArrival();
       return;
     }
     const article = document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('.post-card');
-    floatCard(article?.querySelector('.deck-stack'));
+    if(arrivalFrame && (!arrivalFrame.isConnected || reduced() ||
+       arrivalFrame.querySelector('.post-visual.show-back:not([inert]),.post-visual[data-turning]')))stopArrival();
+    if(article?.dataset.id!==focusedPost){
+      stopArrival();
+      focusedPost=article?.dataset.id;
+      arrive(article);
+    }
     const deck = article?.querySelector('[data-deck]');
     if (!deck) return;
     const index = slides.get(deck.dataset.deck)||0;
