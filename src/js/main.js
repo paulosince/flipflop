@@ -1,5 +1,6 @@
 import demoVotes from './data/demo-votes.json';
 import { initStories } from './stories.js';
+import { createReactionLab } from './reaction-lab.js';
 import {rpc, setupSharing} from './social.js';
 import { trackReading } from './reading-interest.js';
 import { initHarbor } from './harbor-sound.js';
@@ -23,6 +24,7 @@ let totals = new Map();
 let likesRequest = 0;
 let likesReady = false;
 const pendingLikes = new Set();
+const reactionLab = createReactionLab({rpc, user:()=>currentUser, remote:import.meta.env.VITE_MULTI_REACTIONS_REMOTE === 'true'});
 const openShare = setupSharing({user:()=>currentUser,login:()=>{document.querySelector('#auth-modal').hidden=false;}});
 const sharedParams = new URLSearchParams(location.search);
 const sharedPost = posts.find(post=>post.id === sharedParams.get('post'));
@@ -36,22 +38,23 @@ function voteCount(id, direction, state = getState()) {
   const field = direction === 1 ? 'flips' : 'flops';
   const row = totals.get(id) || demoTotals.get(id);
   const local = !currentUser && state[direction === 1 ? 'liked' : 'disliked'].includes(id);
-  return Number(row?.[field] || 0) + Number(local);
+  return Number(row?.[field] || 0) + Number(local) + reactionLab.count(id,direction);
 }
 function syncLikes() {
   for (const button of feed.querySelectorAll('.card-social [data-vote]')) {
     const id = button.dataset.post, direction = Number(button.dataset.vote);
     const row = totals.get(id);
     const kind = direction === 1 ? 'Flip' : 'Flop';
-    const mine = currentUser ? row?.mine === direction : getState()[direction === 1 ? 'liked' : 'disliked'].includes(id);
-    button.setAttribute('aria-pressed', String(mine));
-    button.setAttribute('aria-label', (mine ? 'Retirar ' : 'Dar ') + kind);
+    button.removeAttribute('aria-pressed');
+    button.setAttribute('aria-label', 'Dar '+kind);
     const simulated = demoTotals.get(id)?.[direction === 1 ? 'flips' : 'flops'] || 0;
     const count = voteCount(id,direction);
     const description = count + ' votos' + (simulated ? ' (' + simulated + ' simulados)' : '');
     button.setAttribute('aria-description',description);
     button.title = kind + ' · ' + description;
-    button.disabled = pendingLikes.has(id);
+    button.disabled = false;
+    const counter = button.querySelector('[data-total]');
+    if(counter) counter.textContent = count ? String(count) : '';
   }
 }
 function refreshVotes() {
@@ -314,6 +317,7 @@ function updateAuthUI(user) {
   ++likesRequest;
   currentUser = user;
   totals.clear();likesReady=false;syncLikes();
+  reactionLab.load().then(syncLikes).catch(err=>showToast(err.message));
   if(user)loadLikes().catch(()=>{});
   if(getState().view==='messages')showInbox();
   refreshVotes();
@@ -444,7 +448,10 @@ scroller.addEventListener('scroll', scheduleAmbient, {passive:true});
 window.addEventListener('resize', scheduleAmbient);
 scheduleAmbient();
 
-initStories({feed, slides, voteCount, notify:showToast, vote:likePost, onPage(deck,index) {
+initStories({feed, slides, voteCount, notify:showToast, vote:async(id,direction)=>{
+  try { await reactionLab.add(id,direction); syncLikes(); return true; }
+  catch(err){syncLikes();showToast(err.message);return false;}
+}, onPage(deck,index) {
   slides.set(deck.dataset.deck,index);
   arrangeDeck(deck,index);
   scheduleAmbient();

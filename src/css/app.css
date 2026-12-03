@@ -490,3 +490,40 @@ html:has(.home-feed) {scroll-snap-type:none;scroll-padding-top:0}
 }
 .vote-particle.flops {left:calc(42px - min(58px,12.5vw))}
 .vote-particle.flips {left:calc(100% - 42px + min(58px,12.5vw))}
+
+/* Experimental: full-bleed photo, compact reactions, manually draggable cube. */
+.feed .deck .flip-front:has(.scene-image) .scene-window .scene-image {
+  object-fit:cover;object-position:center;
+}
+.feed .deck .flip-front:has(.scene-image) .visual-caption {
+  padding-top:6px;max-height:min(58svh,390px);
+}
+.feed .deck .flip-front .reaction-strip.card-social {
+  position:static;inset:auto;transform:none;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin:0 0 8px;padding:0 0 6px;border-bottom:1px solid #ffffff28;
+  pointer-events:auto;color:white;
+}
+.feed .reaction-strip.card-social button[data-vote] {
+  display:flex;align-items:center;justify-content:center;gap:6px;flex:1;
+  min-width:0;width:auto;height:36px;order:initial;padding:0 7px;
+  border:0;border-radius:10px;background:#ffffff13;color:white;
+  font:600 13px/1 system-ui;touch-action:manipulation;
+}
+.feed .reaction-strip.card-social button[data-vote]:active {background:#ffffff30;transform:scale(.96)}
+.feed .reaction-strip button[data-vote] > span:first-child {font:21px/1 "Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.feed .reaction-strip button[data-vote] > small[data-total] {
+  display:inline;position:static;margin:0;padding:0;background:none;color:#ffffffb8;
+  font:500 11px/1 system-ui;letter-spacing:0;
+}
+.feed .reaction-strip button[data-vote] > small[data-total]:empty {display:none}
+.feed .deck .visual-caption .topic-chips {gap:4px 7px;margin:6px 0 0}
+.feed .deck .visual-caption .topic-chips span {
+  padding:0;border-radius:0;background:none;color:#ffffffa8;font:500 10px/1.2 system-ui;
+}
+.feed .deck .visual-caption .topic-chips span + span::before {content:"·";margin-right:7px}
+.feed .deck .visual-caption .slide-subtitle {margin-top:7px}
+.deck-stack.paging {cursor:grabbing}
+.deck-stack:has(.post-visual:nth-child(2)) {cursor:grab}
+.vote-plume {z-index:6;overflow:visible}
+.vote-plume .vote-particle.click-reaction {font-size:32px;top:0;left:0}
+@media(prefers-reduced-motion:reduce){.vote-plume .vote-particle {display:none}}
