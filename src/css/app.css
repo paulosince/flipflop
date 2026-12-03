@@ -246,8 +246,10 @@ html {background:#51473f}
 @keyframes refresh-spin {to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.refresh-indicator.loading i {animation:none}}
 
-.deck:has(.harbor-sound){position:relative}
-.harbor-sound{position:absolute;z-index:2;top:calc(90px + env(safe-area-inset-top));right:calc((100% - min(81vw,470px))/2 + 12px);padding:9px 12px;border:1px solid #ffffff8a;border-radius:99px;background:#14242bcc;color:white;backdrop-filter:blur(10px);font:600 12px/1.2 system-ui}
+.harbor-frame {position:relative;width:min(81vw,470px);margin-inline:auto}
+.harbor-frame .deck-stack {width:100%}
+.harbor-frame:has(.post-visual.show-back:not([inert])) .harbor-sound {visibility:hidden}
+.harbor-sound{position:absolute;z-index:2;inset:84px auto auto 12px;height:34px;white-space:nowrap;padding:9px 12px;border:1px solid #ffffff8a;border-radius:99px;background:#14242bcc;color:white;backdrop-filter:blur(10px);font:600 12px/1.2 system-ui}
 .harbor-sound[aria-pressed=true]{background:#fff;color:#18373c}
 
 .feed .deck .post-visual .flip-back .flip-return {left:12px;right:auto;top:12px}
@@ -263,7 +265,6 @@ html {background:#51473f}
   --next-deck-gap:calc(30px + env(safe-area-inset-bottom) - max(10px,env(safe-area-inset-bottom)));
   padding-top:var(--next-deck-gap);
 }
-.feed .post-card:not(:first-child) .harbor-sound {top:calc(var(--next-deck-gap) + 12px)}
 
 .feed .post-card:not(:first-child) .deck .scene-image {object-position:center top}
 
@@ -413,7 +414,6 @@ html,body {background:var(--header-tone,#b8b1ab)}
 .feed .card-social [data-vote="-1"] svg {transform:rotate(180deg)}
 .feed .card-social [data-vote][aria-pressed="true"] svg {fill:currentColor;stroke:currentColor;stroke-width:1.5}
 .feed .card-social [data-total]:not(:empty) {position:absolute;right:-7px;top:0;background:#25242b;color:white;padding:2px 5px;border-radius:10px;font-size:10px}
-.feed .deck .harbor-sound {z-index:3;top:auto;bottom:65px;right:12%}
 
 /* Keep navigation outside the scrolling surface, including during iOS momentum scroll. */
 html, body {height:100%;overflow:hidden}

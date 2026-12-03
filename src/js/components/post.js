@@ -51,12 +51,9 @@ export function renderPost(post, state) {
   if (post.format === 'noticia' && !carousel) {
     return `<article class="post-card news-post" data-id="${post.id}" data-kind="${post.kind}" data-topics="${escapeHtml(post.tags.join(' '))}"><section class="deck"><div class="deck-stack">${visual(post.slides[0], 0)}</div></section></article>`;
   }
+  const stack = `<div class="deck-stack">${post.slides.map(visual).join('')}</div>`;
   const cover = carousel ? `<section class="deck" data-deck="${post.id}" aria-label="Carrossel">
-    ${post.sound === "harbor" ? `<button class="harbor-sound" data-harbor-sound aria-label="Som do cais" aria-pressed="false">♫ Som do cais</button>` : ""}
-    <div class="deck-stack">
-      ${post.slides.map(visual).join("")}
-    </div>
-
+    ${post.sound === 'harbor' ? `<div class="harbor-frame">${stack}<button class="harbor-sound" data-harbor-sound aria-label="Som do cais" aria-pressed="false">♫ Som do cais</button></div>` : stack}
   </section>` : visual(post.slides[0], 0);
   if (carousel) return `<article class="post-card" data-topics="${escapeHtml(post.tags.join(' '))}" data-kind="${post.kind}" data-id="${post.id}">${cover}</article>`;
   const player = post.audioUrl ? `<div class="audio-player" data-audio-card="${post.id}">
