@@ -3,7 +3,7 @@ import {createCube} from './interactions/cube.js';
 import {emitReaction} from './interactions/reaction-particles.js';
 import { playReactionSound } from './reaction-sound.js';
 
-export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
+export function initStories({feed, slides, voteCount, vote, onPage, notify, onTransition}) {
   let drag, active, elapsed=0, last=performance.now(), duration;
   // Manual by default; the existing play control can resume automatic advance.
   let paused=true;
@@ -19,7 +19,7 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify}) {
     arrive(first,true);
   }
 
-  const {prepare,cleanup,show,settle}=createCube({slides,reduced,onStart:stopArrival,onPage(deck,page){onPage(deck,page);active=null;}});
+  const {prepare,cleanup,show,settle}=createCube({slides,reduced,onStart:stopArrival,onTransition,onPage(deck,page){onPage(deck,page);active=null;}});
   function turn(deck,page){
     if(!deck?.dataset.deck||drag)return;
     const cube=prepare(deck,page);

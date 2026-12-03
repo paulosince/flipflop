@@ -64,9 +64,9 @@ document.addEventListener('click',async event=>{
   await postActions(target);
 });
 
-const scheduleAmbient=initAmbient({feed,scroller,onFocus:player.pauseUnless});
-initStories({feed,slides,voteCount:votes.voteCount,notify:showToast,vote:votes.addReaction,onPage(deck,index){
-  slides.set(deck.dataset.deck,index);arrangeDeck(deck,index);scheduleAmbient();
+const ambient=initAmbient({feed,scroller,onFocus:player.pauseUnless});
+initStories({feed,slides,voteCount:votes.voteCount,notify:showToast,vote:votes.addReaction,onTransition:ambient.transition,onPage(deck,index){
+  slides.set(deck.dataset.deck,index);arrangeDeck(deck,index);ambient.schedule();
 }});
 initPwa({scroller,showToast});
 initHarbor(feed,showToast);

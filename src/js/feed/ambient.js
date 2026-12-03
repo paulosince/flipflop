@@ -1,3 +1,4 @@
+import {createAmbientLayers} from './ambient-layers.js';
 export function initAmbient({feed,scroller,onFocus}) {
   const ambient = document.createElement('div');
   ambient.className = 'ambient';
@@ -42,7 +43,21 @@ export function initAmbient({feed,scroller,onFocus}) {
   feed.addEventListener('load',event => {
     if (event.target.matches?.('.scene-image')) scheduleAmbient();
   },true);
-  let selectedArt;
+  function makeArt(visual) {
+    const art=document.createElement('div');
+    art.className=visual.className;
+    const scene=visual.querySelector('.scene-image');
+    if(scene){
+      art.style.backgroundImage=`url("${scene.currentSrc || scene.src}")`;
+      art.style.backgroundSize='cover';
+      art.style.backgroundPosition='center';
+    }else{
+      const orb=visual.querySelector('.visual-orb');
+      if(orb)art.append(orb.cloneNode(true));
+    }
+    return art;
+  }
+  const layers=createAmbientLayers({container:ambient,makeArt,reduced:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});
   function syncAmbient() {
     const center = window.innerHeight / 2;
     let nearest = Infinity;
@@ -59,20 +74,7 @@ export function initAmbient({feed,scroller,onFocus}) {
     }
     onFocus(selected?.dataset.postVisual);
     syncTopColor(selected);
-    if (!selected || selectedArt === selected) return;
-    selectedArt = selected;
-    const art = document.createElement('div');
-    art.className = selected.className;
-    const scene = selected.querySelector('.scene-image');
-    if (scene) {
-      art.style.backgroundImage = `url("${scene.currentSrc || scene.src}")`;
-      art.style.backgroundSize = 'cover';
-      art.style.backgroundPosition = 'center';
-    } else {
-      const orb = selected.querySelector('.visual-orb');
-      if (orb) art.append(orb.cloneNode(true));
-    }
-    ambient.replaceChildren(art);
+    layers.select(selected);
   }
   let frame = 0;
   function scheduleAmbient() {
@@ -83,5 +85,5 @@ export function initAmbient({feed,scroller,onFocus}) {
   scroller.addEventListener('scroll', scheduleAmbient, {passive:true});
   window.addEventListener('resize', scheduleAmbient);
   scheduleAmbient();
-  return scheduleAmbient;
+  return {schedule:scheduleAmbient,transition:layers.handle};
 }
