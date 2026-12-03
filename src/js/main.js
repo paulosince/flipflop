@@ -50,6 +50,8 @@ function paintFeed(state) {
   feed.innerHTML = list.length ? list.map((post) => renderPost(post, state)).join('') : `<div class="empty-state"><span>▱</span><h3>Seus Flops começam aqui.</h3><p>Guarde um conteúdo ou anote uma ideia para voltar a ela quando quiser.</p><button class="pill-button" data-view="home">Voltar ao Home</button></div>`;
   feed.classList.remove('is-leaving');
   bindSlidePositions();
+  syncPlayer();
+  if (currentAudioId && !feed.querySelector('[data-id="' + currentAudioId + '"]')) audio.pause();
 }
 function colorScene(image) {
   const card = image.closest('.post-visual');
@@ -75,10 +77,12 @@ function colorScene(image) {
   if (!tone) return;
   const rgb = [tone.r,tone.g,tone.b].map(v => Math.round(v / tone.count));
   card.style.setProperty('--scene-tone','rgb(' + rgb.join(',') + ')');
-  const linear = rgb.map(v => v <= 10 ? v / 3294.6 : ((v / 255 + .055) / 1.055) ** 2.4);
-  const light = .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2] > .179;
-  card.style.setProperty('--scene-ink',light ? '#111' : '#fff');
-  card.style.setProperty('--scene-halo',light ? '#fffb' : '#000b');
+  const brightness = .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
+  if (brightness >= 175) {
+    card.style.setProperty('--reading-panel', 'color-mix(in srgb,var(--scene-tone) 42%,#fff8eb)');
+    card.style.setProperty('--reading-ink', '#232d36');
+  }
+
 }
 function bindSlidePositions() {
   feed.querySelectorAll('.deck .scene-image').forEach(image => {
@@ -135,13 +139,18 @@ function togglePlayback(id) {
   const post = posts.find((item) => item.id === id);
   if (!post?.audioUrl) return;
   if (currentAudioId === id && !audio.paused) { audio.pause(); return; }
-  if (currentAudioId !== id) { audio.src = post.audioUrl; currentAudioId = id; }
+  const harbor = feed.querySelector('[data-harbor-sound][aria-pressed="true"]');
+  if (harbor) harbor.click();
+  if (currentAudioId !== id) { audio.loop = Boolean(post.trackName); audio.src = post.audioUrl; currentAudioId = id; }
   audio.play().then(() => syncPlayer()).catch(() => showToast('Não foi possível carregar este áudio agora.'));
 }
 function syncPlayer() {
   document.querySelectorAll('[data-play]').forEach((button) => {
     const isPlaying = button.dataset.play === currentAudioId && !audio.paused;
-    button.textContent = isPlaying ? 'Ⅱ' : '▶';
+    const label = button.querySelector('.sound-state');
+    if (label) label.textContent = isPlaying ? 'Pausar' : 'Ouvir';
+    else button.textContent = isPlaying ? 'Ⅱ' : '▶';
+    button.setAttribute('aria-pressed', String(isPlaying));
     button.setAttribute('aria-label', isPlaying ? 'Pausar áudio' : 'Reproduzir áudio');
     button.closest('.audio-player')?.querySelector('.audio-wave')?.classList.toggle('playing', isPlaying);
   });
@@ -228,6 +237,7 @@ document.addEventListener('click', async (event) => {
   if (target.matches('[data-page]')) {
     turnDeck(target.closest('[data-deck]'), Number(target.dataset.page));
   }
+  if (target.matches('[data-harbor-sound]')) audio.pause();
   if (target.matches('[data-play]')) togglePlayback(target.dataset.play);
   if (target.matches('[data-share]')) {
     const post = posts.find((item) => item.id === target.dataset.share);
@@ -242,6 +252,7 @@ audio.addEventListener('timeupdate', syncPlayer);
 audio.addEventListener('play', syncPlayer);
 audio.addEventListener('pause', syncPlayer);
 audio.addEventListener('ended', syncPlayer);
+document.addEventListener('visibilitychange', () => { if (document.hidden) audio.pause(); });
 
 function updateAuthUI(user) {
   reading.setReader(user?.id || user?.uid || user?.sub);
@@ -310,6 +321,7 @@ function syncAmbient() {
       selected = visual;
     }
   }
+  if (currentAudioId && !audio.paused && selected?.dataset.postVisual !== currentAudioId) audio.pause();
   if (!selected || selectedArt === selected) return;
   selectedArt = selected;
   const art = document.createElement('div');

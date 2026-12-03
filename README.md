@@ -29,4 +29,4 @@ O workflow em `.github/workflows/pages.yml` publica a pasta `dist` no GitHub Pag
 
 ## Conteúdo de áudio
 
-A Sonata ao Luar usa o arquivo [Moonlight Sonata.ogg no Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Moonlight_Sonata.ogg). A página informa que o áudio OGG foi convertido de MIDI, atribui a fonte a uma edição de 1908 e marca o arquivo como domínio público. É uma versão MIDI sintetizada, não uma gravação acústica.
+As quatro trilhas instrumentais da edição de 3 de dezembro de 2026 foram sintetizadas para o Flip Flop. As composições e gravações estão sob CC0 1.0. Os créditos acompanham as faixas em [public/music/CC0.txt](public/music/CC0.txt).

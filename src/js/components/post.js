@@ -6,23 +6,40 @@ export function renderPost(post, state) {
   const saved = state.saved.includes(post.id);
   const liked = state.liked.includes(post.id);
   const note = state.notes?.[post.id] ?? '';
-  const backDetails = post.readings?.length
-    ? `<h4>Pra se aprofundar</h4>${post.readings.map(reading => `<p><a href="${escapeHtml(reading.url)}" target="_blank" rel="noreferrer">${escapeHtml(reading.title)} ↗</a><br>${escapeHtml(reading.note)}</p>`).join('')}<small>Ilustrações geradas por IA.</small>`
-    : post.rights
-    ? `<p>${escapeHtml(post.rights)}</p><a href="${escapeHtml(post.source)}" target="_blank" rel="noreferrer">Abrir fonte e licença ↗</a>`
-    : `<p>Uma ideia curta para guardar e retomar quando quiser.</p>`;
+  const source = post.sourceInfo;
+  const credit = source?.credit || (post.book || ['cobra','teseu','wald'].includes(post.visual) ? 'Ilustrações editoriais geradas por IA.' : '');
+  const related = (post.readings || []).filter(item => item.url !== source?.url && !item.url.includes('openlibrary.org/search'));
+  const sourceTitle = post.turnLabel === 'o livro' ? 'Sobre o livro' : post.turnLabel === 'a pesquisa' ? 'Sobre a pesquisa' : 'Sobre a fonte';
+  const backDetails = source ? `
+    <div class="source-heading"><a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer"><img loading="lazy" class="source-cover" src="${escapeHtml(source.cover)}" alt="Fonte: ${escapeHtml(source.work)}"></a>
+    <div><p>${escapeHtml(source.author)}</p><h3>${escapeHtml(source.work)}</h3></div></div>
+    ${source.excerpt ? `<h4>Trecho da fonte</h4><blockquote>${escapeHtml(source.excerpt)}${source.excerptCredit ? `<cite>${escapeHtml(source.excerptCredit)}</cite>` : ''}</blockquote>` : ''}
+    <h4>${sourceTitle}</h4><p>${escapeHtml(source.about)}</p>
+    <h4>Neste post</h4><p>${escapeHtml(source.focus)}</p>
+    <a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">Consultar a fonte ↗</a>
+    ${source.videoUrl ? `<p><a href="${escapeHtml(source.videoUrl)}" target="_blank" rel="noreferrer">Ver a filmagem original ↗</a></p>` : ''}
+    ${related.length ? `<h4>Outras referências</h4>${related.map(item => `<p><a href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">${escapeHtml(item.title)}</a><br>${escapeHtml(item.note)}</p>`).join('')}` : ''}
+    ${credit ? `<p class="source-credit">${escapeHtml(credit)}
+    ${source.imageSource ? `<a href="${escapeHtml(source.imageSource)}" target="_blank" rel="noreferrer">Imagem original</a>` : ''}
+    ${source.imageLicense ? ` · <a href="${escapeHtml(source.imageLicense)}" target="_blank" rel="noreferrer">Licença da imagem</a>` : ''}</p>` : ''}
+    <small>Trilha · ${escapeHtml(post.trackName)} · <a href="${import.meta.env.BASE_URL}music/CC0.txt" target="_blank" rel="noreferrer">CC0 1.0</a></small>`
+    : `<h3>${escapeHtml(post.reverseTitle)}</h3><p>${escapeHtml(post.reverseCopy)}</p>`;
+  const themes = post.themes.map(theme => {
+    const hue = [...theme].reduce((hash, char) => (hash * 31 + char.codePointAt(0)) % 360, 0);
+    return `<span style="--tag-hue:${hue}">${escapeHtml(theme)}</span>`;
+  }).join('');
   const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual" data-post-visual="${post.id}" data-index="${i}">
     <div class="flip-inner">
       <div class="flip-face flip-front">${slide.image ? `<img loading="lazy" decoding="async" class="scene-image" src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.alt)}">` : ''}
         ${slide.image ? '' : '<div class="visual-grain"></div><div class="orb-ring"></div><div class="orb-ring ring-two"></div><div class="visual-orb"></div>'}
-        <div class="visual-caption" data-slide-caption>${escapeHtml(slide.title)}<small>${escapeHtml(slide.subtitle)}</small></div>
-        <span class="visual-label" data-slide-label>${escapeHtml(slide.label)}</span>
-        <span class="visual-count" data-slide-count>1 / ${post.slides.length}</span>
+        <div class="visual-caption" data-slide-caption><div class="topic-chips" aria-label="Temas">${themes}</div>${escapeHtml(slide.title)}<small>${escapeHtml(slide.subtitle)}</small></div>
+        <button class="card-sound" data-play="${post.id}" aria-label="Tocar ${escapeHtml(post.trackName)}" aria-pressed="false"><span aria-hidden="true">♫</span> <span class="sound-state">Ouvir</span></button>
+        <span class="visual-count" data-slide-count>${i + 1} / ${post.slides.length}</span>
         <button class="flip-trigger" data-flip="${post.id}" aria-label="Flip: ver o outro lado do card">↻<span>${escapeHtml(post.turnLabel || 'flip')}</span></button>
       </div>
       <div class="flip-face flip-back">
         <button class="flip-trigger flip-return" data-flip="${post.id}" aria-label="Voltar para a frente do card">↻<span>voltar</span></button>
-        <div class="flip-back-copy"><span class="flip-kicker">${escapeHtml(post.reverseKicker || 'O outro lado')}</span><h3>${escapeHtml(post.reverseTitle || post.title || post.category)}</h3>${post.reverseCopy ? `<p class="reverse-story">${escapeHtml(post.reverseCopy)}</p>` : ''}${backDetails}${(post.book || post.format === 'noticia' || post.slides.length > 1) ? '' : `<button class="flop-button" data-flop="${post.id}">↥ flop · anotar uma ideia</button>`}</div>
+        <div class="flip-back-copy">${backDetails}${(post.book || post.format === 'noticia' || post.slides.length > 1) ? '' : `<button class="flop-button" data-flop="${post.id}">↥ flop · anotar uma ideia</button>`}</div>
       </div>
     </div>
   </div>`;

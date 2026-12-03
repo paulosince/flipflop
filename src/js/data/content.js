@@ -1,3 +1,6 @@
+import { editionA } from './edition-a.js';
+import { editionB } from './edition-b.js';
+import { archiveSources } from './archive.js';
 import { bookPosts } from './books.js';
 export const categories = [
   { id: 'engineering', label: 'Engenharia', symbol: '⚙' },
@@ -7,7 +10,7 @@ export const categories = [
   { id: 'sound', label: 'Sons', symbol: '♫' },
 ];
 
-export const posts = [
+const archive = [
   {
     id: 'balkh-nome-na-receita',
     kind: 'ideas',
@@ -16,22 +19,24 @@ export const posts = [
     category: 'Política',
     tags: ['#politica', '#direitos-das-mulheres', '#afeganistao'],
     title: 'Nome da paciente: “esposa do engenheiro”.',
-    caption: 'Em Balkh, no Afeganistão, uma receita médica identifica a paciente pela profissão do marido.',
+    caption: 'Em Balkh, a profissão do marido entrou na receita. O nome da paciente ficou de fora.',
     turnLabel: 'fontes',
-    reverseKicker: 'Política · Afeganistão',
-    reverseTitle: 'O que está escrito na receita',
-    reverseCopy: 'Em 1º de dezembro de 2026, o Afghanistan International publicou a imagem de uma receita de Balkh. No campo do nome da paciente, lê-se “esposa do engenheiro”, em tradução para o português. Uma paciente também contou à reportagem que sua receita trazia o nome e a profissão do marido no lugar do nome dela.',
-    readings: [{
-      title: 'Ver a receita e ler os depoimentos',
+    themes: ['Política', 'Saúde', 'Direitos humanos'],
+    sourceInfo: {
+      work: 'Women’s Names Being Erased From Medical Records In Northern Afghanistan',
+      author: 'Afghanistan International · 1º de dezembro de 2026',
       url: 'https://www.afintl.com/en/202612013091',
-      note: 'Seis profissionais de saúde relataram a aplicação da ordem por autoridades do Talibã em hospitais públicos e privados da província. A reportagem registrou diferenças entre hospitais.'
-    }],
+      cover: new URL('../../assets/afintl.svg', import.meta.url).href,
+      excerpt: '“Name: The engineer’s wife”. Na legenda da receita: “Nome: esposa do engenheiro”.',
+      about: 'A reportagem publicou a receita e ouviu seis profissionais de saúde sobre a retirada de nomes de mulheres em hospitais de Balkh. A aplicação variava entre os hospitais. O Ministério da Saúde do Talibã negou a prática.',
+      focus: 'O campo “nome” parece uma formalidade até que alguém decide quem tem direito a preenchê-lo. Nesse documento, a mulher só aparece pelo vínculo com um homem.',
+      credit: 'A foto da praia é uma referência visual enviada à redação. A captura menciona @souaudaz_, tudoeele e hiatoculto. O local, a autoria e a relação entre as pessoas da foto não foram confirmados. A reportagem documenta a receita em Balkh.'
+    },
     slides: [{
-      title: 'Nome da paciente: “esposa do engenheiro”.',
-      subtitle: 'Foi assim que preencheram uma receita médica em Balkh, no Afeganistão. Ela entrou no consultório com um nome. No papel, coube até a profissão do marido. O nome dela, não.',
-      label: 'Política · Balkh',
-      alt: 'Ilustração editorial de uma mão segurando uma receita no balcão de uma clínica.',
-      image: new URL('../../assets/balkh.webp', import.meta.url).href
+      title: 'Ela foi ao médico. Quem entrou na receita foi o marido.',
+      subtitle: 'Em Balkh, no Afeganistão, uma paciente foi identificada como “esposa do engenheiro”. Havia espaço até para a profissão dele.',
+      alt: 'Na praia, uma mulher está de costas na areia. Mais adiante, um adulto segura uma criança dentro do mar.',
+      image: new URL('../../assets/praia-referencia.webp', import.meta.url).href
     }]
   },
   ...bookPosts.slice().reverse(),
@@ -253,7 +258,7 @@ export const posts = [
         "image": new URL("../../assets/cobra-3.webp", import.meta.url).href
       },
       {
-        "title": "A meta foi cumprida. A rua ficou mais perigosa.",
+        "title": "Na lenda, entregar mais cobras podia deixar a rua mais perigosa.",
         "subtitle": "O governo queria menos cobras na rua, mas pagava por cobras entregues. Criar cobras virou um bom negócio. Antes de premiar uma meta, vale perguntar: como alguém poderia bater esse número e ainda piorar o problema?",
         "label": "O efeito cobra",
         "alt": "Uma cobra sai do cesto. Ao lado, ficaram as moedas da recompensa.",
@@ -262,3 +267,47 @@ export const posts = [
     ]
   }
 ];
+
+const tracks = [
+  ['janela-acesa', 'Janela acesa'],
+  ['linha-de-luz', 'Linha de luz'],
+  ['mare-baixa', 'Maré baixa'],
+  ['entre-eixos', 'Entre eixos'],
+];
+
+function dailyPost(story) {
+  const {work, author, url, cover, excerpt, about} = story;
+  return {
+    id: story.slug, kind: 'ideas', visual: 'edition', published: '2026-12-03',
+    category: story.themes[0], themes: story.themes, title: story.title, caption: story.lead,
+    turnLabel: {livro:'o livro', pesquisa:'a pesquisa', fontes:'fontes'}[story.sourceType],
+    sourceInfo: {work, author, url, cover, excerpt, about, focus:story.focus || story.lesson, credit:story.credit, imageSource:story.imageSource, imageLicense:story.imageLicense, videoUrl:story.videoUrl},
+    slides: [
+      {title:story.title, subtitle:story.lead, image:story.image, alt:story.alt},
+      {title:story.turn, subtitle:story.lesson, image:story.secondImage || story.image, alt:story.secondAlt || story.alt}
+    ],
+  };
+}
+
+function mixTopics(items) {
+  const remaining = [...items];
+  const ordered = [];
+  while (remaining.length) {
+    const recent = ordered.slice(-4).map(post => post.themes[0]);
+    const next = remaining.findIndex(post => !recent.includes(post.themes[0]));
+    ordered.push(remaining.splice(Math.max(0,next), 1)[0]);
+  }
+  return ordered;
+}
+
+const [balkh, ...older] = archive.map(post => ({...post, ...archiveSources[post.id]}));
+const edition = editionB.flatMap((story, index) => [story, editionA[index]]).map(dailyPost);
+const opening = mixTopics([balkh, ...edition]);
+export const posts = [...opening, ...mixTopics(older)].map((post, index) => {
+  const track = post.id === balkh.id ? tracks[2] : tracks[index % tracks.length];
+  return {
+    ...post, tags: post.themes,
+    audioUrl: import.meta.env.BASE_URL + 'music/' + track[0] + '.mp3',
+    trackName: track[1],
+  };
+});

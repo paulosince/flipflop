@@ -6,7 +6,7 @@ const selections = [
     "category": "Mentalidade de atleta",
     "concept": "Jogo interior",
     "title": "Quanto mais ele corrigia o saque, pior sacava.",
-    "caption": "No treino, cada bola vinha acompanhada de uma bronca que o próprio jogador dava. Gallwey propõe uma experiência: no próximo saque, observe onde a bola bate na raquete. Essa informação ajuda a ajustar o gesto. Já o veredicto “sou péssimo” não diz onde ela bateu.",
+    "caption": "O primeiro saque cai na rede, e ele manda o braço subir. O segundo vai para fora, e agora a instrução é dobrar o joelho. A cada erro, sobra mais uma ordem para lembrar antes de bater na bola.",
     "tags": [
       "#mentalidade-de-atleta",
       "#jogo-interior"
@@ -14,23 +14,34 @@ const selections = [
     "pages": [
       {
         "title": "Quanto mais ele corrigia o saque, pior sacava.",
-        "subtitle": "Saque na rede. Ele manda o braço subir. Outra bola fora. Agora a ordem é dobrar o joelho. Antes do terceiro saque, já há um comitê inteiro falando dentro da cabeça dele.",
+        "subtitle": "O primeiro saque cai na rede, e ele manda o braço subir. O segundo vai para fora, e agora a instrução é dobrar o joelho. A cada erro, sobra mais uma ordem para lembrar antes de bater na bola.",
         "alt": "raquete e bola",
         "art": "01"
       },
       {
-        "title": "Gallwey muda a tarefa do jogador.",
-        "subtitle": "Em vez de dar outra ordem, ele pede que o jogador repare numa coisa só. Em que ponto das cordas a bola bateu? Pela primeira vez, há uma pergunta que o corpo pode responder.",
+        "title": "No saque seguinte, o jogador recebe uma pergunta.",
+        "subtitle": "Imagine o exercício que Gallwey propõe. Em que parte das cordas a bola bateu? Para responder, o tenista precisa prestar atenção ao contato, justamente o instante que as ordens tinham ocupado.",
         "alt": "Treinadora orienta um tenista",
         "art": "01-1"
       },
       {
-        "title": "Dizer “pegou na borda” muda o próximo saque.",
-        "subtitle": "Dizer “sou péssimo” deixa a raquete exatamente onde estava. Quando você erra, que informação leva para a próxima tentativa?",
+        "title": "A bola pegou na borda. Agora ele tem o que corrigir.",
+        "subtitle": "Se o jogador só lembra que foi péssimo, leva uma bronca para o próximo saque. Se lembra onde a bola tocou as cordas, já sabe para onde olhar na próxima tentativa.",
         "alt": "Bola junto às cordas da raquete",
         "art": "01-2"
       }
-    ]
+    ],
+    "themes": [
+      "Esporte",
+      "Psicologia",
+      "Aprendizagem"
+    ],
+    "excerpt": "Todo jogo se compõe de duas partes, uma exterior e outra interior.",
+    "excerptCredit": "Introdução · tradução do Flip Flop",
+    "bookUrl": "https://www.penguinrandomhouse.com/books/57757/the-inner-game-of-tennis-50th-anniversary-edition-by-w-timothy-gallwey/",
+    "about": "Gallwey acompanha tenistas que treinam duas coisas ao mesmo tempo. Uma é o golpe. A outra é conseguir prestar atenção nele enquanto uma voz interior comenta cada erro.",
+    "focus": "A cena do saque adapta ao treino uma distinção de Gallwey entre observar e julgar.",
+    "coverFile": "01"
   },
   {
     "id": "karl-marx-mercadoria",
@@ -53,19 +64,30 @@ const selections = [
         "art": "02"
       },
       {
-        "title": "Agora entre na oficina.",
+        "title": "Na oficina, uma terceira mesa muda a conta.",
         "subtitle": "O marceneiro levou dois dias para fazer a primeira. Se a fábrica ao lado começa a produzir uma parecida em duas horas, ele sente a mudança mesmo sem nunca ter posto os pés lá. O comprador compara os preços. É assim que a oficina descobre com quem está competindo.",
         "alt": "Marceneiro lixa a madeira",
         "art": "02-1"
       },
       {
-        "title": "Uma mesa parece estar dizendo à outra quanto ela vale.",
-        "subtitle": "Marx se interessa por essa aparência. Gente que nunca se encontrou acaba organizando o tempo de trabalho uns dos outros por meio das mercadorias que troca. Agora volte à etiqueta. Quanta gente precisou entrar em relação para que aparecesse ali um único número?",
+        "title": "O marceneiro encontrou a fábrica na etiqueta.",
+        "subtitle": "A concorrência chegou à oficina pelo preço que os compradores aceitavam pagar. Para Marx, relações entre trabalhadores ganham essa aparência de relações entre coisas. A madeira, sozinha, jamais explicaria a etiqueta.",
         "alt": "Trabalhadores transportam uma mesa",
         "art": "02-2"
       }
     ],
-    "background": "Exemplo imaginado a partir da seção sobre o fetichismo da mercadoria no primeiro capítulo de O capital. Os preços ilustram a situação e não expressam uma conversão direta de horas em reais."
+    "background": "Exemplo imaginado a partir da seção sobre o fetichismo da mercadoria no primeiro capítulo de O capital. Os preços ilustram a situação e não expressam uma conversão direta de horas em reais.",
+    "themes": [
+      "Economia",
+      "Trabalho",
+      "Filosofia"
+    ],
+    "excerpt": "assumem a forma de uma relação social entre os produtos.",
+    "excerptCredit": "Capítulo 1, seção 4 · tradução do Flip Flop",
+    "bookUrl": "https://www.marxists.org/archive/marx/works/1867-c1/ch01.htm",
+    "about": "No primeiro volume de O capital, Marx parte da mercadoria para investigar como o trabalho se organiza e como o capital se reproduz.",
+    "focus": "As duas mesas são um exemplo imaginado. A questão é como o mercado põe em relação pessoas que nunca negociaram cara a cara.",
+    "coverFile": "02"
   },
   {
     "id": "charles-darwin-selecao-natural",
@@ -74,7 +96,7 @@ const selections = [
     "category": "Ciência",
     "concept": "Seleção natural",
     "title": "Antes de ler, procure as mariposas no tronco.",
-    "caption": "Qual delas você encontrou primeiro? Guarde por um instante o lugar em que seu olhar parou.",
+    "caption": "Numa casca de árvore, duas mariposas descansam de asas abertas. A que você viu primeiro também pode ser a mais fácil de encontrar para quem procura comida.",
     "tags": [
       "#ciencia",
       "#selecao-natural"
@@ -82,7 +104,7 @@ const selections = [
     "pages": [
       {
         "title": "Antes de ler, procure as mariposas no tronco.",
-        "subtitle": "Qual delas você encontrou primeiro? Guarde por um instante o lugar em que seu olhar parou.",
+        "subtitle": "Numa casca de árvore, duas mariposas descansam de asas abertas. A que você viu primeiro também pode ser a mais fácil de encontrar para quem procura comida.",
         "alt": "mariposas em tronco",
         "art": "03"
       },
@@ -93,12 +115,23 @@ const selections = [
         "subtitle": "A mariposa mais fácil de enxergar corre mais risco de virar almoço. Se as que escapam deixam mais filhotes, e se os filhotes tendem a herdar a cor dos pais, uma diferença pequena vai se acumulando."
       },
       {
-        "title": "Volte a esse bosque muitas gerações depois.",
-        "subtitle": "Talvez agora predominem as asas que você demorou a encontrar. Parece que alguém escolheu a cor certa para aquele tronco. Para chegar a esse resultado, bastaram diferenças herdáveis e muitos almoços.",
+        "title": "Gerações depois, o bosque parece ter escolhido uma cor.",
+        "subtitle": "Cada pássaro só precisou encontrar o jantar. Se as mariposas mais discretas deixaram mais descendentes parecidos com elas, sua cor se tornou mais comum sem que nenhuma mariposa precisasse mudar de cor em vida.",
         "alt": "Mariposas sobre o tronco",
         "art": "03-2"
       }
-    ]
+    ],
+    "themes": [
+      "Biologia",
+      "Ciência",
+      "Ambiente"
+    ],
+    "excerpt": "Como a luta pela existência, brevemente discutida no último capítulo, age sobre a variação?",
+    "excerptCredit": "Capítulo IV · tradução do Flip Flop",
+    "bookUrl": "https://darwin-online.org.uk/converted/published/1859_Origin_F373/1859_Origin_F373.html",
+    "about": "Darwin investiga como diferenças herdáveis, acumuladas ao longo de gerações, podem transformar populações e dar origem a espécies.",
+    "focus": "As mariposas ilustram como a predação pode favorecer uma cor quando essa diferença é herdável.",
+    "coverFile": "03"
   },
   {
     "id": "epicteto-controle",
@@ -134,8 +167,8 @@ const selections = [
       {
         "art": "r4",
         "alt": "Senadores acompanham o debate",
-        "title": "O poder de Vespasiano chegava até a vida dele.",
-        "subtitle": "Para conseguir que uma mentira saísse como opinião de Helvídio, o imperador ainda precisava da colaboração do próprio Helvídio. Era esse o pequeno e terrível espaço que o senador considerava seu."
+        "title": "A última palavra que o imperador queria era a de Helvídio.",
+        "subtitle": "Vespasiano podia expulsá-lo do Senado ou mandar matá-lo. Para ouvir o senador defender algo em que não acreditava, porém, precisava que ele aceitasse mentir. É aí que Epicteto localiza a escolha de Helvídio."
       }
     ],
     "background": "Epicteto reconta o diálogo nas Diatribes, livro I, capítulo 2. A sequência apresenta o relato filosófico em discurso indireto.",
@@ -145,7 +178,18 @@ const selections = [
         "url": "https://classics.mit.edu/Epictetus/discourses.1.one.html",
         "note": "O diálogo de Helvídio Prisco com Vespasiano está no capítulo sobre preservar o próprio caráter."
       }
-    ]
+    ],
+    "themes": [
+      "Filosofia",
+      "Política",
+      "Ética"
+    ],
+    "excerpt": "E eu preciso dizer o que considero certo.",
+    "excerptCredit": "Livro I, capítulo 2 · tradução do Flip Flop",
+    "bookUrl": "https://classics.mit.edu/Epictetus/discourses.1.one.html",
+    "about": "Nas conversas registradas por Arriano, Epicteto pergunta como agir quando o que julgamos correto entra em choque com aquilo que podemos perder.",
+    "focus": "O diálogo entre Vespasiano e Helvídio vem do próprio livro. A ameaça torna visível o custo de sustentar uma convicção.",
+    "coverFile": "04"
   },
   {
     "id": "virginia-woolf-autonomia",
@@ -153,15 +197,15 @@ const selections = [
     "book": "Um teto todo seu",
     "category": "Direitos das mulheres",
     "concept": "Autonomia",
-    "title": "A porta tinha chave. Pelo lado de dentro.",
-    "caption": "Imagine duas escritoras com a mesma ideia. Uma fecha a porta. A outra levanta seis vezes para atender a casa. Ao fim do dia, só uma tem páginas para mostrar. Woolf põe dinheiro e espaço dentro da conversa sobre talento. De quem você já admirou a produtividade sem perguntar quem lhe guardava a porta?",
+    "title": "Duas escritoras têm uma ideia. Só uma tem a chave.",
+    "caption": "Duas mulheres acordam com a mesma ideia para um conto. Uma entra no quarto, gira a chave e se senta. A outra começa a escrever na mesa da cozinha.",
     "tags": [
       "#direitos-das-mulheres",
       "#autonomia"
     ],
     "pages": [
       {
-        "title": "A porta tinha chave. Pelo lado de dentro.",
+        "title": "Duas escritoras têm uma ideia. Só uma tem a chave.",
         "subtitle": "Duas mulheres acordam com a mesma ideia para um conto. Uma entra no quarto, gira a chave e se senta. A outra começa a escrever na mesa da cozinha.",
         "alt": "mulher escrevendo junto à porta",
         "art": "05"
@@ -173,12 +217,23 @@ const selections = [
         "art": "05-1"
       },
       {
-        "title": "E se chamarem essa diferença de talento?",
-        "subtitle": "Em Um teto todo seu, Virginia Woolf traz dinheiro, tempo e uma porta para dentro da conversa sobre quem consegue escrever. Na sua casa, quem pode fechar a porta?",
+        "title": "À noite, só uma delas tem três páginas para mostrar.",
+        "subtitle": "Se alguém avaliar apenas o texto pronto, pode chamar de talento o que também foi uma tarde de trabalho protegida. Para comparar as duas escritoras, conte quantas vezes cada uma pôde continuar sentada.",
         "alt": "Manuscrito sobre a mesa do quarto",
         "art": "05-2"
       }
-    ]
+    ],
+    "themes": [
+      "Literatura",
+      "Economia",
+      "Gênero"
+    ],
+    "excerpt": "uma mulher precisa ter dinheiro e um quarto só seu para escrever ficção.",
+    "excerptCredit": "Capítulo 1 · tradução do Flip Flop",
+    "bookUrl": "https://anthology.lib.virginia.edu/work/Woolf/woolf-room-of-ones-own.pdf#page=4",
+    "about": "Woolf percorre bibliotecas, universidades e histórias de escritoras para examinar o que a criação literária custa em renda, tempo e privacidade.",
+    "focus": "As duas escritoras são personagens imaginadas para tornar visível o efeito de uma tarde inteira de interrupções.",
+    "coverFile": "05"
   },
   {
     "id": "nicolau-maquiavel-conselho",
@@ -186,7 +241,7 @@ const selections = [
     "book": "O príncipe",
     "category": "Poder",
     "concept": "Conselho",
-    "title": "O imperador decidia tudo sozinho. Então por que quase nunca conseguia fazer o que queria?",
+    "title": "Os conselheiros descobriam o plano quando já estavam cumprindo a ordem.",
     "caption": "Maquiavel ouviu do frei Luca uma descrição curiosa de Maximiliano. Ele guardava tão bem os próprios planos que seus conselheiros só descobriam o que estava decidido quando começava a execução.",
     "tags": [
       "#poder",
@@ -196,7 +251,7 @@ const selections = [
       {
         "art": "r5",
         "alt": "Imperador estuda sozinho um mapa",
-        "title": "O imperador decidia tudo sozinho. Então por que quase nunca conseguia fazer o que queria?",
+        "title": "Os conselheiros descobriam o plano quando já estavam cumprindo a ordem.",
         "subtitle": "Maquiavel ouviu do frei Luca uma descrição curiosa de Maximiliano. Ele guardava tão bem os próprios planos que seus conselheiros só descobriam o que estava decidido quando começava a execução."
       },
       {
@@ -208,8 +263,8 @@ const selections = [
       {
         "art": "r7",
         "alt": "Imperador volta a ouvir o conselho",
-        "title": "Faltava uma conversa antes da ordem.",
-        "subtitle": "Em O príncipe, Maquiavel recomenda dar a pessoas de confiança liberdade para contrariar quem governa. Pense na sua última decisão importante. Em que momento alguém que discordava teve acesso a ela?"
+        "title": "A objeção custava mais caro depois que a ordem já tinha saído.",
+        "subtitle": "Os auxiliares só descobriam o plano na execução. Quando enfim falavam, o imperador recuava, e cada recuo ensinava a equipe a esperar. Ouvir uma discordância antes da ordem teria poupado mais do que tempo."
       }
     ],
     "background": "O príncipe, capítulo XXIII. Maquiavel atribui o retrato do imperador ao frei Luca. A aplicação às decisões cotidianas é editorial.",
@@ -219,7 +274,18 @@ const selections = [
         "url": "https://machiavelli-theprince.org/en/read/23/",
         "note": "O episódio de Maximiliano e o problema dos conselheiros."
       }
-    ]
+    ],
+    "themes": [
+      "Política",
+      "História",
+      "Liderança"
+    ],
+    "excerpt": "ouvir suas opiniões e depois formar suas próprias conclusões.",
+    "excerptCredit": "Capítulo XXIII · tradução do Flip Flop",
+    "bookUrl": "https://www.gutenberg.org/ebooks/1232",
+    "about": "Maquiavel compara governantes que conquistaram ou perderam poder e examina decisões tão cotidianas quanto escolher assessores e ouvir conselhos.",
+    "focus": "O episódio de Maximiliano aparece no capítulo sobre aduladores. Seu problema era a hora em que a objeção conseguia chegar.",
+    "coverFile": "06"
   },
   {
     "id": "andre-agassi-identidade",
@@ -247,14 +313,14 @@ const selections = [
         "subtitle": "Para devolver a bola, precisava pegá-la logo depois que tocava o chão, ainda na subida. Em Open, Agassi lembra tanto do susto diante da máquina quanto das ordens do pai para bater cada vez mais cedo."
       },
       {
-        "title": "Anos depois, quem olhava da arquibancada via um dom.",
+        "title": "Na arquibancada, pegar a bola cedo parecia um dom.",
         "subtitle": "Havia uma história inteira dentro daquele golpe. O público via o campeão chegar cedo à bola. O menino sabia o que acontecia quando chegava tarde.",
         "alt": "quadra vazia",
         "art": "07"
       },
       {
-        "title": "Agassi abre a própria autobiografia contando que odeia tênis.",
-        "subtitle": "Pense em algo que você faz tão bem que todo mundo pede para você fazer de novo. Faz quanto tempo que alguém, inclusive você, perguntou se ainda gosta?",
+        "title": "Quem via o campeão acertar pensava que ele amava aquilo.",
+        "subtitle": "A mesma infância que formou o golpe tornou o tênis uma obrigação. O placar media o que Agassi conseguia fazer. Para saber se ele queria estar ali, era preciso ouvi-lo.",
         "alt": "Tenista contempla o troféu",
         "art": "07-2"
       }
@@ -266,7 +332,18 @@ const selections = [
         "url": "https://spectrum.library.concordia.ca/id/eprint/979054/1/Zilberman_MA_s2014.pdf",
         "note": "O estudo de Zilberman reproduz e referencia a passagem de Open, p. 28."
       }
-    ]
+    ],
+    "themes": [
+      "Esporte",
+      "Autobiografia",
+      "Psicologia"
+    ],
+    "excerpt": "Vivo de jogar tênis, embora odeie tênis.",
+    "excerptCredit": "Abertura · tradução do Flip Flop",
+    "bookUrl": "https://www.vpm.org/npr-news/2009-11-11/excerpt-open/",
+    "about": "Agassi reconstrói uma carreira vista de dentro, do treino imposto pelo pai à ambivalência que ainda sentia ao entrar em quadra para seu último torneio.",
+    "focus": "A máquina ajuda a explicar tanto o golpe precoce do campeão quanto o que a arquibancada ignorava sobre sua relação com o tênis.",
+    "coverFile": "07"
   },
   {
     "id": "paulo-freire-educacao",
@@ -297,11 +374,22 @@ const selections = [
       {
         "art": "r30",
         "alt": "Estudantes anotam horários de ônibus",
-        "title": "No dia seguinte, a turma leva relógios ao ponto.",
-        "subtitle": "Anotam os horários para ver se a hipótese se sustenta. Agora todos podem descobrir que estavam errados, inclusive o professor. É uma maneira de experimentar a diferença que Paulo Freire via entre receber uma resposta pronta e participar da investigação."
+        "title": "No dia seguinte, o professor também precisa olhar o relógio.",
+        "subtitle": "A turma combina anotar a chegada dos ônibus e quanto tempo cada um fica parado. Se a sequência contrariar a explicação da aluna, todos vão revê-la. Participar da aula agora inclui poder mudar a resposta."
       }
     ],
-    "background": "A aula e as alunas são imaginadas. Pedagogia do oprimido discute a educação bancária e a investigação de problemas vividos por quem aprende."
+    "background": "A aula e as alunas são imaginadas. Pedagogia do oprimido discute a educação bancária e a investigação de problemas vividos por quem aprende.",
+    "themes": [
+      "Educação",
+      "Cidades",
+      "Política"
+    ],
+    "excerpt": "os homens se educam em comunhão, mediatizados pelo mundo.",
+    "excerptCredit": "Capítulo II · texto em português",
+    "bookUrl": "https://www.isepe.edu.br/images/biblioteca-online/pdf/educacao/FREIRE_Paulo_Pedagogia_do_Oprimido.pdf#page=44",
+    "about": "Freire investiga o que muda quando educandos podem nomear problemas de sua realidade e produzir conhecimento com o educador.",
+    "focus": "A aula no ponto de ônibus é uma aplicação imaginada. A hipótese da aluna passa a orientar o que a turma vai observar.",
+    "coverFile": "08"
   },
   {
     "id": "karl-popper-refutacao",
@@ -309,7 +397,7 @@ const selections = [
     "book": "A lógica da pesquisa científica",
     "category": "Ciência",
     "concept": "Refutação",
-    "title": "Antes de plantar, a pesquisadora escreve o que a faria desistir da ideia.",
+    "title": "Antes de plantar, ela anota o que espera colher.",
     "caption": "Imagine que ela esteja testando um fertilizante. Em condições iguais, espera que as plantas tratadas cresçam mais. Anota o que vai medir, quando vai medir e que diferença considerará relevante. Fecha o caderno.",
     "tags": [
       "#ciencia",
@@ -317,7 +405,7 @@ const selections = [
     ],
     "pages": [
       {
-        "title": "Antes de plantar, a pesquisadora escreve o que a faria desistir da ideia.",
+        "title": "Antes de plantar, ela anota o que espera colher.",
         "subtitle": "Imagine que ela esteja testando um fertilizante. Em condições iguais, espera que as plantas tratadas cresçam mais. Anota o que vai medir, quando vai medir e que diferença considerará relevante. Fecha o caderno.",
         "alt": "Pesquisador registra uma previsão",
         "art": "09-2"
@@ -329,13 +417,24 @@ const selections = [
         "subtitle": "Seria fácil inventar agora uma versão mais conveniente. Talvez o produto só funcione no frio. É uma hipótese que merece outro teste. Mas a anotação continua lá, com a previsão que o primeiro ensaio pôs em risco."
       },
       {
-        "title": "É possível guardar a explicação nova e admitir o resultado antigo.",
-        "subtitle": "Popper ajuda a entender por que isso importa. Se cada desfecho vira prova a favor, o teste perde o poder de nos ensinar que erramos. Na próxima experiência, deixe por escrito o que espera encontrar antes de olhar.",
+        "title": "O frio pode virar uma nova experiência.",
+        "subtitle": "O caderno impede que a pesquisadora dê ao primeiro ensaio uma previsão que ele nunca testou. Ela pode investigar o frio depois. Por enquanto, o ganho de crescimento que anunciou não apareceu.",
         "alt": "caderno de laboratório",
         "art": "09"
       }
     ],
-    "background": "Experimento imaginado para ilustrar a possibilidade de refutação. Uma medição isolada também exige exame das condições e da qualidade do ensaio."
+    "background": "Experimento imaginado para ilustrar a possibilidade de refutação. Uma medição isolada também exige exame das condições e da qualidade do ensaio.",
+    "themes": [
+      "Ciência",
+      "Filosofia",
+      "Pesquisa"
+    ],
+    "excerpt": "deve ser possível que um sistema científico empírico seja refutado pela experiência.",
+    "excerptCredit": "Seção 6 · tradução do Flip Flop",
+    "bookUrl": "https://www.routledge.com/The-Logic-of-ScientificDiscovery/Popper/p/book/9780415278447",
+    "about": "Popper pergunta o que torna uma teoria empiricamente testável e por que sobreviver a um teste é diferente de receber uma prova definitiva.",
+    "focus": "O ensaio do fertilizante foi imaginado para separar a previsão registrada antes da coleta da explicação que surge depois.",
+    "coverFile": "09"
   },
   {
     "id": "seneca-tempo",
@@ -343,7 +442,7 @@ const selections = [
     "book": "Sobre a brevidade da vida",
     "category": "Filosofia de vida",
     "concept": "Tempo",
-    "title": "Você disse que às sete estava livre.",
+    "title": "Às sete, sua agenda parecia vazia.",
     "caption": "A colega pediu ajuda para terminar uma apresentação. Você abriu a agenda. O quadrinho das sete estava vazio. Disse que sim antes de lembrar por que tinha deixado aquele horário livre.",
     "tags": [
       "#filosofia-de-vida",
@@ -351,7 +450,7 @@ const selections = [
     ],
     "pages": [
       {
-        "title": "Você disse que às sete estava livre.",
+        "title": "Às sete, sua agenda parecia vazia.",
         "subtitle": "A colega pediu ajuda para terminar uma apresentação. Você abriu a agenda. O quadrinho das sete estava vazio. Disse que sim antes de lembrar por que tinha deixado aquele horário livre.",
         "alt": "Compromisso marcado na agenda",
         "art": "10-2"
@@ -363,13 +462,24 @@ const selections = [
         "subtitle": "Ela aprendeu a música inteira. O piano continua lá, e amanhã vocês podem tentar de novo. Mas hoje, quando chegou aos últimos acordes, a cadeira ao lado dela estava vazia."
       },
       {
-        "title": "O que a agenda chama de livre?",
-        "subtitle": "Sêneca observa como defendemos nossos bens e cedemos nossas horas. Às vezes quem já tinha direito àquela hora nem sabia que precisava mandar um convite. Da próxima vez que abrir a agenda, lembre de olhar para a cadeira.",
+        "title": "A agenda só registrou o compromisso que ganhou um convite.",
+        "subtitle": "A apresentação da colega ocupou a noite porque já tinha hora marcada. A música da filha também dependia de alguém estar lá às sete. Antes de ceder um horário vazio, vale lembrar quem já conta com ele.",
         "alt": "agenda e relógio",
         "art": "10"
       }
     ],
-    "background": "Cena fictícia inspirada na reflexão de Sêneca em Sobre a brevidade da vida."
+    "background": "Cena fictícia inspirada na reflexão de Sêneca em Sobre a brevidade da vida.",
+    "themes": [
+      "Filosofia",
+      "Tempo",
+      "Família"
+    ],
+    "excerpt": "Não é que tenhamos pouco tempo, mas que desperdiçamos boa parte dele.",
+    "excerptCredit": "Seção 1 · tradução do Flip Flop",
+    "bookUrl": "https://edbatista.com/wp-content/uploads/2013/02/Seneca-On-the-Shortness-of-Life-Excerpts.pdf#page=1",
+    "about": "Sêneca pergunta a Paulino por que nos queixamos de uma vida curta enquanto entregamos a outras pessoas o uso de tantas de nossas horas.",
+    "focus": "A cadeira vazia ao lado do piano dá um endereço à hora que parecia disponível.",
+    "coverFile": "10"
   },
   {
     "id": "simone-de-beauvoir-socializacao",
@@ -378,7 +488,7 @@ const selections = [
     "category": "Direitos das mulheres",
     "concept": "Socialização",
     "title": "Por que o vestido dela precisava voltar limpo?",
-    "caption": "Imagine duas crianças diante da mesma árvore. Ele ouve “vai mais alto”. Ela, “cuidado com a roupa”. Anos depois, alguém chama a ousadia dele de natural. Beauvoir convida a investigar como se forma aquilo que depois parece ter nascido pronto. Quem recebeu permissão para subir?",
+    "caption": "Duas crianças olham para a mesma árvore. Ele põe o pé no primeiro galho. “Vai mais alto!” Ela põe o pé no mesmo lugar. “Cuidado com o vestido!”",
     "tags": [
       "#direitos-das-mulheres",
       "#socializacao"
@@ -397,12 +507,23 @@ const selections = [
         "art": "11-1"
       },
       {
-        "title": "Quem teve permissão para subir?",
-        "subtitle": "Em O segundo sexo, Beauvoir investiga como se aprende a ocupar o lugar que a sociedade reserva às mulheres. Antes de chamar uma diferença de natural, vale lembrar a história daquela árvore.",
+        "title": "A ousadia dele também teve tardes de treino.",
+        "subtitle": "Anos depois, parece que ele sempre gostou mais de altura. Mas só uma das crianças pôde descobrir até onde conseguia subir. Antes de atribuir a diferença ao temperamento, recupere as oportunidades que cada uma teve.",
         "alt": "Menina olha para os galhos",
         "art": "11-2"
       }
-    ]
+    ],
+    "themes": [
+      "Filosofia",
+      "Gênero",
+      "Educação"
+    ],
+    "excerpt": "Não se nasce mulher: torna-se mulher.",
+    "excerptCredit": "Volume II, abertura de Infância · tradução do Flip Flop",
+    "bookUrl": "https://www.classiques.uqam.ca/collection_methodologie/beauvoir_simone_de/categories_soc_sexe/categories_soc_sexe_texte.html",
+    "about": "Beauvoir investiga como instituições, costumes e experiências cotidianas participam da formação social da mulher.",
+    "focus": "Na cena imaginada, a árvore é a mesma para as duas crianças. O que muda é a autorização para arriscar.",
+    "coverFile": "11"
   },
   {
     "id": "sun-tzu-estrategia",
@@ -432,14 +553,14 @@ const selections = [
       {
         "art": "r12",
         "alt": "Família reunida dentro das muralhas",
-        "title": "Do outro lado, há gente vivendo naquilo que você pretende conquistar.",
-        "subtitle": "Uma vitória que arrase a cidade pode destruir exatamente o que justificou a disputa. No terceiro capítulo de A arte da guerra, conservar inteira a cidade tem mais valor do que tomar suas ruínas."
+        "title": "A cidade que importa ainda precisa existir depois da vitória.",
+        "subtitle": "No terceiro capítulo, Sun Tzu pede ao leitor que compare o valor de um território preservado com o de um território destruído. A pergunta atravessa a muralha e chega a disputas bem menores."
       },
       {
         "art": "r13",
         "alt": "Comandante observa a cidade ao longe",
-        "title": "Agora pense numa briga que você está prestes a ganhar.",
-        "subtitle": "Depois da última palavra, você ainda vai precisar da confiança daquela pessoa? É possível sair com a razão e descobrir que ela era a única coisa que sobrou."
+        "title": "Depois da discussão, você ainda precisa daquela pessoa.",
+        "subtitle": "Se o objetivo era conseguir sua colaboração, humilhá-la na frente dos colegas pode tornar a próxima conversa impossível. Antes da última palavra, lembre o que vocês dois ainda terão de fazer juntos."
       }
     ],
     "background": "A cidade é uma cena imaginada a partir do capítulo III. A reflexão final sobre uma relação pessoal é nossa.",
@@ -449,7 +570,18 @@ const selections = [
         "url": "https://en.wikisource.org/wiki/Page:The_Art_of_War_(Giles,_1910).pdf/11",
         "note": "O autor examina os custos do cerco e o valor de preservar o que se pretende conquistar."
       }
-    ]
+    ],
+    "themes": [
+      "Estratégia",
+      "História",
+      "Psicologia"
+    ],
+    "excerpt": "o melhor de tudo é tomar inteiro e intacto o país do inimigo.",
+    "excerptCredit": "Capítulo III · tradução do Flip Flop",
+    "bookUrl": "https://www.gutenberg.org/cache/epub/17405/pg17405-images.html",
+    "about": "Sun Tzu examina os custos, o tempo e os objetivos de uma disputa. Uma vitória pode perder o valor quando consome o que se pretendia preservar.",
+    "focus": "Aplicamos à conversa entre duas pessoas a pergunta do livro sobre o preço de uma vitória.",
+    "coverFile": "12"
   },
   {
     "id": "carol-dweck-aprendizagem",
@@ -457,15 +589,15 @@ const selections = [
     "book": "Mindset",
     "category": "Mentalidade de atleta",
     "concept": "Aprendizagem",
-    "title": "“Você é um talento.” E se o elogio virar uma jaula?",
-    "caption": "A atleta elogiada por parecer natural pode começar a escolher adversárias fáceis para preservar a fama. Dweck distingue provar capacidade de desenvolvê-la. Pense no último desafio que você recusou. Você queria evitar o esforço ou evitar que alguém visse você aprendendo?",
+    "title": "Na estreia, chamaram a menina de fenômeno. Na corrida seguinte, ela ficou em casa.",
+    "caption": "Ela correu tão bem na estreia que ouviu a tarde inteira que havia nascido para aquilo. Na semana seguinte, convidaram a menina para correr com atletas melhores. Ela inventou uma dor no tornozelo.",
     "tags": [
       "#mentalidade-de-atleta",
       "#aprendizagem"
     ],
     "pages": [
       {
-        "title": "“Você é um talento.” E se o elogio virar uma jaula?",
+        "title": "Na estreia, chamaram a menina de fenômeno. Na corrida seguinte, ela ficou em casa.",
         "subtitle": "Ela correu tão bem na estreia que ouviu a tarde inteira que havia nascido para aquilo. Na semana seguinte, convidaram a menina para correr com atletas melhores. Ela inventou uma dor no tornozelo.",
         "alt": "atleta no banco",
         "art": "13"
@@ -477,12 +609,23 @@ const selections = [
         "art": "13-1"
       },
       {
-        "title": "Que adversária ela escolheria se ninguém estivesse olhando?",
-        "subtitle": "Talvez justamente a mais rápida, a que poderia ensiná-la a correr melhor. Que desafio você aceitaria se pudesse, por um tempo, ser iniciante em paz?",
+        "title": "Agora a segunda corrida vale por outra coisa.",
+        "subtitle": "Se puder perder e continuar sendo respeitada, a menina ganha um motivo para aceitar o convite. A corredora mais rápida pode lhe mostrar em que curva perde velocidade. Esse aprendizado desaparece se o único prêmio for parecer talentosa.",
         "alt": "Corredoras se alinham para a largada",
         "art": "13-2"
       }
-    ]
+    ],
+    "themes": [
+      "Psicologia",
+      "Esporte",
+      "Educação"
+    ],
+    "excerpt": "Por que perder tempo provando repetidamente como você é bom, quando poderia estar melhorando?",
+    "excerptCredit": "Capítulo 1 · tradução do Flip Flop",
+    "bookUrl": "https://www.penguinrandomhouse.com/books/44330/mindset-by-carol-s-dweck-phd/",
+    "about": "Dweck examina como crenças sobre a possibilidade de aprender influenciam a maneira de lidar com esforço, dificuldades e fracasso.",
+    "focus": "A corredora é uma personagem. Sua escolha ilustra o risco de fazer o elogio depender da manutenção de uma identidade.",
+    "coverFile": "13"
   },
   {
     "id": "friedrich-engels-cidade",
@@ -511,8 +654,8 @@ const selections = [
         "subtitle": "Atrás das casas havia pátios e moradias. Algumas entradas, escreve Engels, eram tão estreitas que duas pessoas não conseguiam passar lado a lado. Quem seguisse pela rua poderia passar diante daquela abertura todos os dias."
       },
       {
-        "title": "Você e seu colega podem conhecer a mesma avenida há anos.",
-        "subtitle": "Um conhece a loja de frente. O outro conhece o caminho até a casa que fica atrás. Se perguntarem aos dois como é viver naquele bairro, de qual porta cada um vai começar a contar?",
+        "title": "A vitrine era visível dos dois lados. O cortiço, de um só.",
+        "subtitle": "Quem conhecia Manchester pelo trajeto das compras podia passar anos sem entrar nos pátios operários. Conhecer bem um caminho não garante que se conheça a cidade. Para enxergar o que ele esconde, é preciso sair dele.",
         "alt": "Operários seguem para o trabalho",
         "art": "14-2"
       }
@@ -524,7 +667,18 @@ const selections = [
         "url": "https://sourcebooks.web.fordham.edu/mod/1844engels.asp",
         "note": "Trecho do relato sobre as passagens e os pátios da cidade antiga."
       }
-    ]
+    ],
+    "themes": [
+      "Cidades",
+      "Trabalho",
+      "História"
+    ],
+    "excerpt": "pode-se viver nela durante anos e entrar e sair diariamente sem ter contato com um bairro operário.",
+    "excerptCredit": "As grandes cidades · tradução do Flip Flop",
+    "bookUrl": "https://www.marxists.org/archive/marx/works/1845/condition-working-class/index.htm",
+    "about": "Engels descreve a industrialização da Inglaterra a partir da moradia, do trabalho e das condições de vida das famílias operárias.",
+    "focus": "O percurso de Manchester mostra como a própria disposição das ruas pode esconder do comerciante a moradia de quem trabalha perto dele.",
+    "coverFile": "14"
   },
   {
     "id": "thomas-kuhn-paradigmas",
@@ -548,14 +702,14 @@ const selections = [
       {
         "art": "r17",
         "alt": "Disco de um planeta visto por uma luneta",
-        "title": "O objeto podia esperar. A órbita, ainda não dava para ver.",
+        "title": "O telescópio mostrava um disco. Faltava descobrir o seu caminho.",
         "subtitle": "Uma noite mostra onde está um ponto no céu. Para saber que caminho ele percorre, é preciso voltar, medir e comparar. Conforme as posições se acumularam, apareceu uma órbita distante, quase circular."
       },
       {
         "art": "r18",
         "alt": "Astrônomo traça uma órbita sobre papel",
-        "title": "A palavra no título do trabalho ficou para trás.",
-        "subtitle": "O objeto era um planeta além de Saturno. Ao ler Kuhn, vale guardar esse intervalo entre enxergar algo e saber o que se enxergou. Em qual das noites você diria que Urano foi descoberto?"
+        "title": "O manuscrito ainda diz cometa. O catálogo diz planeta.",
+        "subtitle": "O disco despertou a atenção de Herschel. Foi preciso observar seu movimento e calcular a órbita para mudar a classificação. Uma descoberta pode ter uma data para a primeira observação e outra história para o seu reconhecimento."
       }
     ],
     "background": "A pergunta sobre a descoberta dialoga com Kuhn. O manuscrito de Herschel e a reconstrução da órbita estão documentados nas fontes abaixo.",
@@ -570,7 +724,18 @@ const selections = [
         "url": "https://ssd.jpl.nasa.gov/planets/discovery.html",
         "note": "Como as medições de posição ajudaram a identificar Urano."
       }
-    ]
+    ],
+    "themes": [
+      "Astronomia",
+      "Ciência",
+      "História"
+    ],
+    "excerpt": "Algo estava fora do esperado, e por isso ele adiou a identificação até poder examinar melhor.",
+    "excerptCredit": "Capítulo X, sobre Urano · tradução do Flip Flop",
+    "bookUrl": "https://www.ses.shisu.edu.cn/_upload/article/f9/7e/1a27761a4b1f8b259a1ce415653b/af3b643a-f574-41c0-9de6-f4f1a182b9bb.pdf#page=129",
+    "about": "Kuhn usa episódios da história da ciência para examinar como instrumentos, expectativas e problemas compartilhados orientam o que os cientistas reconhecem.",
+    "focus": "O manuscrito de Herschel registra a primeira classificação. A trajetória medida depois ajudou a estabelecer que espécie de objeto ele tinha visto.",
+    "coverFile": "15"
   },
   {
     "id": "marco-aurelio-julgamento",
@@ -598,12 +763,23 @@ const selections = [
         "art": "16-1"
       },
       {
-        "title": "Qual parte da sua raiva nasceu entre essas duas versões?",
-        "subtitle": "Marco Aurélio volta muitas vezes ao juízo que acrescentamos aos acontecimentos. Antes de responder à ofensa, talvez valha descobrir se a outra pessoa chegou a fazê-la.",
+        "title": "As marcas azuis só confirmaram a leitura.",
+        "subtitle": "O desprezo entrou na conversa por conta de quem esperava. Antes de responder à ofensa, descreva o fato em voz alta. Se a descrição precisar adivinhar a intenção do outro, ainda há uma pergunta a fazer.",
         "alt": "Pessoa espera por uma resposta",
         "art": "16-2"
       }
-    ]
+    ],
+    "themes": [
+      "Filosofia",
+      "Psicologia",
+      "Comunicação"
+    ],
+    "excerpt": "Se alguma coisa externa te aflige, é teu próprio juízo sobre ela que te perturba.",
+    "excerptCredit": "Livro VIII, 47 · tradução do Flip Flop",
+    "bookUrl": "https://classics.mit.edu/Antoninus/meditations.8.eight.html",
+    "about": "Nas anotações dirigidas a si mesmo, Marco Aurélio pratica o exame dos juízos e das reações que se seguem aos acontecimentos.",
+    "focus": "O exemplo da mensagem traz para uma conversa de hoje a diferença entre observar um fato e atribuir uma intenção.",
+    "coverFile": "16"
   },
   {
     "id": "mary-wollstonecraft-educacao",
@@ -627,14 +803,14 @@ const selections = [
       {
         "art": "r20",
         "alt": "Estudantes diante do quadro de resultados em Cambridge",
-        "title": "Como anunciar o primeiro lugar de quem não podia ser a primeira colocada?",
+        "title": "O resultado tinha de caber numa classificação que a excluía.",
         "subtitle": "Na classificação feminina, o resultado foi descrito em relação ao vencedor masculino. Philippa ficara acima dele. Naquele sistema, o título continuou com o homem. Ela também não recebeu o grau universitário."
       },
       {
         "art": "r21",
         "alt": "Matemática vitoriana ao lado das colegas",
-        "title": "Imagine contar a história só pela lista dos vencedores.",
-        "subtitle": "Quase cem anos antes, Wollstonecraft já perguntava o que era possível concluir sobre a capacidade das mulheres depois de restringir sua educação. Cambridge deixou uma pista extraordinária. É preciso ler também o nome que ficou fora da lista."
+        "title": "Quem consultasse apenas a lista masculina perderia o melhor resultado.",
+        "subtitle": "O regulamento de Cambridge decidia quem podia receber o título antes mesmo de as provas serem corrigidas. Para usar uma lista como evidência de capacidade, descubra primeiro quem tinha direito a aparecer nela."
       }
     ],
     "background": "O episódio de Fawcett é posterior ao livro de Wollstonecraft. Aproximamos os dois para mostrar como uma regra institucional pode moldar o que as gerações seguintes tomam por evidência de talento.",
@@ -644,7 +820,18 @@ const selections = [
         "url": "https://oro.open.ac.uk/69834/3/69834.pdf",
         "note": "Estudo de história da matemática sobre a classificação, o título e as regras de Cambridge."
       }
-    ]
+    ],
+    "themes": [
+      "Educação",
+      "História",
+      "Gênero"
+    ],
+    "excerpt": "Não desejo que tenham poder sobre os homens, mas sobre si mesmas.",
+    "excerptCredit": "Capítulo IV · tradução do Flip Flop",
+    "bookUrl": "https://www.gutenberg.org/ebooks/3420",
+    "about": "Wollstonecraft questiona uma sociedade que restringe a educação das mulheres e depois usa os efeitos da restrição para declará-las inferiores.",
+    "focus": "Philippa Fawcett prestou o exame quase um século depois. O caso de Cambridge permite testar a pergunta de Wollstonecraft contra um registro histórico.",
+    "coverFile": "17"
   },
   {
     "id": "robert-greene-reputacao",
@@ -672,13 +859,24 @@ const selections = [
         "art": "18-1"
       },
       {
-        "title": "Cubra a assinatura por um minuto.",
-        "subtitle": "A quinta lei de Robert Greene trata da reputação. Experimente avaliar a próxima proposta antes de descobrir quem a escreveu. Anote uma objeção. Depois revele o nome. Você ainda teria coragem de fazê-la?",
+        "title": "Cubra a assinatura na próxima proposta.",
+        "subtitle": "Anote o mérito e a objeção antes de descobrir de quem é a ideia. Se a objeção desaparecer quando aparecer o nome do diretor, você acaba de medir quanto o cargo pesa na sua avaliação.",
         "alt": "duas propostas anônimas",
         "art": "18"
       }
     ],
-    "background": "Cena fictícia inspirada na quinta lei de As 48 leis do poder, sobre reputação."
+    "background": "Cena fictícia inspirada na quinta lei de As 48 leis do poder, sobre reputação.",
+    "themes": [
+      "Psicologia",
+      "Trabalho",
+      "Poder"
+    ],
+    "excerpt": "Tanta coisa depende da reputação.",
+    "excerptCredit": "Lei 5, título · tradução do Flip Flop",
+    "bookUrl": "https://books.google.com/books?id=P_zMW3EHnTEC&lr=",
+    "about": "Greene reúne episódios históricos e conselhos sobre reputação, dependência e disputa por influência.",
+    "focus": "A reunião é uma cena inventada. O exercício de avaliar a proposta sem assinatura é uma aplicação editorial do tema da reputação.",
+    "coverFile": "18"
   },
   {
     "id": "anders-ericsson-e-robert-pool-pratica-deliberada",
@@ -686,15 +884,15 @@ const selections = [
     "book": "Peak",
     "category": "Mentalidade de atleta",
     "concept": "Prática deliberada",
-    "title": "Seu melhor trecho está impecável. Por que você continua treinando só ele?",
-    "caption": "Um pianista repete a peça inteira e tropeça sempre nos mesmos três compassos. A prática deliberada muda a unidade do treino: isolar o trecho, tocar devagar e obter retorno sobre o erro. Que três compassos do seu trabalho você costuma atravessar depressa para voltar ao que já sabe?",
+    "title": "Ele ensaia dez minutos para errar os mesmos três segundos.",
+    "caption": "O pianista toca uma peça inteira. Nos mesmos três compassos, a mão esquerda se perde. Ele vai ao fim, volta ao início e repete dez minutos de música para reencontrar os mesmos três segundos de dificuldade.",
     "tags": [
       "#mentalidade-de-atleta",
       "#pratica-deliberada"
     ],
     "pages": [
       {
-        "title": "Seu melhor trecho está impecável. Por que você continua treinando só ele?",
+        "title": "Ele ensaia dez minutos para errar os mesmos três segundos.",
         "subtitle": "O pianista toca uma peça inteira. Nos mesmos três compassos, a mão esquerda se perde. Ele vai ao fim, volta ao início e repete dez minutos de música para reencontrar os mesmos três segundos de dificuldade.",
         "alt": "dedos no piano",
         "art": "19"
@@ -706,12 +904,23 @@ const selections = [
         "art": "19-1"
       },
       {
-        "title": "Quantas vezes você já treinou a parte que sabe para evitar a que precisa aprender?",
-        "subtitle": "Escolha uma dificuldade pequena o bastante para repetir agora e precisa o bastante para perceber melhora. Quais são os seus três compassos?",
+        "title": "Agora o pianista consegue ouvir se melhorou.",
+        "subtitle": "Ele combina com a professora um alvo pequeno. A mão esquerda precisa chegar junto com a direita na virada do segundo compasso. Cada tentativa dura segundos e termina com uma informação que ele pode usar na seguinte.",
         "alt": "Detalhe dos dedos praticando uma passagem",
         "art": "19-2"
       }
-    ]
+    ],
+    "themes": [
+      "Música",
+      "Aprendizagem",
+      "Psicologia"
+    ],
+    "excerpt": "Sem retorno sobre seu desempenho, você não consegue descobrir o que precisa melhorar.",
+    "excerptCredit": "Sobre a prática com propósito · tradução do Flip Flop",
+    "bookUrl": "https://books.google.com/books/about/Peak.html?id=eHfkCwAAQBAJ",
+    "about": "Ericsson e Pool investigam como objetivos específicos, orientação e retorno sobre erros ajudam a desenvolver habilidades.",
+    "focus": "O pianista troca a repetição da peça inteira por tentativas curtas em que consegue identificar o que mudou.",
+    "coverFile": "19"
   },
   {
     "id": "karl-polanyi-trabalho",
@@ -740,13 +949,24 @@ const selections = [
         "art": "20-1"
       },
       {
-        "title": "Quem consegue esperar pelo mercado?",
-        "subtitle": "Polanyi chamou o trabalho de mercadoria fictícia. Ele pertence a alguém que continua vivendo enquanto a demanda sobe ou desce. Na próxima notícia sobre redução de custos, procure a terça-feira dessa história. Quem ficou com a conta?",
+        "title": "O turno sumiu da planilha. A terça-feira ficou.",
+        "subtitle": "A fábrica pode esperar pela próxima encomenda. O aluguel da trabalhadora vence como antes. Ao ouvir que uma empresa ganhou flexibilidade, veja nas contas de quem passou a aparecer o custo dessa espera.",
         "alt": "Família fazendo compras",
         "art": "20-2"
       }
     ],
-    "background": "Cena ilustrativa da discussão sobre trabalho como mercadoria fictícia em A grande transformação."
+    "background": "Cena ilustrativa da discussão sobre trabalho como mercadoria fictícia em A grande transformação.",
+    "themes": [
+      "Economia",
+      "Trabalho",
+      "História"
+    ],
+    "excerpt": "Trabalho é apenas outro nome para uma atividade humana que acompanha a própria vida.",
+    "excerptCredit": "Capítulo VI · tradução do Flip Flop",
+    "bookUrl": "https://www.beacon.org/The-Great-Transformation-P2237.aspx",
+    "about": "Polanyi reconstrói a formação da sociedade de mercado e pergunta o que acontece quando terra, dinheiro e trabalho passam a ser tratados como mercadorias.",
+    "focus": "O cancelamento do turno é um exemplo imaginado da diferença entre adiar uma compra e adiar a vida de quem precisa vender suas horas.",
+    "coverFile": "20"
   },
   {
     "id": "carl-sagan-evidencia",
@@ -754,15 +974,15 @@ const selections = [
     "book": "O mundo assombrado pelos demônios",
     "category": "Ciência",
     "concept": "Evidência",
-    "title": "Tem um dragão na garagem. O que convenceria você?",
-    "caption": "No exemplo de Sagan, cada teste encontra uma nova desculpa: o dragão é invisível, flutua, seu fogo não aquece. Aos poucos, a história se torna impossível de distinguir de uma garagem vazia. Qual alegação você já aceitou mesmo depois de toda forma de verificá-la desaparecer?",
+    "title": "Sagan guarda um dragão invisível na garagem.",
+    "caption": "Sagan convida você a imaginar um dragão na garagem. Você entra e só vê cimento. “Ele é invisível.” Tudo bem. Vamos espalhar farinha no chão para ver as pegadas.",
     "tags": [
       "#ciencia",
       "#evidencia"
     ],
     "pages": [
       {
-        "title": "Tem um dragão na garagem. O que convenceria você?",
+        "title": "Sagan guarda um dragão invisível na garagem.",
         "subtitle": "Sagan convida você a imaginar um dragão na garagem. Você entra e só vê cimento. “Ele é invisível.” Tudo bem. Vamos espalhar farinha no chão para ver as pegadas.",
         "alt": "garagem vazia com lanterna",
         "art": "21"
@@ -774,12 +994,23 @@ const selections = [
         "art": "21-1"
       },
       {
-        "title": "O que distinguiria essa garagem de uma garagem vazia?",
-        "subtitle": "Guarde a pergunta para a próxima explicação que sobreviver a tudo. Se nenhuma observação possível mudaria a resposta, o que você de fato conseguiu descobrir?",
+        "title": "A garagem vazia também passa em todos esses testes.",
+        "subtitle": "Quando uma explicação é ajustada para caber em qualquer resultado, nem a farinha limpa nem a câmera fria contam a seu favor. Peça uma previsão em que a garagem com dragão e a garagem vazia deem respostas diferentes.",
         "alt": "Câmera térmica apontada para a garagem",
         "art": "21-2"
       }
-    ]
+    ],
+    "themes": [
+      "Ciência",
+      "Filosofia",
+      "Educação"
+    ],
+    "excerpt": "Boa ideia, mas esse dragão flutua no ar.",
+    "excerptCredit": "O dragão na minha garagem · tradução do Flip Flop",
+    "bookUrl": "https://www.penguinrandomhouse.com/books/159731/the-demon-haunted-world-by-carl-sagan/",
+    "about": "Sagan examina alegações extraordinárias e apresenta maneiras de fazer perguntas que possam ser respondidas por observações independentes.",
+    "focus": "O dragão vem do livro. Cada nova propriedade elimina uma consequência que, instantes antes, parecia possível testar.",
+    "coverFile": "21"
   },
   {
     "id": "albert-camus-absurdo",
@@ -787,7 +1018,7 @@ const selections = [
     "book": "O mito de Sísifo",
     "category": "Filosofia de vida",
     "concept": "Absurdo",
-    "title": "Você conhece a subida de Sísifo. Camus quer saber da volta.",
+    "title": "Quando a pedra cai, Camus acompanha Sísifo na descida.",
     "caption": "Por um instante, a pedra parece firme no alto. Depois escapa e despenca. Lá vai Sísifo pelo caminho de sempre. Só agora dá para reparar nas mãos dele. Estão vazias.",
     "tags": [
       "#filosofia-de-vida",
@@ -795,7 +1026,7 @@ const selections = [
     ],
     "pages": [
       {
-        "title": "Você conhece a subida de Sísifo. Camus quer saber da volta.",
+        "title": "Quando a pedra cai, Camus acompanha Sísifo na descida.",
         "subtitle": "Por um instante, a pedra parece firme no alto. Depois escapa e despenca. Lá vai Sísifo pelo caminho de sempre. Só agora dá para reparar nas mãos dele. Estão vazias.",
         "alt": "Sísifo empurra a pedra",
         "art": "22-1"
@@ -807,13 +1038,24 @@ const selections = [
         "art": "22-2"
       },
       {
-        "title": "Conseguiram decidir também o que ele pensa enquanto desce?",
-        "subtitle": "É nesse caminho que Camus nos pede que imaginemos Sísifo feliz. A pedra ainda está no vale. Se a cena lhe parece impossível, fique mais um instante com ele. Que parte desse homem precisaria continuar livre para que Camus tivesse razão?",
+        "title": "Na descida, Sísifo sabe exatamente o que o espera.",
+        "subtitle": "A felicidade que Camus propõe seria inexplicável se dependesse de a pedra ficar no alto. Ela depende da lucidez com que Sísifo reconhece seu destino e volta a enfrentá-lo. O ensaio localiza ali uma liberdade estreita e difícil.",
         "alt": "homem descendo encosta com rocha",
         "art": "22"
       }
     ],
-    "background": "Leitura do ensaio final de O mito de Sísifo. A descida é o momento em que Camus se detém na consciência que Sísifo tem do próprio destino."
+    "background": "Leitura do ensaio final de O mito de Sísifo. A descida é o momento em que Camus se detém na consciência que Sísifo tem do próprio destino.",
+    "themes": [
+      "Filosofia",
+      "Literatura",
+      "Trabalho"
+    ],
+    "excerpt": "É preciso imaginar Sísifo feliz.",
+    "excerptCredit": "Ensaio final · tradução do Flip Flop",
+    "bookUrl": "https://media.electre-ng.com/extraits/extrait-id/32f34939addf7c155c51499b5d4e90ff61fa5b0fc873a5341b5035d3e89e7bcb.pdf#page=22",
+    "about": "Camus parte do desejo humano de encontrar sentido diante de um mundo que não oferece resposta definitiva. Sísifo encerra o ensaio.",
+    "focus": "A descida dá a Sísifo tempo para compreender a tarefa que voltará a repetir. É nesse intervalo que Camus situa sua revolta.",
+    "coverFile": "22"
   },
   {
     "id": "bell-hooks-sexismo",
@@ -822,7 +1064,7 @@ const selections = [
     "category": "Direitos das mulheres",
     "concept": "Sexismo",
     "title": "Quem ensinou o menino a ter vergonha de pedir colo?",
-    "caption": "bell hooks define o feminismo pelo enfrentamento do sexismo. Isso permite enxergar também o menino que engole o choro para provar que é homem. Coragem para ele, delicadeza para ela: quem paga a conta quando uma família distribui os sentimentos desse jeito?",
+    "caption": "Ele levou um tombo e procurou o pai. Antes que chegasse ao colo, alguém disse que menino grande não chora. O joelho continuou doendo. O que mudou foi a direção dos seus passos.",
     "tags": [
       "#direitos-das-mulheres",
       "#sexismo"
@@ -835,18 +1077,29 @@ const selections = [
         "art": "23"
       },
       {
-        "title": "Quando essa lição termina?",
+        "title": "Daquele tombo pode sobrar uma regra.",
         "subtitle": "Anos depois, talvez ele precise de ajuda e continue andando para o outro lado. bell hooks escreve sobre como combater o sexismo também exige reconhecer o que ensinamos aos meninos sobre ser homem.",
         "alt": "Menino segura o choro",
         "art": "23-1"
       },
       {
-        "title": "Se ele voltasse agora, encontraria o mesmo colo?",
-        "subtitle": "Na próxima vez que uma criança buscar consolo, escute a primeira frase que vier à sua boca. Você diria o mesmo se ela fosse de outro gênero?",
+        "title": "O que o menino vai lembrar no próximo tombo?",
+        "subtitle": "Se o choro lhe custou o colo, ele aprendeu que pedir ajuda tem um preço. A próxima oportunidade de mudar a lição é bem pequena. Quem estiver por perto pode acolhê-lo enquanto o joelho ainda dói.",
         "alt": "Pai acolhe o filho",
         "art": "23-2"
       }
-    ]
+    ],
+    "themes": [
+      "Família",
+      "Gênero",
+      "Educação"
+    ],
+    "excerpt": "O feminismo é um movimento para acabar com o sexismo, a exploração sexista e a opressão.",
+    "excerptCredit": "Introdução · tradução do Flip Flop",
+    "bookUrl": "https://api.pageplace.de/preview/DT0400.9781317588375_A23892700/preview-9781317588375_A23892700.pdf#page=13",
+    "about": "bell hooks apresenta o feminismo por suas implicações na vida de mulheres, homens e crianças, inclusive nas práticas de cuidado dentro da família.",
+    "focus": "A cena do tombo foi criada para mostrar como um adulto pode transformar uma necessidade de consolo em teste de masculinidade.",
+    "coverFile": "23"
   },
   {
     "id": "michel-foucault-vigilancia",
@@ -855,7 +1108,7 @@ const selections = [
     "category": "Poder",
     "concept": "Vigilância",
     "title": "A câmera estava desligada. Mesmo assim, você se comportou.",
-    "caption": "Na análise do panóptico, a possibilidade de estar sendo observado já pode alterar a conduta. Imagine a luz vermelha de uma câmera apagada no seu escritório. Quanto tempo levaria para você voltar a agir como se estivesse sozinho?",
+    "caption": "A câmera sobre sua mesa tem uma lente escura. Você não consegue ver quem olha do outro lado. Endireita a postura mesmo assim. E se ninguém estivesse olhando há semanas?",
     "tags": [
       "#poder",
       "#vigilancia"
@@ -868,18 +1121,29 @@ const selections = [
         "art": "24"
       },
       {
-        "title": "A torre do panóptico funcionava como possibilidade.",
+        "title": "A dúvida sobre quem olha já muda quem pode ser visto.",
         "subtitle": "Na análise de Foucault, quem está numa cela pode ser visto e não sabe quando é observado. A incerteza pode levar a própria pessoa a vigiar seus gestos.",
         "alt": "Torre de vigilância",
         "art": "24-1"
       },
       {
-        "title": "Quanto tempo uma câmera desligada continua funcionando?",
-        "subtitle": "Talvez até o momento em que você perceba que está olhando para si com os olhos de alguém que nem está na sala.",
+        "title": "A câmera pode passar semanas desligada e ainda mudar um gesto.",
+        "subtitle": "Basta que a pessoa à mesa desconheça a hora em que alguém voltará a olhar. Para avaliar o efeito da vigilância, observe também o que deixou de ser feito por quem se julgava observado.",
         "alt": "Trabalhador olha para a câmera",
         "art": "24-2"
       }
-    ]
+    ],
+    "themes": [
+      "Sociologia",
+      "Tecnologia",
+      "Poder"
+    ],
+    "excerpt": "A visibilidade é uma armadilha.",
+    "excerptCredit": "Parte III, O panoptismo · tradução do Flip Flop",
+    "bookUrl": "https://bpb-us-e2.wpmucdn.com/sites.middlebury.edu/dist/0/2081/files/2013/02/Foucault_Panopticism_Excerpt.pdf#page=3",
+    "about": "Foucault acompanha formas de punição e disciplina e analisa como instituições distribuem corpos, horários e olhares para governar condutas.",
+    "focus": "A câmera sobre a mesa atualiza a assimetria do panóptico. Quem pode ser visto desconhece o momento da observação.",
+    "coverFile": "24"
   },
   {
     "id": "tim-krabbe-resistencia",
@@ -903,14 +1167,14 @@ const selections = [
       {
         "art": "r27",
         "alt": "Fotografia antiga de ciclista com garrafa presa ao quadro",
-        "title": "Aí o narrador vai procurar as fotografias.",
+        "title": "Para conferir a história, o narrador procura fotos de Anquetil.",
         "subtitle": "Nas fotos antigas de Anquetil escalando, lá está a garrafa. Presa ao quadro. A graça da passagem é que o narrador sabe disso e mesmo assim prefere a história que ouviu."
       },
       {
         "art": "r36",
         "alt": "Ciclista ergue a bicicleta com a garrafa no quadro",
-        "title": "O que exatamente aquele gesto tornaria mais leve?",
-        "subtitle": "Pense no instante antes de uma subida. Um gesto minúsculo pode fazer você se sentir pronto para o primeiro metro. A anedota de Krabbé conta algo sobre quem precisa subir, mesmo quando as fotografias contam outra coisa sobre a garrafa."
+        "title": "A garrafa muda de bolso. O ciclista continua tendo de levá-la morro acima.",
+        "subtitle": "As fotos enfraquecem a história sobre Anquetil. Ainda assim, o narrador quer guardá-la. Um gesto pode ajudar alguém a encarar a subida mesmo quando a explicação sobre o peso não se sustenta."
       }
     ],
     "background": "O romance apresenta a história como algo contado ao narrador e põe as fotografias em conflito com ela. Não atribuímos o hábito como fato a Anquetil.",
@@ -920,7 +1184,18 @@ const selections = [
         "url": "https://profilebooks.com/wp-content/uploads/wpallimport/files/PDFs/9781781257326_preview.pdf",
         "note": "A editora reproduz a passagem de The Rider na epígrafe desta amostra."
       }
-    ]
+    ],
+    "themes": [
+      "Esporte",
+      "Física",
+      "Literatura"
+    ],
+    "excerpt": "O vazio daquelas vidas me espanta.",
+    "excerptCredit": "Abertura, sobre os espectadores · tradução do Flip Flop",
+    "bookUrl": "https://www.bloomsbury.com/uk/rider-9781408881729/",
+    "about": "O romance acompanha uma corrida de ciclismo por dentro. O pensamento do narrador passa do esforço da subida às histórias que os ciclistas contam uns aos outros.",
+    "focus": "A anedota da garrafa e as fotografias permitem separar o valor de um ritual de uma alegação sobre o peso da bicicleta.",
+    "coverFile": "25"
   },
   {
     "id": "amartya-sen-liberdade-real",
@@ -949,12 +1224,23 @@ const selections = [
         "art": "26-1"
       },
       {
-        "title": "O ônibus seguiu. Ela ficou.",
-        "subtitle": "A tarifa era igual para todo mundo. O degrau também. Da próxima vez que alguém anunciar que uma porta está aberta a todos, lembre de quem ficou na calçada.",
+        "title": "O relatório contou uma passagem que ela jamais poderia usar.",
+        "subtitle": "Zerar a tarifa removeu a barreira do preço. Para saber se a passageira ganhou liberdade de ir ao trabalho, a prefeitura precisa acompanhar a viagem desde a calçada. O degrau ainda decide onde ela pode chegar.",
         "alt": "Cadeirante diante do ônibus",
         "art": "26-2"
       }
-    ]
+    ],
+    "themes": [
+      "Economia",
+      "Cidades",
+      "Acessibilidade"
+    ],
+    "excerpt": "um processo de expansão das liberdades reais de que as pessoas desfrutam.",
+    "excerptCredit": "Introdução · tradução do Flip Flop",
+    "bookUrl": "https://tijforum.org/wp-content/uploads/2017/12/08-Law-and-Development-1.pdf#page=14",
+    "about": "Sen propõe avaliar o desenvolvimento pelas oportunidades reais de viver e agir, além dos recursos e da renda disponíveis.",
+    "focus": "O ônibus e a cadeira de rodas são um exemplo imaginado de como uma mesma tarifa produz possibilidades de deslocamento diferentes.",
+    "coverFile": "26"
   },
   {
     "id": "rachel-carson-ecologia",
@@ -962,7 +1248,7 @@ const selections = [
     "book": "Primavera silenciosa",
     "category": "Ciência",
     "concept": "Ecologia",
-    "title": "Você costuma ouvir o primeiro pássaro da manhã?",
+    "title": "Certa manhã, a cidade de Rachel Carson acorda sem canto de pássaros.",
     "caption": "Na cidade que Rachel Carson inventou para abrir Primavera silenciosa, os moradores um dia acordam sem aquele som. A falta faz todo mundo prestar atenção em algo que, até ontem, parecia fazer parte da própria manhã.",
     "tags": [
       "#ciencia",
@@ -972,7 +1258,7 @@ const selections = [
       {
         "art": "r35",
         "alt": "Comedouro de pássaros vazio ao amanhecer",
-        "title": "Você costuma ouvir o primeiro pássaro da manhã?",
+        "title": "Certa manhã, a cidade de Rachel Carson acorda sem canto de pássaros.",
         "subtitle": "Na cidade que Rachel Carson inventou para abrir Primavera silenciosa, os moradores um dia acordam sem aquele som. A falta faz todo mundo prestar atenção em algo que, até ontem, parecia fazer parte da própria manhã."
       },
       {
@@ -982,8 +1268,8 @@ const selections = [
         "art": "27-1"
       },
       {
-        "title": "Os pássaros não precisaram estar na árvore no dia da pulverização.",
-        "subtitle": "O produto chegou a eles pelo alimento, meses depois. De manhã, quem olhasse só para os galhos poderia perguntar aonde os pássaros tinham ido. Para descobrir o que os atingira, seria preciso lembrar das folhas do outono passado.",
+        "title": "A primavera guardou uma pista nas folhas do outono.",
+        "subtitle": "As minhocas comeram as folhas contaminadas, e os tordos comeram as minhocas. Para avaliar quem paga o custo de uma pulverização, é preciso seguir o produto até a próxima estação e até o organismo seguinte.",
         "alt": "Ninho entre os galhos",
         "art": "27-2"
       }
@@ -995,16 +1281,27 @@ const selections = [
         "url": "https://www.damiantgordon.com/Courses/SDSaAI/Week6/Books/Silent-Spring-1962.pdf#page=86",
         "note": "Carson reúne relatos e investigações sobre o desaparecimento dos pássaros."
       }
-    ]
+    ],
+    "themes": [
+      "Ecologia",
+      "Ambiente",
+      "Ciência"
+    ],
+    "excerpt": "Era uma primavera sem vozes.",
+    "excerptCredit": "Uma fábula para amanhã · tradução do Flip Flop",
+    "bookUrl": "https://www.nationalhumanitiescenter.org/tserve/nattrans/ntwilderness/essays/carson.htm",
+    "about": "Carson segue pesticidas pela água, pelo solo e pela cadeia alimentar para investigar consequências que a pulverização deixa longe de onde ocorreu.",
+    "focus": "O livro abre com uma cidade fictícia. Mais adiante, relata a investigação real que ligou a pulverização dos olmos à morte de aves.",
+    "coverFile": "27"
   },
   {
     "id": "hannah-arendt-acao",
     "author": "Hannah Arendt",
     "book": "A condição humana",
-    "category": "Filosofia de vida",
+    "category": "Política",
     "concept": "Ação",
-    "title": "O panfleto pedia um dia. O boicote durou 381.",
-    "caption": "Em Montgomery, Alabama, em dezembro de 1955, Rosa Parks foi presa ao enfrentar a segregação nos ônibus. Jo Ann Robinson e outras mulheres fizeram circular um pedido concreto aos moradores negros. Na segunda-feira, deixem o ônibus passar.",
+    "title": "O panfleto pedia um dia sem ônibus. Montgomery ficou 381.",
+    "caption": "Depois da prisão de Rosa Parks, em dezembro de 1955, Jo Ann Robinson e outras mulheres distribuíram panfletos entre os moradores negros. Pediam que deixassem o ônibus passar na segunda-feira, dia 5.",
     "tags": [
       "#filosofia-de-vida",
       "#acao"
@@ -1013,26 +1310,26 @@ const selections = [
       {
         "art": "r22",
         "alt": "Mulheres reproduzem panfletos em Montgomery",
-        "title": "O panfleto pedia um dia. O boicote durou 381.",
-        "subtitle": "Em Montgomery, Alabama, em dezembro de 1955, Rosa Parks foi presa ao enfrentar a segregação nos ônibus. Jo Ann Robinson e outras mulheres fizeram circular um pedido concreto aos moradores negros. Na segunda-feira, deixem o ônibus passar."
+        "title": "O panfleto pedia um dia sem ônibus. Montgomery ficou 381.",
+        "subtitle": "Depois da prisão de Rosa Parks, em dezembro de 1955, Jo Ann Robinson e outras mulheres distribuíram panfletos entre os moradores negros. Pediam que deixassem o ônibus passar na segunda-feira, dia 5."
       },
       {
         "art": "r23",
         "alt": "Moradores caminham por uma rua de Montgomery",
-        "title": "Na segunda, a decisão passou de mão em mão.",
-        "subtitle": "Cada pessoa precisava encontrar outro jeito de chegar ao trabalho, à escola, às compras. Para quem caminhava, havia uma descoberta que nenhum panfleto podia garantir. Outras pessoas também estavam caminhando."
+        "title": "Na segunda de manhã, era preciso chegar ao trabalho do mesmo jeito.",
+        "subtitle": "Os ônibus circularam quase vazios enquanto moradores atravessavam a cidade a pé ou conseguiam caronas. Antes daquele dia, ninguém sabia quantos atenderiam ao chamado. Agora bastava olhar para a rua."
       },
       {
         "art": "r24",
         "alt": "Assembleia numa igreja no Alabama",
-        "title": "Chegou a noite do dia marcado. E a terça-feira?",
-        "subtitle": "Uma reunião levou adiante o que começara como uma convocação de um dia. Para sustentar o boicote, entraram em cena motoristas, organizadores de caronas e gente disposta a repetir a escolha na manhã seguinte."
+        "title": "À noite, os moradores reunidos na igreja decidiram continuar.",
+        "subtitle": "Manter a decisão exigia resolver o transporte de uma cidade todos os dias. A associação que coordenou o protesto organizou caronas, com motoristas e pontos de embarque para quem precisava trabalhar."
       },
       {
         "art": "r25",
         "alt": "Mulheres organizam caronas por telefone",
-        "title": "Ninguém podia imprimir o que aconteceria no dia 381.",
-        "subtitle": "Hannah Arendt ajuda a enxergar algo nesse episódio. Uma pessoa pode começar uma ação. O que ela se torna depende de quem responde, assume uma parte e acrescenta algo que a primeira pessoa jamais poderia fazer sozinha."
+        "title": "Quando os ônibus foram integrados, já tinham se passado 381 dias.",
+        "subtitle": "A decisão judicial derrubou a segregação nos ônibus. Enquanto ela não vinha, uma rede de caronas e caminhadas tornava possível continuar. O panfleto convocou a cidade para uma segunda-feira. A organização coletiva lhe deu uma terça e todas as seguintes."
       }
     ],
     "background": "Montgomery é uma aproximação editorial com A condição humana. A cronologia e o trabalho das organizadoras vêm do acervo do King Institute.",
@@ -1047,7 +1344,18 @@ const selections = [
         "url": "https://kinginstitute.stanford.edu/montgomery-bus-boycott",
         "note": "História da organização coletiva que sustentou o movimento."
       }
-    ]
+    ],
+    "themes": [
+      "Política",
+      "História",
+      "Direitos civis"
+    ],
+    "excerpt": "o poder surge entre as pessoas quando agem juntas.",
+    "excerptCredit": "Capítulo V, seção 28 · tradução do Flip Flop",
+    "bookUrl": "https://wisc.pb.unizin.org/app/uploads/sites/26/2017/05/Arendt.Power_.pdf#page=2",
+    "about": "Arendt distingue labor, trabalho e ação e pergunta como nasce o poder quando pessoas diferentes agem e falam em comum.",
+    "focus": "O boicote de Montgomery é o nosso exemplo histórico. O arquivo do King Institute documenta o episódio. A interpretação do poder vem de Arendt.",
+    "coverFile": "28"
   },
   {
     "id": "caroline-criado-perez-dados",
@@ -1069,16 +1377,16 @@ const selections = [
         "art": "29-1"
       },
       {
-        "title": "E quando chegou a vez de testar um corpo feminino?",
-        "subtitle": "Caroline Criado Perez descreve um atalho que parece razoável até você pensar nele. Usou-se um modelo masculino em escala menor. Diminuir todas as medidas na mesma proporção preserva as proporções do corpo original.",
+        "title": "Em certos testes, fizeram um manequim masculino menor.",
+        "subtitle": "No livro de 2019, Caroline Criado Perez descreve essa solução e pergunta o que ela deixa de medir. Encolher um corpo preserva suas proporções. Uma motorista mais baixa também pode ter outra distribuição de massa e outra geometria corporal.",
         "alt": "Equipe compara manequins",
         "art": "29-2"
       },
       {
         "art": "r33",
         "alt": "Motorista afivela o cinto ao volante",
-        "title": "Agora sente uma mulher de verdade nesse banco.",
-        "subtitle": "Ela ajusta a distância até os pedais e passa o cinto pelo próprio ombro. Quando lê que o carro foi testado, deveria poder fazer uma pergunta simples. Quem estava sentado aqui no meu lugar?"
+        "title": "A escala muda a altura. O corpo muda também as proporções.",
+        "subtitle": "Um manequim menor pode reproduzir a altura de outra motorista e continuar representando mal como seu corpo reage ao impacto. Para interpretar um teste de segurança, procure o corpo que o protocolo escolheu representar."
       }
     ],
     "background": "O exemplo vem de Mulheres invisíveis e dos comentários da autora sobre os manequins usados em testes de colisão. O texto trata da prática histórica descrita, que varia conforme o protocolo e a época.",
@@ -1088,7 +1396,18 @@ const selections = [
         "url": "https://www.linkedin.com/posts/ccriadoperez_as-readers-of-invisible-women-will-remember-activity-7201178271428857857-dP_7",
         "note": "A autora retoma o exemplo e explica os limites de reduzir um manequim masculino."
       }
-    ]
+    ],
+    "themes": [
+      "Engenharia",
+      "Design",
+      "Gênero"
+    ],
+    "excerpt": "Mas as mulheres não são homens em escala reduzida.",
+    "excerptCredit": "Trecho da obra publicado no Guardian, 2019 · tradução do Flip Flop",
+    "bookUrl": "https://www.theguardian.com/lifeandstyle/2019/feb/23/truth-world-built-for-men-car-crashes",
+    "about": "Criado Perez reúne situações em que lacunas nos dados sobre mulheres passam despercebidas e reaparecem em produtos, serviços e políticas públicas.",
+    "focus": "O post trata dos manequins e protocolos discutidos pela autora em 2019. Os testes e as exigências variam conforme o país e a época.",
+    "coverFile": "29"
   },
   {
     "id": "albert-o-hirschman-organizacoes",
@@ -1097,7 +1416,7 @@ const selections = [
     "category": "Poder",
     "concept": "Organizações",
     "title": "A reunião ficou mais tranquila depois que os críticos saíram.",
-    "caption": "Para Hirschman, diante da deterioração de uma organização, as pessoas podem sair ou tentar mudá-la por dentro. Quando os mais insatisfeitos vão embora, o silêncio pode parecer aprovação. Antes de celebrar o novo clima da equipe, quem você procuraria para uma última conversa?",
+    "caption": "Durante meses, três pessoas apontaram o mesmo problema nas reuniões. Hoje ninguém reclamou. O gerente olha em volta, satisfeito. Vale olhar de novo para as cadeiras vazias.",
     "tags": [
       "#poder",
       "#organizacoes"
@@ -1110,18 +1429,29 @@ const selections = [
         "art": "30"
       },
       {
-        "title": "Havia duas maneiras de reagir.",
+        "title": "As queixas pararam quando as pessoas que as faziam foram embora.",
         "subtitle": "Em Saída, voz e lealdade, Hirschman distingue tentar mudar uma organização por dentro e ir embora. Quem reclamava ainda gastava alguma energia para que aquilo desse certo. Quem saiu levou consigo o alerta.",
         "alt": "Colegas conversam sobre um problema",
         "art": "30-1"
       },
       {
-        "title": "O silêncio chegou. O que ele veio contar?",
-        "subtitle": "Antes de celebrar a melhora no clima, com quem você precisaria conversar? Talvez justamente com quem já não está na sala para responder.",
+        "title": "O gerente perdeu os críticos e confundiu o silêncio com melhora.",
+        "subtitle": "Quem reclama ainda oferece à organização uma chance de corrigir o problema. Antes de tomar uma sala tranquila como sinal de aprovação, descubra por que as cadeiras ficaram vazias.",
         "alt": "Pessoa sai do escritório com seus pertences",
         "art": "30-2"
       }
-    ]
+    ],
+    "themes": [
+      "Economia",
+      "Trabalho",
+      "Política"
+    ],
+    "excerpt": "qualquer tentativa de mudar uma situação indesejável em vez de fugir dela.",
+    "excerptCredit": "Capítulo 3, definição de voz · tradução do Flip Flop",
+    "bookUrl": "https://ebooks.umu.ac.ug/librarian/books-file/Exit%2C%20Voice%2C%20and%20Loyalty_%20Respo%20-%20Albert%20O.%20Hirschman.pdf#page=43",
+    "about": "Hirschman examina como clientes e cidadãos respondem à deterioração de organizações e como a lealdade afeta a decisão de reclamar ou partir.",
+    "focus": "Na reunião imaginada, a queda no número de queixas esconde as saídas de quem antes fazia o problema aparecer.",
+    "coverFile": "30"
   }
 ];
 
@@ -1133,7 +1463,17 @@ export const bookPosts = selections.map(entry => ({
   turnLabel: 'o livro',
   reverseKicker: entry.author,
   reverseTitle: entry.book,
-  reverseCopy: entry.background || 'Ideia explorada neste post: ' + entry.concept.toLocaleLowerCase('pt-BR') + '. O texto é uma leitura editorial da obra.',
-  readings: [...(entry.sources || []), {title: 'Localizar uma edição', url: 'https://openlibrary.org/search?q=' + encodeURIComponent(entry.book + ' ' + entry.author), note: entry.book + ' · ' + entry.author}],
+  reverseCopy: entry.focus,
+  sourceInfo: {
+    work: entry.book,
+    author: entry.author,
+    url: entry.bookUrl,
+    cover: new URL(`../../assets/covers/${entry.coverFile}.jpg`, import.meta.url).href,
+    excerpt: entry.excerpt,
+    excerptCredit: entry.excerptCredit,
+    about: entry.about,
+    focus: entry.focus
+  },
+  readings: entry.sources || [],
   slides: entry.pages.map(({art, ...page}) => ({...page, label: entry.author, image: new URL(`../../assets/books/${art}.webp`, import.meta.url).href}))
 }));
