@@ -423,8 +423,15 @@ html:has(.home-feed) {scroll-snap-type:none;scroll-padding-top:0}
 .home-feed .app-shell {scroll-snap-type:y mandatory;scroll-padding-top:calc(78px + env(safe-area-inset-top))}
 .mobile-nav {position:absolute;inset-inline:0;top:auto;margin-inline:auto;transform:none}
 
-.feed .share-only {justify-content:center}
-.feed .vote-circles {left:-18px;right:-18px;bottom:-5px}
+.feed .deck:has(.vote-circles) {padding-bottom:36px}
+.feed .vote-circles {
+  left:0;right:0;bottom:0;transform:translateY(50%);justify-content:center;gap:clamp(12px,4vw,24px)
+}
+.feed .vote-circles [data-share] {
+  width:46px;height:46px;min-width:46px;padding:6px;border-radius:50%;background:#fffaf7;
+  color:#2e5068;box-shadow:0 2px 8px #0003
+}
+.feed .vote-circles .share-plane {width:34px;height:26px}
 .feed .card-social button[data-vote] {
   box-sizing:border-box;flex:none;width:54px;min-width:54px;height:54px;border-radius:50%;
   flex-direction:column;justify-content:center;padding:0;gap:2px;

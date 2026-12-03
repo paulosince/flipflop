@@ -37,7 +37,6 @@ export function renderPost(post, state) {
         ${slide.image ? '' : '<div class="visual-grain"></div><div class="orb-ring"></div><div class="orb-ring ring-two"></div><div class="visual-orb"></div>'}
         ${progress(i)}<div class="visual-caption" data-slide-caption><div class="topic-chips" aria-label="Temas">${themes}</div>${escapeHtml(slide.title)}<small>${escapeHtml(slide.subtitle)}</small></div>
         <button class="card-sound" data-play="${post.id}" aria-label="Tocar ${escapeHtml(post.trackName)}" aria-pressed="false"><span aria-hidden="true">♫</span> <span class="sound-state">Ouvir</span></button>
-        <div class="card-social share-only"><button data-share="${post.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg></button></div>
         <span class="visual-count" data-slide-count>${i + 1} / ${post.slides.length}</span>
         <button class="flip-trigger" data-flip="${post.id}" aria-label="Flip: ver o outro lado do card">↻<span>${escapeHtml(post.turnLabel || 'flip')}</span></button>
       </div>
@@ -50,7 +49,9 @@ export function renderPost(post, state) {
   const carousel = post.slides.length > 1;
   const stack = `<div class="deck-stack">${post.slides.map(visual).join('')}</div>`;
   const harbor = post.sound === 'harbor' ? '<button class="harbor-sound" data-harbor-sound aria-label="Som do cais" aria-pressed="false">♫ Som do cais</button>' : '';
-  const frame = `<div class="card-frame">${stack}${harbor}<div class="card-social vote-circles">${voteButton(-1,'Flop')}${voteButton(1,'Flip')}</div></div>`;
+  const airplane = `<svg class="share-plane" viewBox="0 0 48 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 6-2 4 1v7l-6 2-4-1zm0 0 4 1 6-2m-6 2v7m6-5 19 1m-20 1 20 3M20 8l17-5 8 3-18 6zm1 8 16-5 8 3-18 6zm-1-8 1 8m6-4v8m10-17v8m8-5v8m-14-3 1 6m-2 4 3 5 5-7m2-6 1 8"/><circle cx="33" cy="26" r="2.4"/></g></svg>`;
+  const share = `<button data-share="${post.id}" aria-label="Compartilhar" title="Compartilhar">${airplane}</button>`;
+  const frame = `<div class="card-frame">${stack}${harbor}<div class="card-social vote-circles">${voteButton(-1,'Flop')}${share}${voteButton(1,'Flip')}</div></div>`;
   if (post.format === 'noticia' && !carousel) {
     return `<article class="post-card news-post" data-id="${post.id}" data-kind="${post.kind}" data-topics="${escapeHtml(post.tags.join(' '))}"><section class="deck">${frame}</section></article>`;
   }
