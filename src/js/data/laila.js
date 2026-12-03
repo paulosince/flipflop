@@ -1,3 +1,5 @@
+import reconstructions from './laila-reconstructions.json';
+
 const source='https://zantimes.com/2026/11/25/lailas-story-a-kidney-sold-and-a-life-plundered/';
 const heights=[1611,1602,1595,1607,1603,1609,1593,1606,1613,1607,1604,1630,1596,1610,1603,1604,1613,1609];
 const pages=heights.map((height,index)=>({
@@ -43,6 +45,12 @@ const articles=transcription.map((paragraphs,i)=>{
   const region=regions[i+1];
   if(!region)return {paragraphs};
   const [x,y,w,h,alt]=region;
+  const restored=reconstructions[i+1];
+  if(restored){
+    const {width,height}=restored;
+    const image=`${import.meta.env.BASE_URL}editorial/laila/reconstrucoes/${String(i+1).padStart(2,'0')}.webp`;
+    return {paragraphs,photo:{image,alt,width,height,x:0,y:0,w:width,h:height,reconstructed:true}};
+  }
   return {paragraphs,photo:{...pages[i],alt,x,y,w,h}};
 });
 
@@ -51,12 +59,16 @@ export const laila={
   themes:['Direitos das mulheres','Afeganistão'],category:'Direitos das mulheres',
   published:'2026-12-03',turnLabel:'a fonte',
   sourceInfo:{
-    work:'Laila’s story: A kidney sold and a life plundered',author:'Zan Times',url:source,cover:pages[0].image,
-    about:'',focus:'',credit:'',
+    work:'Laila’s story: A kidney sold and a life plundered',author:'Zan Times',url:source,cover:articles[0].photo.image,
+    about:'',focus:'',credit:Object.keys(reconstructions).length
+      ? 'Imagens ilustrativas reconstituídas com IA a partir das artes fornecidas. O preenchimento das áreas antes cobertas por texto não é um registro documental.' : '',
   },
   slides:articles.map(({paragraphs,photo},i)=>({
     title:paragraphs[0],subtitle:paragraphs.slice(1).join('\n\n'),
-    ...(photo?{image:photo.image,alt:photo.alt,crop:i===0?{...photo,x:15,y:105,w:1050,h:637}:photo}:{editorialPaper:true}),
+    ...(photo
+      ? {image:photo.image,alt:photo.alt,
+         ...(photo.reconstructed?{reconstructed:true,alt:'Reconstituição ilustrativa. '+photo.alt}:{crop:i===0?{...photo,x:15,y:105,w:1050,h:637}:photo})}
+      : {editorialPaper:true}),
   })),
   magazine:{title:'A história de Laila',transcribedPages:articles},
 };

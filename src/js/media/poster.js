@@ -37,6 +37,7 @@ export async function makePoster(post, index) {
     for(const row of rows){ctx.fillText(row,70,y);y+=height;}
   }
   draw(title,'bold 54px sans-serif',63);y+=18;draw(body,'40px sans-serif',54);
+  if(slide.reconstructed)draw(['Imagem reconstituída com IA'],'500 20px sans-serif',28);
   draw(['flip flop  ·  '+(index+1)+' / '+post.slides.length],'bold 28px sans-serif',36);
   const blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if (!blob) throw new Error('Imagem indisponível');

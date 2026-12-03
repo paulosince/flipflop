@@ -1,7 +1,12 @@
 const esc = (value = '') => String(value).replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const figure = (src,alt,lazy=false) => `<figure class="magazine-cover${lazy?' magazine-interlude':''}"><img src="${esc(src)}" alt="${esc(alt)}"${lazy?' loading="lazy"':''}><figcaption>Imagem ilustrativa do carrossel.</figcaption></figure>`;
 
-function transcribedPhoto({image,alt,width,height,x,y,w,h},lazy){
+function transcribedPhoto({image,alt,width,height,x,y,w,h,reconstructed},lazy){
+  if(reconstructed)return `<figure class="magazine-reconstructed-photo">
+    <img src="${esc(image)}" alt="${esc(alt)}" width="${width}" height="${height}" decoding="async"${lazy?' loading="lazy"':''}>
+    <figcaption>Imagem ilustrativa reconstituída com IA; não é registro documental.</figcaption>
+  </figure>`;
+
   const imageWidth=100*width/w;
   const left=-100*x/w;
   const top=-100*y/h;
