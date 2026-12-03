@@ -19,9 +19,39 @@ export function trackReading(feed, posts) {
   let reader = 'device', active = null, start = 0, credited = false;
   let lastInput = performance.now(), pending = 0, focused = document.hasFocus();
 
+  const pauseKey = owner => 'flipflop-reading-paused:' + owner;
+  const isPaused = owner => localStorage.getItem(pauseKey(owner)) === '1';
+
+  async function setPaused(paused) {
+    const owner = reader;
+    active = null;
+    credited = false;
+    if (!paused) {
+      localStorage.removeItem(pauseKey(owner));
+      activity();
+      return;
+    }
+    localStorage.setItem(pauseKey(owner), '1');
+    const db = await database;
+    if (!db) throw new Error('Histórico indisponível');
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction('history', 'readwrite');
+      const cursor = tx.objectStore('history').index('reader').openCursor(owner);
+      cursor.onsuccess = () => {
+        const row = cursor.result;
+        if (row) { row.delete(); row.continue(); }
+      };
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error);
+    });
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === pauseKey(reader)) { active = null; sample(); }
+  });
+
   async function save(owner, id, ms, first) {
     const db = await database;
-    if (!db) return;
+    if (!db || isPaused(owner)) return;
     const store = db.transaction('history', 'readwrite').objectStore('history');
     const request = store.get([owner, id]);
     request.onsuccess = () => {
@@ -40,7 +70,7 @@ export function trackReading(feed, posts) {
     }
   }
   function visiblePost() {
-    if (!focused || document.hidden || (modal && !modal.hidden)) return null;
+    if (isPaused(reader) || !focused || document.hidden || (modal && !modal.hidden)) return null;
     const y = innerHeight / 2;
     for (const article of feed.children) {
       const rect = article.getBoundingClientRect();
@@ -77,6 +107,8 @@ export function trackReading(feed, posts) {
   setInterval(() => { sample(); flush(performance.now()); }, 5000);
   sample();
   return {
+    setPaused,
+    isPaused: () => isPaused(reader),
     setReader(id) {
       const next = id ? 'account:' + id : 'device';
       if (next === reader) return;
@@ -86,6 +118,7 @@ export function trackReading(feed, posts) {
       sample();
     },
     async interests() {
+      if (isPaused(reader)) return [];
       flush(performance.now());
       const db = await database;
       if (!db) return [];

@@ -6,6 +6,8 @@ import { initAuth, subscribeAuth, signInWithGoogle, signOut } from './auth.js';
 import { renderPost } from './components/post.js';
 
 const feed = document.querySelector('#feed');
+const topicScores = new Map();
+let profileRequest = 0;
 const reading = trackReading(feed, posts);
 const stories = document.querySelector('#stories');
 const toast = document.querySelector('#toast');
@@ -108,8 +110,7 @@ function applyView(state, animate = false) {
   renderFeed(state, animate);
 }
 
-const topicScores = new Map();
-let profileRequest = 0;
+
 async function refreshInterests() {
   const generation = ++profileRequest;
   const interests = await reading.interests().catch(() => []);
@@ -244,6 +245,7 @@ audio.addEventListener('ended', syncPlayer);
 
 function updateAuthUI(user) {
   reading.setReader(user?.id || user?.uid || user?.sub);
+  syncReadingPreference();
   currentUser = user;
   refreshInterests();
   document.querySelectorAll('[data-auth-button]').forEach((button) => {
@@ -260,8 +262,33 @@ function updateAuthUI(user) {
   document.querySelector('#auth-status-copy').textContent = user?.email || 'Sua estante e suas notas ficam na sua conta.';
 }
 
+const preferenceButton = document.querySelector('#reading-preference');
+function syncReadingPreference() {
+  preferenceButton.textContent = reading.isPaused() ? 'Retomar a contagem de leitura' : 'Pausar e zerar meu tempo de leitura';
+}
+async function setReadingPreference(paused) {
+  try {
+    await reading.setPaused(paused);
+    showToast(paused ? 'Tempo de leitura zerado. Contagem pausada.' : 'Contagem de leitura retomada.');
+    return true;
+  } catch {
+    showToast('O histórico não pôde ser atualizado. Tente novamente.');
+    return false;
+  } finally {
+    syncReadingPreference();
+    refreshInterests();
+  }
+}
+preferenceButton.addEventListener('click', () => setReadingPreference(!reading.isPaused()));
 subscribeAuth(updateAuthUI);
-initAuth().then(({ user }) => updateAuthUI(user));
+const pauseRequested = location.hash === '#pausar-leitura';
+const resetGuest = pauseRequested ? setReadingPreference(true) : Promise.resolve(true);
+initAuth().then(async ({user}) => {
+  updateAuthUI(user);
+  if (!pauseRequested) return;
+  const accountDone = !user || await setReadingPreference(true);
+  if (await resetGuest && accountDone) history.replaceState(null, '', location.pathname + location.search);
+});
 
 
 const ambient = document.createElement('div');

@@ -8,7 +8,7 @@ export const categories = [
 ];
 
 export const posts = [
-  bookPosts[0],
+  ...bookPosts.slice().reverse(),
   {
     "id": "hangar-vazio",
     "visual": "wald",
@@ -234,6 +234,5 @@ export const posts = [
         "image": new URL("../../assets/cobra.webp", import.meta.url).href
       }
     ]
-  } ,
-  ...bookPosts.slice(1)
+  }
 ];

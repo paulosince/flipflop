@@ -27,7 +27,6 @@ export function renderPost(post, state) {
     </div>
   </div>`;
   const carousel = post.slides.length > 1;
-  if (post.book) return `<article class="post-card book-post" data-id="${post.id}" data-topics="${escapeHtml(post.tags.join(' '))}"><section class="deck"><div class="deck-stack">${visual(post.slides[0], 0)}</div></section></article>`;
   const cover = carousel ? `<section class="deck" data-deck="${post.id}" aria-label="Carrossel">
     ${post.sound === "harbor" ? `<button class="harbor-sound" data-harbor-sound aria-label="Som do cais" aria-pressed="false">♫ Som do cais</button>` : ""}
     <div class="deck-stack">
