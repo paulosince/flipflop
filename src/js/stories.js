@@ -5,7 +5,7 @@ import {createCube} from './interactions/cube.js';
 import {emitReaction} from './interactions/reaction-particles.js';
 import { playReactionSound } from './reaction-sound.js';
 
-export function initStories({feed, slides, voteCount, vote, onPage, notify, onTransition}) {
+export function initStories({feed, slides, voteCount, vote, onPage, notify, onTransition, reader}) {
   let drag,last=performance.now();
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const arrival=createArrival({reduced});
@@ -55,8 +55,8 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
   feed.addEventListener('pointerdown',event=>{
     const stack=event.target.closest('.deck-stack'),deck=stack?.closest('[data-deck]');
     if(arrival.frame?.contains(event.target))stopArrival();
-    if(!deck||stack.classList.contains('paging')||!event.isPrimary||event.button||drag||
-       event.target.closest('button,a,.flip-back,input,textarea'))return;
+    if(!stack||stack.classList.contains('paging')||!event.isPrimary||event.button||drag||
+       event.target.closest('button,a,.flip-back,input,textarea,.visual-caption.is-expanded'))return;
     stopArrival();
     drag={stack,deck,id:event.pointerId,x:event.clientX,y:event.clientY,time:performance.now(),lastX:event.clientX,lastTime:performance.now(),velocity:0};
     stack.setPointerCapture(event.pointerId);
@@ -65,7 +65,7 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
     if(drag?.id!==event.pointerId)return;
     const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
     if(!drag.axis&&Math.max(Math.abs(dx),Math.abs(dy))>9)drag.axis=Math.abs(dx)>1.35*Math.abs(dy)?'x':'y';
-    if(drag.axis!=='x')return;
+    if(drag.axis!=='x'||!drag.deck)return;
     const now=performance.now();
     drag.velocity=(event.clientX-drag.lastX)/Math.max(1,now-drag.lastTime);
     drag.lastX=event.clientX;drag.lastTime=now;
@@ -86,6 +86,8 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
       settle(cube,commit);return;
     }
     if(event.type!=='pointerup'||axis||Math.hypot(dx,dy)>9||performance.now()-time>400)return;
+    if(!reader.isOpen()){reader.open(stack.closest('.post-card'));return;}
+    if(!deck)return;
     const fraction=(x-stack.getBoundingClientRect().left)/stack.offsetWidth;
     if(fraction<.4||fraction>.6)turn(deck,(slides.get(deck.dataset.deck)||0)+(fraction<.4?-1:1));
   }
@@ -103,13 +105,13 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
     if(article?.dataset.id!==focusedPost){
       stopArrival();
       focusedPost=article?.dataset.id;
-      arrive(article);
+      if(!reader.isOpen())arrive(article);
     }
     const deck = article?.querySelector('[data-deck]');
     if (!deck) return;
     const index = slides.get(deck.dataset.deck)||0;
     const stack = deck.querySelector('.deck-stack'), card = stack.children[index];
-    if (!card||stack.classList.contains('paging')||card.classList.contains('show-back')||card.dataset.turning)return;
+    if (!card||stack.classList.contains('paging')||card.classList.contains('show-back')||card.dataset.turning||card.querySelector('.visual-caption.is-expanded'))return;
     playback.tick(deck,index,card,stack.children.length,delta);
   }
   setInterval(tick,100);

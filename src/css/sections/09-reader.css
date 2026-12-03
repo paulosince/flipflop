@@ -1,0 +1,78 @@
+/* Caption disclosure is shared by the compact and immersive presentations. */
+.feed .flip-front [data-slide-caption] {display:flex;flex-direction:column}
+.feed .flip-front [data-slide-caption] :is(.slide-title,.topic-chips,.caption-more) {flex:none}
+.feed .flip-front [data-slide-caption] .slide-subtitle {
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;
+  overflow:hidden;min-height:0;white-space:pre-line;flex:0 1 auto;
+}
+.feed .flip-front [data-slide-caption].is-expanded .slide-subtitle {
+  display:block;-webkit-line-clamp:unset;overflow-y:auto;
+  overscroll-behavior:contain;touch-action:pan-y;
+}
+.feed .flip-front [data-slide-caption] .slide-more-text[hidden],
+.feed .flip-front [data-slide-caption] .caption-more[hidden] {display:none}
+.feed .flip-front [data-slide-caption] .caption-more {
+  align-self:flex-start;display:block;min-height:26px;margin:2px 0 0;padding:2px 8px 2px 0;
+  background:none;color:inherit;font:650 13px/1.2 system-ui;letter-spacing:0;text-shadow:0 1px 4px #0007;
+}
+.feed .flip-front [data-slide-caption].is-expanded {max-height:72%}
+.reader-close[hidden] {display:none}
+.reader-close {
+  position:fixed;top:calc(env(safe-area-inset-top) + 6px);left:max(12px,env(safe-area-inset-left));
+  z-index:12;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;
+  background:#17182070;color:white;touch-action:manipulation;
+}
+.reader-close svg {width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Full screen inside the PWA viewport, not the browser's native fullscreen API. */
+body.immersive-feed :is(.topbar,.mobile-nav) {display:none}
+body.immersive-feed .app-shell {
+  padding:0;max-width:none;width:100%;height:100dvh;scroll-padding-top:0;
+  scroll-snap-type:y mandatory;overscroll-behavior-y:contain;overflow-x:hidden;
+}
+body.immersive-feed .main-content,
+body.immersive-feed .feed-section,
+body.immersive-feed .feed,
+body.immersive-feed .feed:has(> .post-card:last-child) {
+  width:100%;max-width:none;margin:0;padding:0;
+}
+body.immersive-feed .feed > .post-card,
+body.immersive-feed .feed > .post-card:has(> .deck),
+body.immersive-feed .feed > .post-card:first-child:has(> .deck) {
+  height:100dvh;min-height:0;margin:0;scroll-margin-top:0;
+  scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;
+}
+body.immersive-feed .feed .post-card > .deck,
+body.immersive-feed .feed .post-card:not(:first-child) > .deck {
+  margin:0;padding:0;height:100%;overflow:visible;
+}
+body.immersive-feed .feed .card-frame {width:100%;max-width:none;height:100%;margin:0}
+body.immersive-feed .feed .deck-stack {width:100%;height:100%;margin:0}
+body.immersive-feed .feed .deck-stack > .post-visual {
+  height:100%;min-height:0;border-radius:0;box-shadow:none;
+}
+body.immersive-feed .feed .deck-stack.paging > .post-visual > .flip-inner {clip-path:none;border-radius:0}
+body.immersive-feed .feed .story-controls {top:calc(env(safe-area-inset-top) + 54px)}
+body.immersive-feed .feed .flip-front :is(.card-sound,.flip-trigger),
+body.immersive-feed .feed .deck .flip-front :is(.card-sound,.flip-trigger) {
+  top:calc(env(safe-area-inset-top) + 92px);bottom:auto;z-index:4;
+}
+body.immersive-feed .feed .harbor-sound {top:calc(env(safe-area-inset-top) + 133px)}
+body.immersive-feed .feed .flip-front [data-slide-caption] {
+  padding-bottom:calc(20px + env(safe-area-inset-bottom));max-height:65%;
+}
+body.immersive-feed .feed .flip-front [data-slide-caption].is-expanded {max-height:72%}
+body.immersive-feed .feed .flip-front .reaction-strip.card-social {bottom:calc(18px + env(safe-area-inset-bottom))}
+body.immersive-feed .feed .post-visual.show-back .flip-back {
+  padding-top:calc(115px + env(safe-area-inset-top));
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+}
+body.immersive-feed .feed .post-visual .flip-back .flip-return,
+body.immersive-feed .feed .deck .post-visual .flip-back .flip-return {
+  top:calc(env(safe-area-inset-top) + 62px);
+}
+body.immersive-feed .feed .post-card > :is(.post-header,.post-bottom) {display:none}
+body.immersive-feed .feed .post-card > .note-sheet {display:none}
+body.immersive-feed .feed .post-card.note-open > .note-sheet {
+  display:block;position:absolute;z-index:6;inset:auto 0 0;padding-bottom:env(safe-area-inset-bottom);
+}

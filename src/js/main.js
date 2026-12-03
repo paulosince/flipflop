@@ -17,6 +17,8 @@ import {initAmbient} from './feed/ambient.js';
 import {createAccountUI} from './auth/account-ui.js';
 import {createPostActions} from './posts/actions.js';
 import {initPwa} from './core/pwa.js';
+import {createReader} from './feed/reader.js';
+import {initCaptions} from './posts/caption.js';
 
 const feed=document.querySelector('#feed'),scroller=document.querySelector('.app-shell');
 const reading=trackReading(feed,posts);
@@ -65,8 +67,10 @@ document.addEventListener('click',async event=>{
 });
 
 const ambient=initAmbient({feed,scroller,onFocus:player.pauseUnless});
-initStories({feed,slides,voteCount:votes.voteCount,notify:showToast,vote:votes.addReaction,onTransition:ambient.transition,onPage(deck,index){
-  slides.set(deck.dataset.deck,index);arrangeDeck(deck,index);ambient.schedule();
+const captions=initCaptions(feed);
+const reader=createReader({feed,scroller,onLayout(){captions.schedule();ambient.schedule();}});
+initStories({feed,slides,reader,voteCount:votes.voteCount,notify:showToast,vote:votes.addReaction,onTransition:ambient.transition,onPage(deck,index){
+  slides.set(deck.dataset.deck,index);arrangeDeck(deck,index);captions.schedule();ambient.schedule();
 }});
 initPwa({scroller,showToast});
 initHarbor(feed,showToast);

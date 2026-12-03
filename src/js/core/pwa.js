@@ -12,7 +12,7 @@ export function initPwa({scroller,showToast}) {
   }
   document.addEventListener('touchstart', event => {
     resetPull();
-    if (refreshing || event.touches.length !== 1 || scroller.scrollTop > 0 ||
+    if (document.body.classList.contains('immersive-feed') || refreshing || event.touches.length !== 1 || scroller.scrollTop > 0 ||
         event.target.closest('button,a,input,textarea,[role="dialog"],.flip-back')) return;
     const touch = event.touches[0];
     pull = {x:touch.clientX, y:touch.clientY, distance:0};
