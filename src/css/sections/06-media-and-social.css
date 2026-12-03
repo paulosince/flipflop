@@ -1,40 +1,9 @@
-/* Each photograph fills the space left by its own caption and controls. */
-.feed .deck[data-deck] .flip-front:has(.scene-image) {
-  grid-template-rows:minmax(0,1fr) auto 54px;
-  grid-template-columns:minmax(0,1fr);
-}
-.feed .deck[data-deck] .flip-front .scene-image {
-  position:static;grid-area:1/1;display:block;min-width:0;min-height:0;
-  object-fit:cover;object-position:center;
-}
-.feed .deck[data-deck] .flip-front:has(.scene-image) .visual-caption {
-  grid-area:2/1;position:static;align-self:stretch;margin:0;
-}
-
-/* Foto e legenda compartilham o fundo do card. */
+/* Ambient backdrop, media controls and social surfaces. */
 html {background:#f4ebe2}
 .ambient {opacity:.9;filter:blur(max(90px,13vmax))}
 .topbar,.home-feed .topbar {background:#fff8efa8;color:#292737}
 .home-feed .header-account,.home-feed .topbar-brand {color:#292737}
 .home-feed .header-account {border-color:#514b55}
-.feed .deck .flip-front:has(.scene-image) {
-  isolation:isolate;
-  display:grid;grid-template: minmax(0,1fr) auto 52px / minmax(0,1fr);background:var(--card-paper);
-}
-.feed .deck .post-visual.show-back .flip-front {display:none}
-.feed .deck .flip-front:has(.scene-image) .scene-image {
-  position:static;grid-area:1/1;display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center;
-}
-.feed .deck .flip-front:has(.scene-image) .visual-caption {
-  position:static;grid-area:2/1;align-self:stretch;width:100%;margin:0;padding:12px 6% 3px;
-  font:750 clamp(20px,5.6vw,30px)/1.08 system-ui,sans-serif;letter-spacing:-.035em;text-align:left;
-  max-height:min(55svh,360px);overflow-y:auto;text-wrap:pretty;backdrop-filter:none;-webkit-backdrop-filter:none;
-}
-.feed .deck .flip-front:has(.scene-image) :is(.visual-caption,.visual-caption small) {color:var(--card-ink);text-shadow:none}
-.feed .deck .flip-front:has(.scene-image) .visual-caption small {
-  font:450 clamp(16px,3.8vw,18px)/1.38 system-ui,sans-serif;margin-top:8px;letter-spacing:0
-}
-
 .topic-chips {display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}
 .topic-chips span {display:inline-block;border-radius:999px;padding:3px 8px;font:650 12px/1.2 system-ui,sans-serif;letter-spacing:0;color:hsl(var(--tag-hue) 46% 20%);background:hsl(var(--tag-hue) 68% 86%)}
 .card-sound,.feed .deck .flip-front .flip-trigger {
@@ -57,22 +26,6 @@ html {background:#f4ebe2}
 .feed .deck .flip-back-copy .source-credit {font-size:14px;color:#505557}
 .feed .deck .flip-back-copy a {color:#255361}
 
-/* An enlarged, extremely blurred copy tints the off-white paper; no dark veil. */
-.feed .flip-front:has(.scene-image) {
-  --card-paper:#faf9f6;--card-ink:#292730;--card-muted:#59555d;
-  isolation:isolate;background:var(--card-paper);
-}
-.scene-bleed {
-  position:absolute;inset:-30%;width:160%;height:160%;object-fit:cover;
-  filter:blur(clamp(68px,20vw,110px)) saturate(.82);
-  opacity:.30;z-index:-2;pointer-events:none;
-}
-.scene-window {grid-area:1/1;align-self:stretch;justify-self:stretch;position:relative;overflow:hidden;min-height:0}
-.feed .deck .flip-front:has(.scene-image) .scene-window .scene-image {
-  position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:transparent
-}
-.feed .deck .flip-front:has(.scene-image)::after {content:none}
-.feed .deck .flip-front:has(.scene-image) .visual-caption {background:transparent}
 .feed .deck .flip-front :is(.flip-trigger,.card-sound) {color:white;background:transparent;border-color:currentColor}
 
 .flip-back-copy blockquote cite {display:block;margin-top:6px;color:#4a585b;font:500 13px/1.4 system-ui}
@@ -116,7 +69,7 @@ html,body {background:var(--header-tone,#b8b1ab)}
 .feed .card-social [data-vote] {width:44px;height:44px;border-radius:50%;position:relative;background:#f7dce5;color:#6a2640;order:0}
 .feed .card-social [data-vote="1"] {background:#d3f0db;color:#214e3a;order:2}
 .feed .card-social [data-share] {order:1}
-.feed .card-social [data-vote="-1"] svg {transform:rotate(180deg)}
+.feed .card-social:not(.reaction-strip) [data-vote="-1"] svg {transform:rotate(180deg)}
 .feed .card-social [data-vote][aria-pressed="true"] svg {fill:currentColor;stroke:currentColor;stroke-width:1.5}
 .feed .card-social:not(.reaction-strip) [data-total]:not(:empty) {position:absolute;right:-7px;top:0;background:#25242b;color:white;padding:2px 5px;border-radius:10px;font-size:10px}
 

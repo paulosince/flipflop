@@ -28,16 +28,19 @@ export function renderPost(post, state) {
     const hue = [...theme].reduce((hash, char) => (hash * 31 + char.codePointAt(0)) % 360, 0);
     return `<span style="--tag-hue:${hue}">${escapeHtml(theme)}</span>`;
   }).join('');
-  const voteButton = (direction, label) => `<button type="button" data-post="${post.id}" data-vote="${direction}" aria-label="Dar ${label}"><span class="reaction-icon" aria-hidden="true">${direction === 1 ? '❤️' : '💩'}</span><span class="reaction-label">${label}</span><span class="reaction-count" data-total></span></button>`;
+  const reactionIcon = direction => direction === 1
+    ? '<svg class="reaction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>'
+    : '<svg class="reaction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21a4 4 0 0 1-.9-7.9 3.5 3.5 0 0 1 3-5.2h.9C8.5 5.5 11 4 11 2.5c3.4.7 5.5 3 4.8 5.4h.6a3.5 3.5 0 0 1 3 5.2 4 4 0 0 1-.9 7.9Z"/><path d="M8.5 14h.1m6.8 0h.1M10 17.4q2 1.6 4 0"/></svg>';
+  const voteButton = (direction, label) => `<button type="button" data-post="${post.id}" data-vote="${direction}" aria-label="Dar ${label}">${reactionIcon(direction)}<span class="reaction-count" data-total></span></button>`;
   const share = `<button class="card-share" data-share="${post.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H4.5v12h15V9H16"/></svg></button>`;
   const progress = post.slides.length > 1 ? `<div class="story-controls"><div class="story-bars" aria-label="Páginas">${post.slides.map((_, page) => `<button data-page="${page}" aria-label="Página ${page+1} de ${post.slides.length}"><i style="--fill:0"></i></button>`).join('')}</div><button class="story-pause" data-story-pause aria-label="Pausar avanço automático">Ⅱ</button></div>` : '';
   const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual" data-post-visual="${post.id}" data-index="${i}">
     <div class="flip-inner">
-      <div class="flip-face flip-front">${slide.image ? `<img class="scene-bleed" aria-hidden="true" alt="" loading="lazy" decoding="async" src="${escapeHtml(slide.image)}"><div class="scene-window"><img draggable="false" loading="lazy" decoding="async" class="scene-image" src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.alt)}"></div>` : ''}
+      <div class="flip-face flip-front">${slide.image ? `<div class="scene-window"><img draggable="false" loading="lazy" decoding="async" class="scene-image" src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.alt)}"></div>` : ''}
         ${slide.image ? '' : '<div class="visual-grain"></div><div class="orb-ring"></div><div class="orb-ring ring-two"></div><div class="visual-orb"></div>'}
-        <div class="visual-caption" data-slide-caption><div class="reaction-strip card-social" aria-label="Reações">${voteButton(-1,'Flop')}${voteButton(1,'Flip')}</div><div class="slide-title">${escapeHtml(slide.title)}</div><div class="topic-chips" aria-label="Temas">${themes}</div><small class="slide-subtitle">${escapeHtml(slide.subtitle)}</small></div>
+        <div class="visual-caption" data-slide-caption><div class="slide-title">${escapeHtml(slide.title)}</div><div class="topic-chips" aria-label="Temas">${themes}</div><small class="slide-subtitle">${escapeHtml(slide.subtitle)}</small></div>
         <button class="card-sound" data-play="${post.id}" aria-label="Tocar ${escapeHtml(post.trackName)}" aria-pressed="false"><span aria-hidden="true">♫</span> <span class="sound-state">Ouvir</span></button>
-        ${share}
+        <div class="reaction-strip card-social" aria-label="Reações e compartilhamento">${voteButton(1,'Flip')}${voteButton(-1,'Flop')}${share}</div>
         <span class="visual-count" data-slide-count>${i + 1} / ${post.slides.length}</span>
         <button class="flip-trigger" data-flip="${post.id}" aria-label="Flip: ver o outro lado do card">↻<span>${escapeHtml(post.turnLabel || 'flip')}</span></button>
       </div>

@@ -43,7 +43,7 @@ html {background:#51473f}
 @keyframes refresh-spin {to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.refresh-indicator.loading i {animation:none}}
 
-.card-frame {position:relative;width:min(81vw,470px);margin-inline:auto}
+.card-frame {position:relative;width:min(90.5vw,520px);margin-inline:auto}
 .card-frame .deck-stack {width:100%}
 .card-frame:has(.post-visual.show-back:not([inert])) :is(.harbor-sound,.side-votes,.story-controls) {visibility:hidden}
 .harbor-sound{position:absolute;z-index:2;inset:84px auto auto 12px;height:34px;white-space:nowrap;padding:9px 12px;border:1px solid #ffffff8a;border-radius:99px;background:#14242bcc;color:white;backdrop-filter:blur(10px);font:600 12px/1.2 system-ui}
@@ -59,7 +59,7 @@ html {background:#51473f}
 /* Only the first deck clears the fixed header. */
 .feed .post-card:has(> .deck) {min-height:0}
 .feed .post-card:not(:first-child) > .deck {
-  --next-deck-gap:calc(30px + env(safe-area-inset-bottom) - max(10px,env(safe-area-inset-bottom)));
+  --next-deck-gap:calc(14px + env(safe-area-inset-bottom) - max(10px,env(safe-area-inset-bottom)));
   padding-top:var(--next-deck-gap);
 }
 
@@ -78,7 +78,7 @@ html:has(.home-feed) {
   scroll-snap-stop:always;
 }
 .home-feed .feed > .post-card:has(> .deck) {
-  scroll-margin-top:calc(0px - (30px + env(safe-area-inset-bottom) - max(10px,env(safe-area-inset-bottom))));
+  scroll-margin-top:calc(0px - (14px + env(safe-area-inset-bottom) - max(10px,env(safe-area-inset-bottom))));
 }
 .home-feed .feed > .post-card:first-child:has(> .deck) {
   scroll-margin-top:calc(-78px - env(safe-area-inset-top));
@@ -90,7 +90,7 @@ html:has(.home-feed) {
 /* Keep snap targets stable as the mobile browser chrome moves. */
 .feed .deck-stack .post-visual {height:max(320px,calc(100svh - 200px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
 .home-feed .feed > .post-card {scroll-snap-stop:normal}
-.feed .news-post .deck {padding-bottom:36px}
+.feed .news-post .deck {padding-bottom:8px}
 .feed .news-post .flip-front .scene-image {object-fit:cover;object-position:center}
 .feed .news-post .flip-front:has(.scene-image) .visual-caption {font-size:clamp(21px,5.8vw,32px);max-height:78%;overflow:auto;user-select:text}
 .feed .news-post .flip-front:has(.scene-image) .visual-caption small {font-size:clamp(15px,3.9vw,19px);line-height:1.35}

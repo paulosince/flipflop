@@ -1,48 +1,78 @@
-/* Full-bleed photo, aligned reaction strip, manually draggable cube. */
-.feed .deck .flip-front:has(.scene-image) .scene-window .scene-image {
-  object-fit:cover;object-position:center;
+/* Full-bleed media with an independent action rail. */
+.feed .flip-front:has(.scene-image),
+.feed .deck .flip-front:has(.scene-image) {
+  display:block;isolation:isolate;background:#faf9f6;
+  --card-ink:#fff;--card-muted:#ffffffcf;
 }
-.feed .deck .flip-front:has(.scene-image) .visual-caption {
-  padding-top:6px;max-height:min(58svh,390px);
+.feed .post-visual.show-back .flip-front {display:none}
+.feed .flip-front:has(.scene-image) .scene-window {
+  position:absolute;inset:0;overflow:hidden;z-index:0;
 }
+.feed .flip-front:has(.scene-image) .scene-window .scene-image,
+.feed .deck .flip-front:has(.scene-image) .scene-window .scene-image,
+.feed .post-card:not(:first-child) .deck .scene-window .scene-image {
+  position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;min-height:0;
+  object-fit:cover;object-position:center;background:transparent;
+}
+/* Keep the photo visible across the whole card; only shade the reading area. */
+.feed .flip-front:has(.scene-image)::after,
+.feed .deck .flip-front:has(.scene-image)::after {
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,rgba(12,12,16,.77),rgba(12,12,16,.48) 30%,rgba(12,12,16,.15) 56%,transparent 78%);
+}
+.feed .flip-front:has(.scene-image) .visual-caption,
+.feed .deck .flip-front:has(.scene-image) .visual-caption,
+.feed .deck[data-deck] .flip-front:has(.scene-image) .visual-caption,
+.feed .news-post .flip-front:has(.scene-image) .visual-caption {
+  position:absolute;inset:auto auto 0 0;z-index:2;
+  box-sizing:border-box;width:80%;max-width:none;margin:0;padding:14px 3% 20px 5%;
+  max-height:66%;overflow-y:auto;overscroll-behavior:contain;text-align:left;text-wrap:pretty;
+  font:750 clamp(20px,5.6vw,30px)/1.08 system-ui,sans-serif;letter-spacing:-.035em;
+  background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.feed .flip-front:has(.scene-image) :is(.visual-caption,.visual-caption small,.visual-label),
+.feed .deck .flip-front:has(.scene-image) :is(.visual-caption,.visual-caption small,.visual-label),
+.feed .news-post .flip-front:has(.scene-image) :is(.visual-caption,.visual-caption small,.visual-label) {
+  color:var(--card-ink);text-shadow:0 1px 5px #0006;
+}
+.feed .flip-front:has(.scene-image) .visual-caption .slide-subtitle,
+.feed .deck .flip-front:has(.scene-image) .visual-caption .slide-subtitle {
+  font:450 clamp(15px,3.8vw,18px)/1.36 system-ui,sans-serif;
+  letter-spacing:0;margin-top:7px;
+}
+.feed .visual-caption .topic-chips {gap:4px 7px;margin:6px 0 0}
+.feed .visual-caption .topic-chips span {
+  padding:0;border-radius:0;background:none;color:var(--card-muted,#ffffffcf);font:500 10px/1.2 system-ui;
+}
+.feed .visual-caption .topic-chips span + span::before {content:"·";margin-right:7px}
+/* The buttons are strokes only, with small counts beneath and no pill backgrounds. */
 .feed .flip-front .reaction-strip.card-social {
-  position:static;inset:auto;transform:none;display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin:0 0 8px;padding:0 0 6px;border-bottom:1px solid #29273020;
-  pointer-events:auto;color:var(--card-ink,#292730);
+  position:absolute;inset:auto 0 18px auto;width:20%;z-index:3;transform:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  gap:14px;margin:0;padding:0 4px 0 0;border:0;color:white;
+  pointer-events:none;
 }
-.feed .reaction-strip.card-social button[data-vote] {
-  display:flex;align-items:center;justify-content:center;gap:6px;flex:1;
-  min-width:0;width:auto;height:36px;order:initial;padding:0 7px;
-  border:0;border-radius:10px;background:#2927300c;color:var(--card-ink,#292730);
-  font:600 13px/1 system-ui;letter-spacing:0;touch-action:manipulation;
+.feed .reaction-strip.card-social button[data-vote],
+.feed .reaction-strip.card-social .card-share {
+  position:static;inset:auto;transform:none;order:initial;flex:none;
+  width:100%;max-width:48px;min-width:0;min-height:44px;height:auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:4px 0;border:0;border-radius:0;background:none;color:inherit;
+  font:500 12px/1 system-ui;letter-spacing:0;touch-action:manipulation;pointer-events:auto;
+  filter:drop-shadow(0 1px 3px #0008);
 }
-.feed .reaction-strip.card-social button[data-vote]:active {background:#2927301c;transform:scale(.96)}
-.feed .reaction-strip.card-social button[data-vote] > :is(.reaction-icon,.reaction-label,.reaction-count) {
-  display:flex;align-items:center;justify-content:center;align-self:center;position:static;
-  height:24px;line-height:1;margin:0;padding:0;letter-spacing:0;white-space:nowrap;
+.feed .reaction-strip.card-social button[data-vote] svg,
+.feed .reaction-strip.card-social .card-share svg {
+  width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.65;
+  stroke-linecap:round;stroke-linejoin:round;transform:none;
 }
-.feed .reaction-strip.card-social button[data-vote] > .reaction-icon {
-  font:20px/1 "Apple Color Emoji","Segoe UI Emoji",sans-serif;flex:none;
-}
-.feed .reaction-strip.card-social button[data-vote] > .reaction-label {font:600 13px/1 system-ui}
+.feed .reaction-strip.card-social button[data-vote]:active,
+.feed .reaction-strip.card-social .card-share:active {transform:scale(.92)}
 .feed .reaction-strip.card-social button[data-vote] > .reaction-count {
-  background:none;color:inherit;font:500 13px/1 system-ui;font-variant-numeric:tabular-nums;
+  position:static;display:block;margin:0;padding:0;background:none;color:inherit;
+  font:500 12px/1 system-ui;font-variant-numeric:tabular-nums;letter-spacing:0;
 }
 .feed .reaction-strip.card-social button[data-vote] > .reaction-count:empty {display:none}
-.feed .deck .visual-caption .topic-chips {gap:4px 7px;margin:6px 0 0}
-.feed .deck .visual-caption .topic-chips span {
-  padding:0;border-radius:0;background:none;color:var(--card-muted,#59555d);font:500 10px/1.2 system-ui;
-}
-.feed .deck .visual-caption .topic-chips span + span::before {content:"·";margin-right:7px}
-.feed .deck .visual-caption .slide-subtitle {margin-top:7px}
-/* Keep the foreground legible over the light tinted paper; photo controls retain their dark glass. */
-.feed .deck .flip-front:has(.scene-image) :is(.visual-caption,.visual-caption small,.visual-label),
-.feed .news-post .flip-front:has(.scene-image) :is(.visual-caption,.visual-caption small,.visual-label),
-.feed .flip-front:has(.scene-image) :is(.visual-caption,.visual-caption small) {
-  color:var(--card-ink);text-shadow:none;
-}
-.feed .flip-front:has(.scene-image) .card-share {color:var(--card-ink)}
-.feed .flip-front:has(.scene-image) .visual-caption {background:transparent}
 .deck-stack.paging {cursor:grabbing}
 .deck-stack:has(.post-visual:nth-child(2)) {cursor:grab}
 .vote-plume {z-index:6;overflow:visible}
