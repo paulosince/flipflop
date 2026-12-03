@@ -7,7 +7,29 @@ export function initAmbient({feed,scroller,onFocus}) {
   const header = document.querySelector('.topbar');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const colorBands = new WeakMap();
-  let lastTopColor;
+  let tone=[184,177,171], targetTone=tone.slice(), toneFrame=0,lastToneTime=0,lastMetaTime=0;
+  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function paintTone(now){
+    toneFrame=0;
+    const delta=lastToneTime?Math.min(50,now-lastToneTime):16;
+    lastToneTime=now;
+    const alpha=reduced()?1:1-Math.exp(-delta/330);
+    tone=tone.map((v,i)=>v+(targetTone[i]-v)*alpha);
+    const done=tone.every((v,i)=>Math.abs(v-targetTone[i])<.6);
+    if(done)tone=targetTone.slice();
+    const color='rgb('+tone.map(Math.round).join(',')+')';
+    document.documentElement.style.setProperty('--header-tone',color);
+    if(themeMeta&&(done||now-lastMetaTime>=100)){
+      themeMeta.content=color;lastMetaTime=now;
+    }
+    if(!done)toneFrame=requestAnimationFrame(paintTone);
+    else lastToneTime=0;
+  }
+  function setTone(rgb){
+    if(rgb.every((v,i)=>v===targetTone[i]))return;
+    targetTone=rgb;
+    if(!toneFrame)toneFrame=requestAnimationFrame(paintTone);
+  }
   
   function syncTopColor(fallback) {
     const y = Math.max(1, Math.round(header.getBoundingClientRect().bottom) - 2);
@@ -34,11 +56,7 @@ export function initAmbient({feed,scroller,onFocus}) {
     const top = rect.top + (rect.height-height)/2;
     const band = Math.max(0,Math.min(23,Math.floor(24*(y-top)/height)));
     const rgb = colors.slice(band*4,band*4+3);
-    const color = 'rgb(' + Array.from(rgb,n => Math.round(255*.28+n*.72)).join(',') + ')';
-    if (color === lastTopColor) return;
-    lastTopColor = color;
-    document.documentElement.style.setProperty('--header-tone',color);
-    themeMeta.content = color;
+    setTone(Array.from(rgb,n=>Math.round(255*.28+n*.72)));
   }
   feed.addEventListener('load',event => {
     if (event.target.matches?.('.scene-image')) scheduleAmbient();
@@ -57,7 +75,7 @@ export function initAmbient({feed,scroller,onFocus}) {
     }
     return art;
   }
-  const layers=createAmbientLayers({container:ambient,makeArt,reduced:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});
+  const layers=createAmbientLayers({container:ambient,makeArt,reduced});
   function syncAmbient() {
     const center = window.innerHeight / 2;
     let nearest = Infinity;
