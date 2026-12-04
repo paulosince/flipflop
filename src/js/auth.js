@@ -38,6 +38,10 @@ export async function signInWithGoogle() {
 
 export async function signOut() {
   if (!client) return;
+  if(import.meta.env.VITE_FLIPFLOP_BETA==='true'){
+    const response=await fetch('/beta/sair',{method:'POST'});
+    if(!response.ok)throw new Error('Não foi possível encerrar a sessão do beta.');
+  }
   const { error } = await client.signOut();
   if (error) throw error;
   currentUser = null;

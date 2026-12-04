@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createGate} from '../deploy/cloudflare/google-gate.mjs';
+test('private beta gates every app asset on the existing Google admin session', async()=>{
+  const base='https://beta.example';
+  const expiration=Math.floor(Date.now()/1000)+600;
+  const makeToken=id=>'header.'+Buffer.from(JSON.stringify({exp:expiration,jti:id})).toString('base64url')+'.sig';
+  const member=makeToken('member'),admin=makeToken('owner');
+  const gate=createGate(async(url,opts)=>{
+    assert.match(url,/\/rpc\/account_role$/);
+    const auth=opts.headers.authorization;
+    if(auth==='Bearer '+admin)return Response.json('admin');
+    if(auth==='Bearer '+member)return Response.json('member');
+    return new Response(null,{status:401});
+  });
+  const assets=[];
+  const env={ASSETS:{fetch:async(req)=>{assets.push(req);return new Response('testing',{headers:{'content-type':'audio/mpeg'}});}}};
+  const request=(path,init={})=>gate.fetch(new Request(base+path,init),env);
+  const exchange=(token,origin=base)=>request('/beta/session',{method:'POST',headers:{origin,authorization:'Bearer '+token}});
+  assert.equal((await request('/')).status,303);
+  assert.equal((await request('/beta-entrar')).status,200);
+  assert.equal((await request('/beta-login.js')).status,200);
+  for(const p of ['/flipflop/sw.js','/flipflop/assets/main.js','/flipflop/music/test.mp3','/flipflop/manifest.webmanifest'])assert.equal((await request(p)).status,401);
+  assert.equal((await exchange('bogus')).status,401);
+  assert.equal((await exchange(member)).status,403);
+  assert.equal((await exchange(admin,'https://elsewhere.example')).status,403);
+  const r=await exchange(admin);
+  assert.equal(r.status,204);
+  const c=r.headers.get('set-cookie');
+  assert.match(c,/Secure; HttpOnly; SameSite=Lax/);
+  const o=await request('/flipflop/music/test.mp3',{headers:{cookie:c.split(';')[0],range:'bytes=0-1'}});
+  assert.equal(o.status,206);
+  assert.equal(await o.text(),'te');
+  assert.equal(assets.at(-1).headers.has('cookie'),false);
+});
