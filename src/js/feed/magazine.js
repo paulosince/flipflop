@@ -17,7 +17,7 @@ function transcribedPhoto({image,alt,width,height,x,y,w,h,reconstructed},lazy){
   </figure>`;
 }
 
-export function createMagazineReader(onNext){
+export function createMagazineReader({comments,voteCount,react,share}){
   const dialog=document.createElement('dialog');
   dialog.className='magazine-reader';
   dialog.setAttribute('aria-labelledby','magazine-title');
@@ -29,10 +29,12 @@ export function createMagazineReader(onNext){
       <div class="magazine-progress" aria-hidden="true"><i></i></div>
     </div>
     <div class="magazine-scroll"></div>
+    <nav class="magazine-actions" aria-label="Ações do post"></nav>
     </div>`;
   document.body.append(dialog);
   const pane=dialog.querySelector('.magazine-transition-pane');
   const scroll=dialog.querySelector('.magazine-scroll');
+  const actions=dialog.querySelector('.magazine-actions');
   const back=dialog.querySelector('.magazine-back');
   const toolbarTitle=dialog.querySelector('.magazine-toolbar-title');
   const progress=dialog.querySelector('.magazine-progress i');
@@ -42,7 +44,48 @@ export function createMagazineReader(onNext){
   };
   scroll.addEventListener('scroll',update,{passive:true});
   scroll.addEventListener('load',update,true);
-  let origin,returnFocus,advance=false,closeRequested=false,exiting=false,transition;
+  let origin,returnFocus,afterClose,closeRequested=false,exiting=false,transition;
+  const commentSection=`<section class="magazine-comments" aria-labelledby="magazine-comments-title">
+    <h2 id="magazine-comments-title" tabindex="-1">Comentários</h2><div data-magazine-comments></div>
+  </section>`;
+  function updateVotes(){
+    if(!dialog.open)return;
+    for(const button of actions.querySelectorAll('[data-vote]')){
+      const count=voteCount(origin.dataset.id,Number(button.dataset.vote));
+      button.querySelector('[data-total]').textContent=count||'';
+      button.setAttribute('aria-description',count+' votos');
+    }
+  }
+  function buildActions(article){
+    actions.replaceChildren();
+    const bar=article.querySelector('.post-visual:not([inert]) .reaction-strip')||article.querySelector('.reaction-strip');
+    for(const item of bar?.querySelectorAll('button')??[]){
+      const button=item.cloneNode(true);
+      const kind=button.matches('[data-vote]')?(button.dataset.vote==='1'?'Flip':'Flop'):button.hasAttribute('data-comments')?'Comentários':'Compartilhar';
+      button.dataset.magazineAction=kind;
+      button.removeAttribute('data-share');button.removeAttribute('data-comments');
+      button.removeAttribute('title');button.removeAttribute('aria-pressed');
+      const label=document.createElement('span');
+      label.className='magazine-action-label';label.textContent=kind;button.append(label);
+      actions.append(button);
+    }
+  }
+  actions.addEventListener('click',async event=>{
+    const button=event.target.closest('[data-magazine-action]');
+    if(!button||exiting||closeRequested)return;
+    if(button.hasAttribute('data-vote')){
+      if(await react(origin.dataset.id,Number(button.dataset.vote)))updateVotes();
+    }else if(button.dataset.magazineAction==='Comentários'){
+      const heading=scroll.querySelector('#magazine-comments-title');
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }else{
+      const top=scroll.getBoundingClientRect().top+18;
+      const pages=[...scroll.querySelectorAll('[data-story-page]')];
+      const visible=pages.findLast(page=>page.getBoundingClientRect().top<=top);
+      share(origin.dataset.id,Number(visible?.dataset.storyPage||1)-1);
+    }
+  });
   function animate(snapshot,mode){
     transition?.cancel();
     const animation=morphCard(snapshot,viewportBox(),{mount:dialog,pane,mode});
@@ -56,33 +99,33 @@ export function createMagazineReader(onNext){
   function finishExit(){
     if(!dialog.open)return;
     dialog.close();
+    comments.unmount();
     closeRequested=exiting=false;
-    if(advance){advance=false;onNext(origin);}
-    else if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
+    if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
+    const done=afterClose;afterClose=null;done?.();
   }
   async function exit(){
     if(!dialog.open||exiting)return;
     exiting=true;
     // If Back arrives during the opening animation, complete that move first.
     if(transition)await transition.finished;
-    const snapshot=advance?null:captureCard(origin);
+    const snapshot=captureCard(origin);
     const animation=animate(snapshot,'fold');
     if(animation)await animation;
     finishExit();
   }
-  function close(next=false){
+  function close(done){
     if(!dialog.open||closeRequested||exiting)return;
     closeRequested=true;
-    advance=next;
+    afterClose=done;
     if(history.state?.flipFlopMagazine)history.back();
     else exit();
   }
   back.addEventListener('click',()=>close());
-  dialog.addEventListener('click',event=>{if(event.target.closest('[data-magazine-next]'))close(true);});
   dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
   window.addEventListener('popstate',()=>{if(dialog.open&&!history.state?.flipFlopMagazine)exit();});
   return {
-    isOpen:()=>dialog.open,close,
+    isOpen:()=>dialog.open,close,updateVotes,
     open(article,mag,fromPage){
       if(dialog.open)return false;
       const snapshot=captureCard(article);
@@ -97,7 +140,8 @@ export function createMagazineReader(onNext){
             ${photo?transcribedPhoto(photo,i!==(fromPage??0)):''}
             <div class="magazine-copy">${paragraphs.slice(i===0?1:0).map((line,j)=>`<p${i===0&&j===0?' class="magazine-lead"':''}>${esc(line)}</p>`).join('')}</div>
           </section>`).join('')}
-          ${article.nextElementSibling?.matches('.post-card')?`<footer class="magazine-footer"><button type="button" data-magazine-next>Próximo post <span>↓</span></button></footer>`:''}
+          ${mag.source?`<aside class="magazine-copy magazine-transcribed-source"><a class="magazine-inline-source" href="${esc(mag.source)}" target="_blank" rel="noopener noreferrer">Relato original de Laila · ${esc(mag.outlet)} ↗</a></aside>`:''}
+          ${commentSection}
         </article>`;
       }else{
         const byline=mag.source?`<a href="${esc(mag.source)}" target="_blank" rel="noreferrer">${esc(mag.outlet)}</a>`:esc(mag.outlet);
@@ -117,11 +161,14 @@ export function createMagazineReader(onNext){
             </section>`).join('')}
             ${mag.source?`<a class="magazine-source" href="${esc(mag.source)}" target="_blank" rel="noreferrer"><span>FONTE ORIGINAL</span><strong>${esc(mag.sourceLabel)} ↗</strong></a>`:''}
           </div>
-          ${article.nextElementSibling?.matches('.post-card')?`<footer class="magazine-footer"><button type="button" data-magazine-next>Próximo post <span>↓</span></button></footer>`:''}
+          ${commentSection}
         </article>`;
       }
+      buildActions(article);
+      comments.mount(article.dataset.id,scroll.querySelector('[data-magazine-comments]'));
       history.pushState({...history.state,flipFlopMagazine:true},'',location.href);
       dialog.showModal();
+      updateVotes();
       const start=fromPage==null?null:scroll.querySelector('[data-story-page="'+(fromPage+1)+'"]');
       scroll.scrollTop=start?scroll.scrollTop+start.getBoundingClientRect().top-scroll.getBoundingClientRect().top-14:0;
       update();

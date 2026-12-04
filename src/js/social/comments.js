@@ -20,18 +20,18 @@ export function commentRows(rows){
   const orphans=rows.filter(row=>row.parent_id&&!ids.has(row.parent_id));
   return [...roots,...orphans].map(row=>({row,replies:row.parent_id?[]:rows.filter(r=>r.parent_id===row.id).slice().reverse()}));
 }
-export function initComments({feed,rpc,user,showToast,login}){
-  const dialog=document.createElement('dialog');
-  dialog.className='comments-dialog';
-  dialog.setAttribute('aria-label','Comentários');
-  dialog.innerHTML=`<div class="comments-preview"><button type="button" class="comments-close" aria-label="Fechar comentários">‹</button><img class="comments-photo" alt=""></div>
+export function initComments({feed,rpc,user,showToast,login,inline=false}){
+  const dialog=document.createElement(inline?'div':'dialog');
+  dialog.className=inline?'comments-inline':'comments-dialog';
+  if(!inline)dialog.setAttribute('aria-label','Comentários');
+  dialog.innerHTML=`${inline?'':'<div class="comments-preview"><button type="button" class="comments-close" aria-label="Fechar comentários">‹</button><img class="comments-photo" alt=""></div>'}
     <section class="comments-sheet"><div class="comments-handle" aria-hidden="true"></div>
-    <header class="comments-heading">Comentários <button type="button" data-comments-refresh aria-label="Atualizar comentários">↻</button></header>
+    ${inline?'':'<header class="comments-heading">Comentários <button type="button" data-comments-refresh aria-label="Atualizar comentários">↻</button></header>'}
     <div class="comments-list" aria-live="polite"></div>
     <div class="comments-composer"><div class="comments-quick" aria-label="Reações rápidas">${['❤️','🙌','🔥','👏','😢','😍','😮','😂'].map(e=>'<button type="button" data-emoji="'+e+'">'+e+'</button>').join('')}</div>
     <div class="comments-reply" hidden><span></span><button type="button" data-cancel-reply aria-label="Cancelar resposta">×</button></div>
     <form class="comments-form"><span class="composer-avatar"></span><textarea rows="1" maxlength="2000" aria-label="Seu comentário" placeholder="Participe da conversa..."></textarea><button type="submit" aria-label="Publicar comentário">↑</button></form></div></section>`;
-  document.body.append(dialog);
+  if(!inline)document.body.append(dialog);
   const list=dialog.querySelector('.comments-list'),form=dialog.querySelector('form'),input=form.querySelector('textarea'),composer=dialog.querySelector('.comments-composer'),reply=dialog.querySelector('.comments-reply'),photo=dialog.querySelector('.comments-photo');
   let postId,rows=[],cursor=null,replyTo=null,generation=0,busy=false,sending=false;const expanded=new Set(),voting=new Set();
   function resetReply(){replyTo=null;reply.hidden=true;}
@@ -58,23 +58,27 @@ export function initComments({feed,rpc,user,showToast,login}){
     }catch(error){if(token===generation){if(!rows.length)list.textContent=error.message;else showToast(error.message);}}
     finally{if(token===generation)busy=false;}
   }
-  function open(button){
-    if(dialog.open)return;
-    const article=button.closest('.post-card'),active=article?.querySelector('.post-visual:not([inert]) .scene-image');
-    postId=button.dataset.comments;generation++;busy=false;sending=false;rows=[];cursor=null;expanded.clear();voting.clear();input.value='';resetReply();
-    if(active){photo.src=active.currentSrc||active.src;photo.alt=active.alt;photo.hidden=false;}else{photo.removeAttribute('src');photo.hidden=true;}
+  function open(id,article){
+    if(!inline&&dialog.open)return;
+    const active=photo&&article?.querySelector('.post-visual:not([inert]) .scene-image');
+    postId=id;generation++;busy=false;sending=false;rows=[];cursor=null;expanded.clear();voting.clear();input.value='';resetReply();
+    if(active){photo.src=active.currentSrc||active.src;photo.alt=active.alt;photo.hidden=false;}else if(photo){photo.removeAttribute('src');photo.hidden=true;}
+    form.querySelector('[type=submit]').disabled=false;
     const account=user();
     composer.hidden=!account;
     dialog.querySelector('.composer-avatar').innerHTML=avatar(account?.name,account?.image);
     list.innerHTML=account?'<p class="comments-empty">Carregando comentários…</p>':'<div class="comments-empty">Entre para participar da conversa.<button type="button" data-comments-login>Entrar</button></div>';
-    dialog.showModal();list.scrollTop=0;if(account)load();
+    if(!inline){dialog.showModal();list.scrollTop=0;}
+    if(account)load();
   }
-  feed.addEventListener('click',event=>{const button=event.target.closest('[data-comments]');if(button)open(button);});
-  dialog.querySelector('.comments-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{generation++;busy=false;photo.removeAttribute('src');});
+  if(!inline){
+    feed.addEventListener('click',event=>{const button=event.target.closest('[data-comments]');if(button)open(button.dataset.comments,button.closest('.post-card'));});
+    dialog.querySelector('.comments-close').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('close',()=>{generation++;busy=false;photo.removeAttribute('src');});
+  }
   dialog.addEventListener('click',async event=>{
     const button=event.target.closest('button');if(!button)return;
-    if(button.hasAttribute('data-comments-login')){dialog.close();login();return;}
+    if(button.hasAttribute('data-comments-login')){if(!inline)dialog.close();login();return;}
     if(button.hasAttribute('data-comments-refresh')){load();return;}
     if(button.hasAttribute('data-comments-load')){load(true);return;}
     if(button.dataset.emoji){input.value=(input.value+button.dataset.emoji).slice(0,2000);input.focus();return;}
@@ -96,5 +100,9 @@ export function initComments({feed,rpc,user,showToast,login}){
     try{await rpc('add_comment',{post:postId,message:body,reply_to:parent});if(token!==generation)return;input.value='';resetReply();if(parent)expanded.add(parent);await load();}
     catch(error){showToast(error.message);}finally{if(token===generation){sending=false;submit.disabled=false;}}
   });
-  return {isOpen:()=>dialog.open};
+  return {
+    mount(id,host){if(inline&&host){host.append(dialog);open(id);}},
+    unmount(){if(inline){generation++;postId=null;dialog.remove();}},
+    refresh(){if(inline&&postId)open(postId);},
+  };
 }

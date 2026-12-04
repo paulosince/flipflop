@@ -4,10 +4,11 @@ export function setupSharing({user,login}) {
   const sheet=document.querySelector('#share-sheet'), status=sheet.querySelector('#share-status');
   const form=sheet.querySelector('form'), download=sheet.querySelector('[download]');
   let post, link, file, serial=0;
-  function open(item,index) {
+  function open(item,index,{reading=false}={}) {
     const generation=++serial;
     post=item;file=null;status.textContent='';form.hidden=true;form.reset();download.hidden=true;
     link=new URL(location.pathname,location.origin);link.searchParams.set('post',item.id);link.searchParams.set('pagina',index+1);
+    if(reading)link.searchParams.set('leitura','1');
     sheet.querySelector('#share-post-title').textContent=item.slides[index].title;
     sheet.querySelector('[data-destination="whatsapp"]').href='https://wa.me/?text='+encodeURIComponent(item.slides[index].title+' '+link.href);
     sheet.querySelector('[data-destination="facebook"]').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(link.href);

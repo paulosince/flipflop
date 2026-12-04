@@ -30,7 +30,7 @@
 .magazine-progress {position:absolute;bottom:-1px;inset-inline:0;height:2px;pointer-events:none}
 .magazine-progress i {display:block;width:0;height:100%;background:#963d2c}
 .magazine-scroll {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#f7f3e8}
-.magazine-story {max-width:700px;margin:auto;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.magazine-story {max-width:700px;margin:auto;padding-bottom:34px}
 .magazine-title {padding:24px 24px 18px}
 .magazine-kicker {margin:0 0 11px;color:#8c3b2c;font:780 10px/1.4 system-ui;letter-spacing:.12em}
 .magazine-kicker b,.magazine-credit b {padding:0 3px}
@@ -57,10 +57,6 @@
 .magazine-copy .magazine-note {font:500 12px/1.48 system-ui;color:#655b51}
 .magazine-source {display:grid;gap:6px;padding:14px 16px;border:1px solid #d9cbb9;border-radius:10px;background:#f0e9dd}
 .magazine-source strong {font:700 16px/1.25 Georgia,serif}
-.magazine-footer {margin:23px 24px 0;text-align:right}
-.magazine-footer button {border-radius:999px;padding:10px 13px;color:#332725;background:none;border:1px solid #b5a797;font:650 13px/1 system-ui}
-.magazine-footer span {margin-left:3px}
-
 .magazine-kicker,.magazine-credit {text-transform:uppercase}
 .magazine-back {display:grid;place-items:center;padding:0;border:0;border-radius:50%;outline:0 solid transparent;color:#302821}
 .magazine-back svg {width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -159,3 +155,36 @@ body.immersive-feed .story-bars [data-story-more] {display:none}
 }
 .reader-morph-ghost.feed .deck-stack > .post-visual,
 .reader-morph-ghost.feed .deck-stack > .post-visual > .flip-inner {border-radius:0}
+
+/* The controls sit outside the article scroll area and never cover its text. */
+.magazine-actions {
+  flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;
+  justify-content:center;padding:3px max(9px,calc((100% - 500px) / 2)) calc(3px + env(safe-area-inset-bottom));
+  background:#faf6ec;border-top:1px solid #ded6c7;color:#322b23;
+}
+.magazine-actions button {
+  position:relative;display:grid;place-items:center;align-content:center;gap:2px;min-height:48px;
+  border-radius:18px;padding:3px 0;background:transparent;color:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+.magazine-actions button:active {background:#eee5d7}
+.magazine-actions button:focus-visible {outline:1px solid #876b57;outline-offset:-2px}
+.magazine-actions svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.magazine-action-label {font:600 clamp(9px,2.8vw,11px)/1.15 system-ui}
+.magazine-actions .reaction-count {position:absolute;top:5px;left:calc(50% + 13px);font:600 10px/1.1 system-ui;color:#6e6257}
+.magazine-transcribed-source {margin-top:24px}
+.magazine-transcribed-source .magazine-inline-source {margin:0}
+.magazine-comments {max-width:610px;margin:30px auto 0;padding:0 24px;font:400 15px/1.35 system-ui,sans-serif}
+.magazine-comments h2 {margin:0 0 10px;padding-top:20px;border-top:1px solid #ded6c7;font:700 28px/1.05 Georgia,serif;scroll-margin-top:12px}
+.magazine-comments h2:focus:not(:focus-visible) {outline:none}
+.comments-inline .comments-sheet {width:100%;background:none;border-radius:0;overflow:visible}
+.comments-inline .comments-handle {display:none}
+.comments-inline .comments-list {overflow:visible;padding:0}
+.comments-inline .comments-composer {padding:12px 0 0;border-color:#ded6c7}
+.comments-inline .comments-empty {text-align:left;color:#66564b;padding:7px 0 4px}
+.comments-inline .comments-empty button,.comments-inline .comments-load {margin:12px 0;background:#e9dfd0;color:#382f27}
+.comments-inline :is(.comment-meta time,.comment-reply-button,.comment-thread,.comment-votes button,.comments-reply) {color:#6e574b}
+.comments-inline .comment-votes [aria-pressed=true] {color:#8c3b2c}
+.comments-inline .comments-form textarea {border-color:#d5c9ba;font-size:16px}
+.comments-inline .comments-form button {background:#5a4236}
+.comments-inline .comments-quick button {font-size:18px;padding:2px 0}

@@ -28,19 +28,24 @@ const player=createAudioPlayer({audio:document.querySelector('#audio-player'),fe
 const slides=new Map(posts.map(post=>[post.id,0]));
 let currentUser=null;
 const user=()=>currentUser;
-const openShare=setupSharing({user,login:()=>{document.querySelector('#auth-modal').hidden=false;}});
+let reader;
+const login=()=>{
+  const show=()=>{document.querySelector('#auth-modal').hidden=false;};
+  if(reader?.isMagazineOpen())reader.close(show);else show();
+};
+const openShare=setupSharing({user,login});
 const sharedParams = new URLSearchParams(location.search);
 let sharedReaderPage=null;
 const sharedPost = posts.find(post=>post.id === sharedParams.get('post'));
 if (sharedPost) {
   const page=Number(sharedParams.get('pagina'));
   const index=Number.isInteger(page) ? Math.max(0,Math.min(sharedPost.slides.length-1,page-1)) : 0;
-  if(index>=FEED_CUBE_LIMIT)sharedReaderPage=index;
+  if(index>=FEED_CUBE_LIMIT||sharedParams.get('leitura')==='1')sharedReaderPage=index;
   slides.set(sharedPost.id,Math.min(index,FEED_CUBE_LIMIT-1));
   setView('home');setFilter('all');
 }
 const showInbox=createInbox({posts,user,getState,rpc});
-const votes=createVotes({feed,demoVotes,getState,toggleVote,rpc,user,showToast,
+const votes=createVotes({feed,demoVotes,getState,toggleVote,rpc,user,showToast,onSync:()=>reader?.updateVotes(),
   paintFeed:state=>controller.paintFeed(state),remote:import.meta.env.VITE_MULTI_REACTIONS_REMOTE==='true'});
 const controller=createFeedController({feed,posts,sharedPost,slides,getState,
   voteCount:votes.voteCount,syncLikes:votes.syncLikes,player,showInbox});
@@ -56,9 +61,11 @@ subscribe(state=>{
   if(likesOnly)votes.refreshVotes();else controller.applyView(state,true);
 });
 
+const magazineComments=initComments({feed,rpc,user,showToast,login,inline:true});
 const account=createAccountUI({reading,showToast,onUser(next){
   currentUser=next;
   votes.accountChanged(next);
+  magazineComments.refresh();
   if(getState().view==='messages')showInbox();
   votes.refreshVotes();
 }});
@@ -75,7 +82,11 @@ const captions=initCaptions(feed);
 function positionPage(deck,index){
   slides.set(deck.dataset.deck,index);arrangeDeck(deck,index);captions.schedule();ambient.schedule();
 }
-const reader=createReader({
+reader=createReader({
+  magazineOptions:{comments:magazineComments,voteCount:votes.voteCount,react:votes.addReaction,share(id,page){
+    const post=posts.find(item=>item.id===id);
+    if(post)openShare(post,Math.min(page,post.slides.length-1),{reading:true});
+  }},
   feed,scroller,magazines:new Map(posts.filter(p=>p.magazine).map(p=>[p.id,p.magazine])),
   getPage:deck=>slides.get(deck.dataset.deck)||0,setPage:positionPage,
   onLayout(){captions.schedule();ambient.schedule();}
@@ -85,6 +96,6 @@ if(sharedReaderPage!==null)requestAnimationFrame(()=>{
   const article=Array.from(feed.children).find(el=>el.dataset.id===sharedPost.id);
   if(article)reader.open(article,{fromPage:sharedReaderPage});
 });
-initComments({feed,rpc,user,showToast,login:()=>{document.querySelector('#auth-modal').hidden=false;}});
+initComments({feed,rpc,user,showToast,login});
 initPwa({scroller,showToast});
 initHarbor(feed,showToast);

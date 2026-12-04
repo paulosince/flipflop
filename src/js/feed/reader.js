@@ -4,7 +4,7 @@ import {createMagazineReader} from './magazine.js';
 import {focusedPost} from './focused-post.js';
 
 // One feed, two presentation modes. Preserve the live cards, page state and audio.
-export function createReader({feed,scroller,magazines=new Map(),getPage=()=>0,setPage=()=>{},onLayout=()=>{}}){
+export function createReader({feed,scroller,magazines=new Map(),magazineOptions,getPage=()=>0,setPage=()=>{},onLayout=()=>{}}){
   const root=document.body;
   const closeButton=document.createElement('button');
   closeButton.type='button';
@@ -18,10 +18,7 @@ export function createReader({feed,scroller,magazines=new Map(),getPage=()=>0,se
     transition?.cancel();
     transition=morphCard(snapshot,frameBox(article),{pane:scroller,mode});
   }
-  const magazine=createMagazineReader(article=>{
-    const next=article?.nextElementSibling;
-    if(next?.matches('.post-card'))align(next);
-  });
+  const magazine=createMagazineReader(magazineOptions);
   function align(article){
     if(!article)return;
     // Use scroll-margin and scroll-padding of the current layout.
@@ -65,8 +62,8 @@ export function createReader({feed,scroller,magazines=new Map(),getPage=()=>0,se
     transitionTo(snapshot,article,'return');
     if(returnFocus?.isConnected&&article?.contains(returnFocus))returnFocus.focus({preventScroll:true});
   }
-  function close(){
-    if(magazine.isOpen())return magazine.close();
+  function close(done){
+    if(magazine.isOpen())return magazine.close(typeof done==='function'?done:undefined);
     if(!active)return;
     if(history.state?.flipFlopReader)history.back();
     else exit();
@@ -90,5 +87,5 @@ export function createReader({feed,scroller,magazines=new Map(),getPage=()=>0,se
       event.preventDefault();open(event.target.closest('.post-card'));
     }
   });
-  return {open,close,isOpen:()=>active||magazine.isOpen()};
+  return {open,close,isMagazineOpen:magazine.isOpen,updateVotes:magazine.updateVotes,isOpen:()=>active||magazine.isOpen()};
 }

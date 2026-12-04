@@ -1,5 +1,5 @@
 import {createReactionLab} from '../reaction-lab.js';
-export function createVotes({feed,demoVotes,getState,toggleVote,rpc,user,showToast,paintFeed,remote=false}) {
+export function createVotes({feed,demoVotes,getState,toggleVote,rpc,user,showToast,paintFeed,onSync=()=>{},remote=false}) {
   const demoTotals = new Map(demoVotes.map(row => [row.item_id,row]));
   let totals = new Map();
   let likesRequest = 0;
@@ -27,6 +27,7 @@ export function createVotes({feed,demoVotes,getState,toggleVote,rpc,user,showToa
       const counter = button.querySelector('[data-total]');
       if(counter) counter.textContent = count ? String(count) : '';
     }
+    onSync();
   }
   function refreshVotes() {
     if (['flips','flops'].includes(getState().view)) paintFeed(getState());

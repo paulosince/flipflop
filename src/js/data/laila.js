@@ -70,5 +70,5 @@ export const laila={
          ...(photo.reconstructed?{reconstructed:true,alt:'Reconstituição ilustrativa. '+photo.alt}:{crop:i===0?{...photo,x:15,y:105,w:1050,h:637}:photo})}
       : {editorialPaper:true}),
   })),
-  magazine:{title:'A história de Laila',transcribedPages:articles},
+  magazine:{title:'A história de Laila',transcribedPages:articles,source,outlet:'Zan Times'},
 };
