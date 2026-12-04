@@ -326,6 +326,7 @@ export const posts = [laila, ...opening, ...mixTopics(older)].map((post, index) 
     // Keep the magazine demo about Laila unscored.
     ...(post.id===laila.id?{}:{
       audioUrl: import.meta.env.BASE_URL + 'music/' + track[0] + '.mp3',
+      trackId: track[0],
       trackName: track[1],
       trackArtist: 'Flip Flop',
       trackCover: track[2],

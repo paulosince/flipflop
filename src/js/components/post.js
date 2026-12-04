@@ -62,11 +62,13 @@ export function renderPost(post, state) {
   const progress = post.slides.length > 1 ? `<div class="story-controls"><div class="story-bars" aria-label="Páginas">${post.slides.map((_, page) => `<button data-page="${page}"${page>=FEED_CUBE_LIMIT?' data-after-feed':''} aria-label="Página ${page+1} de ${post.slides.length}"><i style="--fill:0"></i></button>`).join('')}${post.slides.length>FEED_CUBE_LIMIT?`<button type="button" class="story-more" data-story-more aria-label="Continuar a leitura no card ${FEED_CUBE_LIMIT+1}">…</button>`:''}</div><button class="story-pause" data-story-pause aria-label="Pausar avanço automático">Ⅱ</button></div>` : '';
   const track = post.trackName || post.title;
   const trackLabel = post.trackArtist ? `${track}, de ${post.trackArtist}` : track;
-  const playerControl = post.audioUrl ? `<button type="button" class="post-track" data-play="${escapeHtml(post.id)}" data-track-label="${escapeHtml(trackLabel)}" aria-label="Ouvir ${escapeHtml(trackLabel)}" aria-pressed="false">
-    ${post.trackCover ? `<img class="post-track-cover" src="${escapeHtml(post.trackCover)}" alt="" loading="lazy" draggable="false">` : '<span class="post-track-cover" aria-hidden="true">♫</span>'}
-    <span class="post-track-info" aria-hidden="true"><span class="post-track-name" title="${escapeHtml(track)}"><span>${escapeHtml(track)}</span></span><span class="post-track-artist" title="${escapeHtml(post.trackArtist || 'Áudio do post')}"><span>${escapeHtml(post.trackArtist || 'Áudio do post')}</span></span></span>
-    <span class="post-track-control" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="track-play" d="M8 5v14l11-7z"/><path class="track-pause" d="M8 6v12m8-12v12"/></svg><span class="sound-state">Ouvir</span></span>
-  </button>` : '';
+  const playerControl = post.audioUrl ? `<div class="post-track">
+    <button type="button" class="post-track-details" data-track-post="${escapeHtml(post.id)}" aria-haspopup="dialog" aria-label="Sobre a faixa ${escapeHtml(trackLabel)}">
+      ${post.trackCover ? `<img class="post-track-cover" src="${escapeHtml(post.trackCover)}" alt="" loading="lazy" draggable="false">` : '<span class="post-track-cover" aria-hidden="true">♫</span>'}
+      <span class="post-track-info" aria-hidden="true"><span class="post-track-name" title="${escapeHtml(track)}"><span>${escapeHtml(track)}</span></span><span class="post-track-artist" title="${escapeHtml(post.trackArtist || 'Áudio do post')}"><span>${escapeHtml(post.trackArtist || 'Áudio do post')}</span></span></span>
+    </button>
+    <button type="button" class="post-track-control" data-play="${escapeHtml(post.id)}" data-track-label="${escapeHtml(trackLabel)}" aria-label="Ouvir ${escapeHtml(trackLabel)}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="track-play" d="M8 5v14l11-7z"/><path class="track-pause" d="M8 6v12m8-12v12"/></svg><span class="sound-state" aria-hidden="true">Ouvir</span></button>
+  </div>` : '';
   const sourceControl = hasSources ? `<button type="button" class="post-source" data-flip="${escapeHtml(post.id)}" aria-label="Fontes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7"/></svg><span>Fontes</span></button>` : '';
   function scene(slide){
     const label='Abrir post em tela cheia';

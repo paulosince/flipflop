@@ -27,7 +27,7 @@
   <script>
     (() => {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
-          new URLSearchParams(location.search).has('post') ||
+          ['post','musica'].some(key=>new URLSearchParams(location.search).has(key)) ||
           performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
       const root = document.documentElement;
       root.dataset.launch = 'show';

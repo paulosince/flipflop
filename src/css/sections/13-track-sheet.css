@@ -1,0 +1,22 @@
+.track-sheet {
+  position:fixed;inset:auto 0 0;margin:0 auto;border:0;border-radius:27px 27px 0 0;padding:0;
+  width:min(100%,490px);max-width:none;max-height:min(83dvh,720px);overflow:auto;overscroll-behavior:contain;
+  background:#fcfbf7;color:var(--ink);box-shadow:0 -12px 45px #15150c25;
+}
+.track-sheet[open] {animation:track-sheet-in .27s cubic-bezier(.22,.75,.32,1)}
+.track-sheet::backdrop {background:#16161b60}
+.track-sheet-panel {position:relative;padding:24px 22px max(22px,env(safe-area-inset-bottom));min-height:0}
+.track-sheet-close {position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#efede7;color:var(--ink);font-size:22px}
+.track-sheet-art {display:grid;place-items:center;width:76px;height:76px;object-fit:cover;border-radius:18px;margin-bottom:15px;background:var(--accent-soft);color:var(--accent-dark);font-size:32px}
+.track-sheet-kicker {margin:0 0 5px;color:var(--accent-dark);font:700 11px/1.2 system-ui;text-transform:uppercase;letter-spacing:.055em}
+.track-sheet h2 {margin:0;font:750 23px/1.12 system-ui}
+.track-sheet-artist,.track-sheet-note {margin:5px 0 0;color:#5d5a57;font-size:13px}
+.track-sheet-links {display:flex;flex-wrap:wrap;gap:7px;margin:17px 0 9px}
+.track-sheet-links a {display:grid;place-items:center;min-height:44px;padding:0 13px;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark);font-weight:700}
+.track-sheet-links a+a {background:var(--accent-yellow-soft);color:var(--accent-yellow-dark)}
+.track-sheet-license {display:inline-block;margin-top:10px;font-size:12px;text-decoration:underline;text-underline-offset:2px}
+.track-sheet h3 {margin:22px 0 8px;font-size:15px}
+.track-sheet-posts {display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.track-sheet-posts a {display:block;padding:11px 13px;border-radius:11px;background:#f0eee7;font-weight:600}
+@keyframes track-sheet-in {from{transform:translateY(35px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.track-sheet[open]{animation:none}}

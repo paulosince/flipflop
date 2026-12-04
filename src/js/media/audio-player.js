@@ -15,7 +15,7 @@ export function createAudioPlayer({audio,feed,posts,showToast}) {
     });
   }
   function fitTrackText(button, enabled) {
-    for (const line of button.querySelectorAll('.post-track-info > span')) {
+    for (const line of button.closest('.post-track')?.querySelectorAll('.post-track-info > span') || []) {
       const width = line.clientWidth;
       const overflow = enabled && width > 0 ? line.firstElementChild.offsetWidth - width : 0;
       if (overflow > 1) line.style.setProperty('--track-shift',`-${Math.ceil(overflow)}px`);
@@ -54,7 +54,7 @@ export function createAudioPlayer({audio,feed,posts,showToast}) {
   }
   document.addEventListener('click', (event) => { const track = event.target.closest('[data-seek]'); if (track) seek(track.dataset.seek, event); });
   window.addEventListener('resize', () => {
-    feed.querySelectorAll('.post-track[data-play-state="playing"]').forEach(button=>fitTrackText(button,true));
+    feed.querySelectorAll('.post-track [data-play-state="playing"]').forEach(button=>fitTrackText(button,true));
   });
   audio.addEventListener('timeupdate', syncPlayer);
   audio.addEventListener('play', syncPlayer);

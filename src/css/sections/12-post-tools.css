@@ -9,33 +9,36 @@
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;
   color:var(--ink);transition:background-color .22s,color .22s,transform .22s var(--ease);
 }
-.post-track {display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:5px;flex:1;min-width:0;text-align:left}
+.post-track {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:2px;flex:1;min-width:0;padding:0;text-align:left}
+.post-track-details {display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:5px;min-width:0;padding:5px 1px 5px 5px;text-align:left;background:none;border-radius:14px 0 0 14px}
+.post-track button {touch-action:manipulation}
+.post-track button:focus-visible {outline:2px solid #304918;outline-offset:-3px}
 .post-track-cover {display:grid;place-items:center;object-fit:cover;width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent-dark);font-size:16px}
 .post-track-info {display:grid;gap:3px;min-width:0}
 .post-track-info > span {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .post-track-info > span > span {display:inline-block}
 .post-track-artist {font-size:10px;font-weight:500;color:#525348}
-.post-track-control {display:grid;justify-items:center;gap:2px;min-width:37px;padding-inline:2px;color:#334715;font-size:9px}
+.post-track-control {display:grid;justify-items:center;gap:2px;align-content:center;min-width:44px;padding-inline:3px;border-radius:0 14px 14px 0;background:none;color:#334715;font-size:9px}
 .post-track-control svg,.post-source svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .post-track-control .track-play {fill:currentColor;stroke-width:0}
 .post-track-control .track-pause {display:none;stroke-width:2.7}
-.post-track[aria-pressed="true"] {background:color-mix(in srgb,var(--accent-soft) 83%,transparent)}
-.post-track[aria-pressed="true"] .track-play {display:none}
-.post-track[aria-pressed="true"] .track-pause {display:block}
+.post-track:has([aria-pressed="true"]) {background:color-mix(in srgb,var(--accent-soft) 83%,transparent)}
+.post-track:has([aria-pressed="true"]) .track-play {display:none}
+.post-track:has([aria-pressed="true"]) .track-pause {display:block}
 .post-source {display:grid;place-content:center;justify-items:center;gap:3px;padding-inline:8px;max-width:40%;text-align:center;background:color-mix(in srgb,var(--accent-yellow-soft) 73%,transparent);color:#493700}
 .post-source:only-child {display:flex;align-items:center;gap:6px;max-width:none;padding-inline:13px}
 .post-source:active,.post-track:active {transform:scale(.97)}
 .post-source:focus-visible,.post-track:focus-visible {outline:2px solid #304918;outline-offset:-3px}
-.post-track[aria-pressed="true"] .post-track-info [data-scroll-track] {text-overflow:clip}
-.post-track[aria-pressed="true"] [data-scroll-track] > span {animation:track-scroll 6s ease-in-out infinite alternate}
+.post-track:has([aria-pressed="true"]) .post-track-info [data-scroll-track] {text-overflow:clip}
+.post-track:has([aria-pressed="true"]) [data-scroll-track] > span {animation:track-scroll 6s ease-in-out infinite alternate}
 @keyframes track-scroll {
   0%,18% {transform:translateX(0)}
   82%,100% {transform:translateX(var(--track-shift))}
 }
 @media(prefers-reduced-motion:reduce){
   .post-source,.post-track {transition:none}
-  .post-track[aria-pressed="true"] .post-track-info [data-scroll-track] {text-overflow:ellipsis}
-  .post-track[aria-pressed="true"] [data-scroll-track] > span {animation:none}
+  .post-track:has([aria-pressed="true"]) .post-track-info [data-scroll-track] {text-overflow:ellipsis}
+  .post-track:has([aria-pressed="true"]) [data-scroll-track] > span {animation:none}
 }
 /* Let the image breathe above the caption without weakening text contrast at the foot. */
 .feed .flip-front:has(.scene-image)::after,
@@ -58,5 +61,5 @@
 @media(prefers-reduced-transparency:reduce){
   .post-track,.story-pause,.harbor-sound {background:white}
   .post-source {background:var(--accent-yellow-soft)}
-  .post-track[aria-pressed="true"],.harbor-sound[aria-pressed="true"] {background:var(--accent-soft)}
+  .post-track:has([aria-pressed="true"]),.harbor-sound[aria-pressed="true"] {background:var(--accent-soft)}
 }

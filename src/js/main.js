@@ -10,6 +10,7 @@ import {createVotes} from './social/votes.js';
 import {createInbox} from './social/inbox.js';
 import {createToast} from './core/toast.js';
 import {createAudioPlayer} from './media/audio-player.js';
+import {initTrackSheet} from './media/track-sheet.js';
 import {createFeedController} from './feed/controller.js';
 import {createNavigation} from './feed/navigation.js';
 import {arrangeDeck,FEED_CUBE_LIMIT} from './feed/deck-layout.js';
@@ -100,3 +101,4 @@ if(sharedReaderPage!==null)requestAnimationFrame(()=>{
 initComments({feed,rpc,user,showToast,login});
 initPwa({scroller,showToast});
 initHarbor(feed,showToast);
+initTrackSheet({feed,posts,base:import.meta.env.BASE_URL,demo:sharedParams.get('musica')});
