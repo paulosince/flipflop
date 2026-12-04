@@ -65,16 +65,23 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
   feed.addEventListener('pointerdown',event=>{
     const stack=event.target.closest('.deck-stack'),deck=stack?.closest('[data-deck]');
     if(arrival.frame?.contains(event.target))stopArrival();
+    const interactive=event.target.closest('button,a,input,textarea,select,[contenteditable="true"]');
+    const disclosure=interactive?.hasAttribute('data-caption-more');
     if(!stack||stack.classList.contains('paging')||!event.isPrimary||event.button||drag||
-       event.target.closest('button,a,.flip-back,input,textarea,.visual-caption.is-expanded'))return;
+       event.target.closest('.flip-back')||(interactive&&!disclosure))return;
+    const now=performance.now();
     stopArrival();
-    drag={stack,deck,id:event.pointerId,x:event.clientX,y:event.clientY,time:performance.now(),lastX:event.clientX,lastTime:performance.now(),velocity:0};
-    stack.setPointerCapture(event.pointerId);
+    drag={stack,deck,id:event.pointerId,x:event.clientX,y:event.clientY,time:now,lastX:event.clientX,lastTime:now,velocity:0,
+      canTapCard:!disclosure&&!event.target.closest('[data-slide-caption].is-expanded')};
   });
-  feed.addEventListener('pointermove',event=>{
+  window.addEventListener('pointermove',event=>{
     if(drag?.id!==event.pointerId)return;
     const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
-    if(!drag.axis&&Math.max(Math.abs(dx),Math.abs(dy))>9)drag.axis=Math.abs(dx)>1.35*Math.abs(dy)?'x':'y';
+    if(!drag.axis&&Math.max(Math.abs(dx),Math.abs(dy))>9){
+      drag.axis=Math.abs(dx)>1.35*Math.abs(dy)?'x':'y';
+      // A press can still be a tap or a native vertical scroll. Claim only a lateral swipe.
+      if(drag.axis==='x'&&drag.stack.isConnected)drag.stack.setPointerCapture(event.pointerId);
+    }
     if(drag.axis!=='x'||!drag.deck)return;
     const now=performance.now();
     drag.velocity=(event.clientX-drag.lastX)/Math.max(1,now-drag.lastTime);
@@ -87,8 +94,11 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
   });
   function release(event){
     if(drag?.id!==event.pointerId)return;
+    // Touch has implicit capture on the original child. Its loss when we transfer
+    // capture to the stack is not the end of the gesture.
+    if(event.type==='lostpointercapture'&&event.target!==drag.stack)return;
     const gesture=drag;drag=null;
-    const {stack,deck,x,y,time,axis,cube}=gesture;
+    const {stack,deck,x,y,time,axis,cube,canTapCard}=gesture;
     const dx=event.clientX-x,dy=event.clientY-y;
     if(cube){
       const fast=performance.now()-gesture.lastTime<100&&Math.abs(gesture.velocity)>.5&&Math.sign(gesture.velocity)===Math.sign(dx);
@@ -101,13 +111,13 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
       if(-dx>=stack.clientWidth*.8*.32||(fast&&-dx>24))continueReading(deck);
       return;
     }
-    if(event.type!=='pointerup'||axis||Math.hypot(dx,dy)>9||performance.now()-time>400)return;
+    if(event.type!=='pointerup'||axis||!canTapCard||!stack.isConnected||Math.hypot(dx,dy)>9||performance.now()-time>400)return;
     if(!reader.isOpen()){reader.open(stack.closest('.post-card'));return;}
     if(!deck)return;
     const fraction=(x-stack.getBoundingClientRect().left)/stack.offsetWidth;
     if(fraction<.4||fraction>.6)turn(deck,(slides.get(deck.dataset.deck)||0)+(fraction<.4?-1:1));
   }
-  for(const type of ['pointerup','pointercancel','lostpointercapture'])feed.addEventListener(type,release);
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(type,release);
   function tick() {
     const now = performance.now(), delta = Math.min(now-last,200);
     last = now;
