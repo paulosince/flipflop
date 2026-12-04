@@ -30,3 +30,15 @@ O workflow em `.github/workflows/pages.yml` publica a pasta `dist` no GitHub Pag
 ## Conteúdo de áudio
 
 As quatro trilhas instrumentais da edição de 3 de dezembro de 2026 foram sintetizadas para o Flip Flop. As composições e gravações estão sob CC0 1.0. Os créditos acompanham as faixas em [public/music/CC0.txt](public/music/CC0.txt).
+
+### Teste fechado
+
+O GitHub Pages entrega somente um aviso enquanto `.github/pages-hold/index.html`
+existir. A publicação da aplicação não é retomada por commits normais. Para
+retomar, remova o diretório `.github/pages-hold/` somente após aprovação explícita
+de abertura ao público. O código e os dados não são alterados por essa pausa.
+
+No Mac, rode `npm ci` e `npm run dev -- --host 0.0.0.0` em uma rede Wi-Fi de
+confiança e, no iPhone conectado à mesma rede, abra o endereço **Network** exibido
+pelo Vite. A ficha de teste Apple Music/Spotify abre com `?musica=beautiful-things`.
+Não exponha essa porta na internet; use o servidor só durante a sessão de teste.
