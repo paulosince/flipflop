@@ -1,0 +1,62 @@
+name: Deploy private Flip Flop beta
+on:
+  push:
+    branches: [admin-music-test]
+    paths:
+      - '.github/workflows/cloudflare-beta.yml'
+permissions:
+  contents: read
+concurrency:
+  group: flipflop-private-beta
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: flipflop-beta
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Assemble and validate the private beta
+        run: |
+          set -eu
+          export FLIPFLOP_BOOTSTRAP=1
+          node deploy/cloudflare/build-beta.mjs
+          mv deploy/cloudflare/out deploy/cloudflare/placeholder-package
+          unset FLIPFLOP_BOOTSTRAP
+          node deploy/cloudflare/build-beta.mjs
+          test -s deploy/cloudflare/out/flipflop/music/linha-de-luz.mp3
+          test -s deploy/cloudflare/out/beta-login.js
+          mv deploy/cloudflare/out deploy/cloudflare/final-package
+      - name: Deploy and verify protected placeholder; then deploy and verify the beta
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.FLIPFLOP_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ab68304bafbca07f5601a45d7f1fa776
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -eu
+          test -n "$CLOUDFLARE_API_TOKEN"
+          base=https://flipflop-beta.paulo-since.workers.dev
+          mv deploy/cloudflare/placeholder-package deploy/cloudflare/out
+          npx --yes wrangler@4.171.0 deploy --config deploy/cloudflare/wrangler.json
+          for attempt in $(seq 1 12); do
+            status=$(curl --max-time 10 -sS -o /dev/null -w '%{http_code}' "$base/flipflop/music/prova.txt")
+            if [ "$status" = 401 ]; then break; fi
+            sleep 5
+          done
+          test "$status" = 401
+          curl --max-time 12 -fsS "$base/beta-entrar" | grep -F 'Continuar com Google' >/dev/null
+          mv deploy/cloudflare/out deploy/cloudflare/verified-placeholder
+          mv deploy/cloudflare/final-package deploy/cloudflare/out
+          npx --yes wrangler@4.171.0 deploy --config deploy/cloudflare/wrangler.json
+          for path in /flipflop/manifest.webmanifest /flipflop/music/linha-de-luz.mp3 /flipflop/sw.js; do
+            test "$(curl --max-time 12 -sS -o /dev/null -w '%{http_code}' "$base$path")" = 401
+          done
+          curl --max-time 12 -fsS "$base/beta-login.js" -o /dev/null
