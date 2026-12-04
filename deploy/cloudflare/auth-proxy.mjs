@@ -77,19 +77,21 @@ export async function proxyBetaAuth(req,url,fetcher,securityHeaders){
     headers.set('content-type','application/json');
     body='{}';
   }
+  let stage='request';
   try {
     const res=await fetcher(upstream.href,{method,headers,body,redirect:'error',signal:AbortSignal.timeout(12000)});
-    if([301,302,303,307,308].includes(res.status))return reply(502);
+    if([301,302,303,307,308].includes(res.status))return reply(502,null,{'x-beta-auth-stage':'redirect'});
+    stage='headers';
     const out=new Headers(securityHeaders);
     for(const key of ['content-type','set-auth-jwt']){
       const value=res.headers.get(key);
       if(value)out.set(key,value);
     }
-    const setCookies=typeof res.headers.getSetCookie==='function'?res.headers.getSetCookie():res.headers.getAll('Set-Cookie');
+    const setCookies=typeof res.headers.getAll==='function'?res.headers.getAll('Set-Cookie'):res.headers.getSetCookie();
     for(const raw of setCookies){
       const cookie=rewriteCookie(raw);
       if(cookie)out.append('set-cookie',cookie);
     }
     return new Response(res.body,{status:res.status,headers:out});
-  }catch{return reply(502,JSON.stringify({message:'Não foi possível confirmar a sessão agora.'}),{'content-type':'application/json'});}
+  }catch{return reply(502,JSON.stringify({message:'Não foi possível confirmar a sessão agora.'}),{'content-type':'application/json','x-beta-auth-stage':stage});}
 }
