@@ -1,14 +1,19 @@
 import { createInternalNeonAuth } from '@neon/auth';
-import { betaDestination } from './auth-proxy.mjs';
+
 
 const button=document.querySelector('#beta-google'),message=document.querySelector('#beta-status');
 const current=new URL(location.href);
 const returning=current.searchParams.get('retorno')==='google'||current.searchParams.has('neon_auth_session_verifier');
 const failed=current.searchParams.get('retorno')==='erro'||current.searchParams.has('error');
-const next=betaDestination(current.searchParams.get('next'),location.origin);
+function betaDestination(value){
+  if(!value||!value.startsWith('/')||value.startsWith('//')||value.includes('\\'))return '/flipflop/';
+  const p=new URL(value,location.origin);
+  return p.origin===location.origin&&p.pathname.startsWith('/flipflop/')?p.pathname+p.search:'/flipflop/';
+}
+const next=betaDestination(current.searchParams.get('next'));
 const compactJwt=/^[\w-]+\.[\w-]+\.[\w-]+$/;
 let neon;
-try {neon=createInternalNeonAuth(new URL('/beta-auth',location.origin).href);}
+try {neon=createInternalNeonAuth(import.meta.env.VITE_NEON_AUTH_URL);}
 catch {message.textContent='Não foi possível carregar o acesso. Atualize a página e tente novamente.';}
 
 function finish() {
@@ -46,7 +51,10 @@ if(neon){
     try {
       const callbackURL=new URL('/beta-entrar',location.origin);
       callbackURL.searchParams.set('next',next);
-      const {data,error}=await neon.adapter.signIn.social({provider:'google',callbackURL:callbackURL.href});
+      callbackURL.searchParams.set('retorno','google');
+      const errorCallbackURL=new URL(callbackURL);
+      errorCallbackURL.searchParams.set('retorno','erro');
+      const {data,error}=await neon.adapter.signIn.social({provider:'google',callbackURL:callbackURL.href,errorCallbackURL:errorCallbackURL.href});
       if(error||!data?.url)throw new Error('Google indisponível');
       // The SDK normally performs the navigation; keep an explicit fallback.
       if(!data.redirect)location.assign(data.url);

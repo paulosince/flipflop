@@ -1,7 +1,7 @@
 import { createInternalNeonAuth } from '@neon/auth';
 
 const isBeta = import.meta.env.VITE_FLIPFLOP_BETA === 'true';
-const authUrl = isBeta ? new URL('/beta-auth', location.origin).href : import.meta.env.VITE_NEON_AUTH_URL;
+const authUrl = import.meta.env.VITE_NEON_AUTH_URL;
 let session;
 let client = null;
 export async function accessToken() {

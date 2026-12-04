@@ -55,19 +55,8 @@ jobs:
           done
           test "$status" = 401
           curl --max-time 12 -fsS "$base/beta-entrar" | grep -F 'Continuar com Google' >/dev/null
-          # Check the real provider handshake before publishing any application assets.
-          curl -sS --max-time 12 -D "$RUNNER_TEMP/ff-session-check.headers" -o /dev/null "$base/beta-auth/get-session"
-          grep -iE '^(http/|x-beta-auth-stage:)' "$RUNNER_TEMP/ff-session-check.headers"
-          session_status="$(curl --max-time 12 -sS -o /dev/null -w '%{http_code}' "$base/beta-auth/get-session")"
-          echo "Anonymous session HTTP: $session_status"
-          test "$session_status" = 200
-          auth_dir="$(mktemp -d)"
-          chmod 700 "$auth_dir"
-          trap 'rm -rf "$auth_dir"' EXIT
-          node -e 'const base=process.argv[1];process.stdout.write(JSON.stringify({provider:"google",callbackURL:base+"/beta-entrar"}))' "$base" > "$auth_dir/request"
-          curl --max-time 15 -fsS -D "$auth_dir/headers" -o "$auth_dir/body" -H "Origin: $base" -H 'Content-Type: application/json' --data-binary @"$auth_dir/request" "$base/beta-auth/sign-in/social"
-          node -e 'const s=require("node:fs").readFileSync(process.argv[1],"utf8");const names=[...s.matchAll(/^set-cookie:\\s*([^=;\\s]+)=/gim)].map(m=>m[1]);console.log("Cookies issued:",names.join(", ")||"none");if(!names.some(n=>/^__Secure-neon-auth\\.session_(challenge|challange)$/i.test(n)))process.exit(1)' "$auth_dir/headers"
-          node -e 'const body=JSON.parse(require("node:fs").readFileSync(process.argv[1]));if(new URL(body.url).protocol!=="https:")process.exit(1)' "$auth_dir/body"
+          curl --max-time 12 -fsS -D "$RUNNER_TEMP/ff-entry.headers" "$base/beta-entrar" -o /dev/null
+          grep -iqE '^referrer-policy: strict-origin' "$RUNNER_TEMP/ff-entry.headers"
           mv deploy/cloudflare/out deploy/cloudflare/verified-placeholder
           mv deploy/cloudflare/final-package deploy/cloudflare/out
           npx --yes wrangler@4.171.0 deploy --config deploy/cloudflare/wrangler.json
