@@ -14,12 +14,12 @@ body{background:var(--paper)}
 .mobile-nav-item{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:auto;height:56px;padding:4px 0;border-radius:14px;background:transparent;color:#858392;font-size:9px;font-weight:650;letter-spacing:-.1px;white-space:nowrap;transition:background .24s,color .24s,transform .24s var(--ease)}
 .mobile-nav-item .tab-icon{display:grid;place-items:center;height:24px;font-size:21px;line-height:1}
 .mobile-nav-item .tab-icon svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.mobile-nav-item.active{background:#e8e8ff;color:var(--accent-dark);transform:translateY(-2px)}
+.mobile-nav-item.active{background:var(--accent-soft);color:var(--accent-dark);transform:translateY(-2px)}
 .mobile-nav-item:last-child{width:auto;height:56px;border-radius:14px;background:transparent;color:#858392;font-family:inherit;font-size:9px;font-style:normal}
-.mobile-nav-item:last-child.active{outline:0;background:#e8e8ff;color:var(--accent-dark)}
+.mobile-nav-item:last-child.active{outline:0;background:var(--accent-soft);color:var(--accent-dark)}
 .route-state{padding:30px 0;animation:rise-in .4s var(--ease) both}
 .route-state-card{display:grid;justify-items:center;gap:10px;max-width:420px;margin:12px auto;padding:36px 22px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);text-align:center}
-.route-state-card>span{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:#e8e8ff;color:var(--accent-dark);font-size:24px}
+.route-state-card>span{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:var(--accent-soft);color:var(--accent-dark);font-size:24px}
 .route-state-card p{margin:0;font:21px/1.2 Georgia,serif;color:var(--ink)}
 .route-state-card small{max-width:280px;color:var(--muted);font-size:11px;line-height:1.5}
 .empty-state{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px 20px;text-align:center}

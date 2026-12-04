@@ -78,3 +78,9 @@
 .vote-plume {z-index:6;overflow:visible}
 .vote-plume .vote-particle.click-reaction {font-size:32px;top:0;left:0}
 @media(prefers-reduced-motion:reduce){.vote-plume .vote-particle {display:none}}
+
+/* Keep idle controls neutral over photos; only selected reactions use the brand colors. */
+.feed .reaction-strip.card-social button[data-vote="1"][aria-pressed="true"] {color:var(--accent)}
+.feed .reaction-strip.card-social button[data-vote="-1"][aria-pressed="true"] {color:var(--accent-yellow)}
+.feed .editorial-paper-visual .reaction-strip.card-social button[data-vote="1"][aria-pressed="true"] {color:var(--accent-dark)}
+.feed .editorial-paper-visual .reaction-strip.card-social button[data-vote="-1"][aria-pressed="true"] {color:var(--accent-yellow-dark)}

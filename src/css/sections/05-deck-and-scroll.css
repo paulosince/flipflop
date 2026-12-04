@@ -26,8 +26,18 @@
   position:fixed;inset:0 0 auto;width:100%;max-width:none;margin:0;
   height:calc(64px + env(safe-area-inset-top));
   padding:env(safe-area-inset-top) max(18px,calc((100vw - 680px)/2)) 0;
-  box-sizing:border-box;background:transparent;border:0;
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  z-index:9;isolation:isolate;box-sizing:border-box;background:transparent;border:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink);
+}
+/* Match the white iOS status area; feather both the white and the blur into the feed. */
+.topbar::before {
+  --header-fade:linear-gradient(to bottom,#fff 0 env(safe-area-inset-top),
+    #fffffff8 calc(env(safe-area-inset-top) + 30px),
+    #ffffffcc calc(env(safe-area-inset-top) + 49px), #fff0 100%);
+  content:"";position:absolute;inset:0 0 -18px;z-index:-1;pointer-events:none;
+  background:var(--header-fade);
+  -webkit-mask-image:var(--header-fade);mask-image:var(--header-fade);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
 }
 .topbar-brand {font-size:24px;font-weight:550;letter-spacing:-.8px}
 .topbar-brand span {position:absolute;left:50%;transform:translateX(-50%)}
@@ -65,8 +75,10 @@ html {background:#51473f}
 
 .feed .post-card:not(:first-child) .deck .scene-image {object-position:center top}
 
-.header-account {min-height:36px;padding:0 14px;border:1px solid white;border-radius:999px;background:transparent;color:inherit;font:600 15px/1 system-ui}
-.home-feed .header-account {color:white}
+.header-account {min-height:36px;padding:0 14px;border:1px solid transparent;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark);font:600 15px/1 system-ui}
+.home-feed .topbar-brand {color:var(--ink)}
+.header-account:active {background:var(--accent)}
+.header-account:focus-visible,.mobile-nav-item:focus-visible {outline:2px solid var(--accent-dark);outline-offset:2px}
 
 /* Align the visible stack below the header, including the first deck's inset. */
 html:has(.home-feed) {

@@ -5,9 +5,8 @@ export function initAmbient({feed,scroller,onFocus}) {
   ambient.setAttribute('aria-hidden', 'true');
   document.body.prepend(ambient);
   const header = document.querySelector('.topbar');
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
   const colorBands = new WeakMap();
-  let tone=[184,177,171], targetTone=tone.slice(), toneFrame=0,lastToneTime=0,lastMetaTime=0;
+  let tone=[184,177,171], targetTone=tone.slice(), toneFrame=0,lastToneTime=0;
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   function paintTone(now){
     toneFrame=0;
@@ -18,10 +17,7 @@ export function initAmbient({feed,scroller,onFocus}) {
     const done=tone.every((v,i)=>Math.abs(v-targetTone[i])<.6);
     if(done)tone=targetTone.slice();
     const color='rgb('+tone.map(Math.round).join(',')+')';
-    document.documentElement.style.setProperty('--header-tone',color);
-    if(themeMeta&&(done||now-lastMetaTime>=100)){
-      themeMeta.content=color;lastMetaTime=now;
-    }
+    document.documentElement.style.setProperty('--ambient-tone',color);
     if(!done)toneFrame=requestAnimationFrame(paintTone);
     else lastToneTime=0;
   }

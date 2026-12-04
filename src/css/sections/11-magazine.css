@@ -28,7 +28,7 @@
   justify-self:end;text-align:right;font:800 clamp(15px,4.6vw,20px)/1 system-ui;letter-spacing:-.8px;white-space:nowrap;
 }
 .magazine-progress {position:absolute;bottom:-1px;inset-inline:0;height:2px;pointer-events:none}
-.magazine-progress i {display:block;width:0;height:100%;background:#963d2c}
+.magazine-progress i {display:block;width:0;height:100%;background:var(--accent-yellow-dark)}
 .magazine-scroll {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#f7f3e8}
 .magazine-story {max-width:700px;margin:auto;padding-bottom:34px}
 .magazine-title {padding:24px 24px 18px}
@@ -167,7 +167,7 @@ body.immersive-feed .story-bars [data-story-more] {display:none}
   border-radius:18px;padding:3px 0;background:transparent;color:inherit;
   -webkit-tap-highlight-color:transparent;
 }
-.magazine-actions button:active {background:#eee5d7}
+.magazine-actions button:active {background:var(--accent-soft)}
 .magazine-actions button:focus-visible {outline:1px solid #876b57;outline-offset:-2px}
 .magazine-actions svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .magazine-action-label {font:600 clamp(9px,2.8vw,11px)/1.15 system-ui}
@@ -188,3 +188,6 @@ body.immersive-feed .story-bars [data-story-more] {display:none}
 .comments-inline .comments-form textarea {border-color:#d5c9ba;font-size:16px}
 .comments-inline .comments-form button {background:#5a4236}
 .comments-inline .comments-quick button {font-size:18px;padding:2px 0}
+
+.magazine-actions button[data-vote="1"][aria-pressed="true"] {background:var(--accent-soft);color:var(--accent-dark)}
+.magazine-actions button[data-vote="-1"][aria-pressed="true"] {background:var(--accent-yellow-soft);color:var(--accent-yellow-dark)}
