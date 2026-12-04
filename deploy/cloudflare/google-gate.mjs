@@ -29,7 +29,48 @@ async function authorized(token,{fresh=false,fetcher=fetch,now=Date.now()}={}){
     return 204;
   } catch{return 503;}
 }
-const page='<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flip Flop · Beta privado</title><style>body{font:1rem system-ui;background:#f8fbf5;color:#153b2b;margin:0;min-height:100svh;display:grid;place-items:center}main{padding:2rem;width:min(88vw,23rem);box-sizing:border-box}button{border:0;border-radius:.85rem;padding:.8rem 1rem;background:#c8eb93;color:#153b2b;font:inherit;font-weight:700}</style><main><h1>Flip Flop</h1><p>Beta privado</p><button id="beta-google">Continuar com Google</button><p id="beta-status" role="status"></p></main><script type="module" src="/beta-login.js"></script></html>';
+const publicBrandFiles=new Set(['/beta-login.js','/beta-icon.png','/beta-icon-512.png','/beta.webmanifest']);
+const page=`<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfcf7">
+<meta name="apple-mobile-web-app-title" content="Flip Flop">
+<link rel="apple-touch-icon" href="/beta-icon.png">
+<link rel="icon" type="image/png" href="/beta-icon.png">
+<link rel="manifest" href="/beta.webmanifest">
+<title>Flip Flop · Beta privado</title>
+<style>
+:root{color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#183a2a;background:#fbfcf7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 15% 26%,#e4f3ce 0%,transparent 52%),radial-gradient(ellipse at 87% 68%,#fff4ba 0%,transparent 49%),#fbfcf7}
+main{text-align:center;inline-size:min(100%,26rem);padding:clamp(1.45rem,6vw,2.65rem);background:#ffffffd9;border:1px solid #fff;border-radius:2rem;box-shadow:0 18px 60px #34481512}
+img.mark{display:block;width:87px;height:87px;border-radius:23px;margin:0 auto 1.15rem;box-shadow:0 5px 18px #153d2015}
+.badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.77rem;font-weight:700;padding:.38rem .66rem;background:#edf6df;border-radius:99px;color:#3e5a2b}
+.badge:before{content:"";inline-size:.38rem;block-size:.38rem;border-radius:50%;background:#6c9e47}
+h1{font-size:clamp(2.3rem,9vw,3.3rem);letter-spacing:-.085em;line-height:1.04;margin:.65rem 0 .65rem;font-weight:830}
+.intro{margin:0 auto;max-width:23ch;color:#4d5b4e;line-height:1.5}
+button{width:100%;min-height:48px;margin-top:1.4rem;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;border:1px solid #747775;border-radius:999px;background:#fff;color:#1f1f1f;font:600 .92rem Roboto,Arial,sans-serif;cursor:pointer}
+button svg{flex:none;width:18px;height:18px}
+button:hover{background:#f7f8f8}
+button:focus-visible{outline:3px solid #82a65f;outline-offset:3px}
+button:disabled{opacity:.65;cursor:progress}
+#beta-status{font-size:.81rem;color:#4d5b4e;line-height:1.45;min-height:1.3rem;margin:.62rem 0 0}
+@media(prefers-reduced-motion:no-preference){main{animation:arrival .3s ease-out both}@keyframes arrival{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body><main>
+<img class="mark" src="/beta-icon.png" width="87" height="87" alt="">
+<span class="badge">Beta privado</span>
+<h1>flip flop</h1>
+<p class="intro">O app ainda não está aberto ao público.</p>
+<button id="beta-google" type="button" disabled>
+<svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.43h11a9.4 9.4 0 0 1-4.08 6.17v5.14h6.6c3.86-3.56 6.09-8.77 6.09-14.82z"/><path fill="#34A853" d="M24 44c5.51 0 10.13-1.82 13.51-4.91l-6.6-5.14c-1.82 1.22-4.15 1.95-6.91 1.95-5.33 0-9.85-3.6-11.47-8.44H5.74v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.53 27.46a12.06 12.06 0 0 1 0-6.92v-5.3H5.74a20.03 20.03 0 0 0 0 17.52l6.79-5.3z"/><path fill="#EA4335" d="M24 12.1c3 0 5.66 1.03 7.78 3.05l5.83-5.83C34.08 5.97 29.49 4 24 4A20 20 0 0 0 5.74 15.24l6.79 5.3C14.15 15.7 18.67 12.1 24 12.1z"/></svg>
+<span>Continuar com Google</span></button>
+<p id="beta-status" role="status">Carregando o acesso de teste…</p>
+<noscript>Ative o JavaScript para entrar no beta.</noscript>
+</main><script type="module" src="/beta-login.js"></script></body></html>`;
 async function asset(req,env,u) {
   const range=req.method==='GET'&&/\.(mp3|m4a)$/i.test(u.pathname) ? req.headers.get('range') : null;
   const h=new Headers(req.headers);
@@ -57,7 +98,7 @@ export function createGate(fetcher=fetch) {return {async fetch(req,env){
     'content-type':'text/html;charset=utf-8',
     'content-security-policy':"default-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://ep-wandering-cell-bdy7o5ks.neonauth.c-8.us-east-2.aws.neon.tech; frame-src https://ep-wandering-cell-bdy7o5ks.neonauth.c-8.us-east-2.aws.neon.tech; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
   });
-  if(u.pathname==='/beta-login.js'&&['GET','HEAD'].includes(req.method))return asset(req,env,u);
+  if(publicBrandFiles.has(u.pathname)&&['GET','HEAD'].includes(req.method))return asset(req,env,u);
   if(['/beta/session','/beta/sair'].includes(u.pathname)){
     if(req.method!=='POST')return respond(null,405,{allow:'POST'});
     if(req.headers.get('origin')!==u.origin)return respond(null,403);

@@ -1,8 +1,9 @@
 import { createInternalNeonAuth } from '@neon/auth';
-const neon=createInternalNeonAuth(import.meta.env.VITE_NEON_AUTH_URL);
 const button=document.querySelector('#beta-google'),message=document.querySelector('#beta-status');
-const current=new URL(location.href);
-const requested=current.searchParams.get('next')||'/flipflop/';
+let neon;
+try {neon=createInternalNeonAuth(import.meta.env.VITE_NEON_AUTH_URL);}
+catch {message.textContent='Não foi possível carregar o acesso. Atualize a página e tente novamente.';}
+const requested=new URL(location.href).searchParams.get('next')||'/flipflop/';
 function nextPath(value) {
   if(!value.startsWith('/')||value.startsWith('//')||value.includes('\\'))return '/flipflop/';
   const p=new URL(value,location.origin);
@@ -20,8 +21,12 @@ async function resume(){
     else message.textContent='Não foi possível confirmar a sessão. Tente novamente.';
   } catch {message.textContent='Não foi possível confirmar a sessão. Tente novamente.';}
 }
+if(neon){
+button.disabled=false;
+message.textContent='Apenas para a conta autorizada.';
 button.addEventListener('click',async()=>{
   button.disabled=true;
+  message.textContent='Abrindo o Google…';
   try {
     const {error}=await neon.adapter.signIn.social({provider:'google',callbackURL:location.origin+'/beta-entrar?'+new URLSearchParams({next:nextPath(requested)})});
     if(error)throw error;
@@ -30,3 +35,4 @@ button.addEventListener('click',async()=>{
   finally {button.disabled=false;}
 });
 resume();
+}

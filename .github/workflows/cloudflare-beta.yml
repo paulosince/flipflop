@@ -34,6 +34,8 @@ jobs:
           node deploy/cloudflare/build-beta.mjs
           test -s deploy/cloudflare/out/flipflop/music/linha-de-luz.mp3
           test -s deploy/cloudflare/out/beta-login.js
+          test -s deploy/cloudflare/out/beta-icon.png
+          if grep -q "process.env.NODE_ENV" deploy/cloudflare/out/beta-login.js; then exit 1; fi
           mv deploy/cloudflare/out deploy/cloudflare/final-package
       - name: Deploy and verify protected placeholder; then deploy and verify the beta
         env:
@@ -60,3 +62,4 @@ jobs:
             test "$(curl --max-time 12 -sS -o /dev/null -w '%{http_code}' "$base$path")" = 401
           done
           curl --max-time 12 -fsS "$base/beta-login.js" -o /dev/null
+          curl --max-time 12 -fsS "$base/beta-icon.png" -o /dev/null

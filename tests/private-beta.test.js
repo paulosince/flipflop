@@ -18,7 +18,12 @@ test('private beta gates every app asset on the existing Google admin session', 
   const request=(path,init={})=>gate.fetch(new Request(base+path,init),env);
   const exchange=(token,origin=base)=>request('/beta/session',{method:'POST',headers:{origin,authorization:'Bearer '+token}});
   assert.equal((await request('/')).status,303);
-  assert.equal((await request('/beta-entrar')).status,200);
+  const entry=await request('/beta-entrar');
+  assert.equal(entry.status,200);
+  assert.match(await entry.text(), /rel="apple-touch-icon" href="\/beta-icon.png"/);
+  assert.equal((await request('/beta-icon.png')).status,200);
+  assert.equal((await request('/beta.webmanifest')).status,200);
+  assert.equal((await request('/flipflop/icon-camera-180.png')).status,401);
   assert.equal((await request('/beta-login.js')).status,200);
   for(const p of ['/flipflop/sw.js','/flipflop/assets/main.js','/flipflop/music/test.mp3','/flipflop/manifest.webmanifest'])assert.equal((await request(p)).status,401);
   assert.equal((await exchange('bogus')).status,401);
