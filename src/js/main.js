@@ -16,6 +16,7 @@ import {createNavigation} from './feed/navigation.js';
 import {arrangeDeck,FEED_CUBE_LIMIT} from './feed/deck-layout.js';
 import {initAmbient} from './feed/ambient.js';
 import {createAccountUI} from './auth/account-ui.js';
+import {createAdminMusic} from './auth/admin-music.js';
 import {createPostActions} from './posts/actions.js';
 import {initPwa} from './core/pwa.js';
 import {revealFeed} from './core/launch.js';
@@ -64,8 +65,12 @@ subscribe(state=>{
 });
 
 const magazineComments=initComments({feed,rpc,user,showToast,login,inline:true});
+const tracks=initTrackSheet({feed,posts,base:import.meta.env.BASE_URL});
+const adminMusic=createAdminMusic({rpc,tracks,button:document.querySelector('#admin-music-test'),
+  demo:sharedParams.get('musica'),showToast,closeAccount(){document.querySelector('#auth-modal').hidden=true;}});
 const account=createAccountUI({reading,showToast,onUser(next){
   currentUser=next;
+  adminMusic.accountChanged(next);
   votes.accountChanged(next);
   magazineComments.refresh();
   if(getState().view==='messages')showInbox();
@@ -101,4 +106,3 @@ if(sharedReaderPage!==null)requestAnimationFrame(()=>{
 initComments({feed,rpc,user,showToast,login});
 initPwa({scroller,showToast});
 initHarbor(feed,showToast);
-initTrackSheet({feed,posts,base:import.meta.env.BASE_URL,demo:sharedParams.get('musica')});

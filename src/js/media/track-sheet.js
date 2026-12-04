@@ -1,18 +1,10 @@
-// This test record is a catalog reference, never an audio source or a post soundtrack.
-const providerDemo = {
-  id:'beautiful-things', name:'Beautiful Things (Slowed Down)', artist:'Benson Boone',
-  links:[
-    ['Apple Music','https://music.apple.com/br/song/beautiful-things-slowed-down/1732575549'],
-    ['Spotify','https://open.spotify.com/track/2WkqbfeY2YnhWcuAdIjQOx'],
-  ],
-};
-
 export function relatedTrackPosts(posts, trackId, currentId) {
   if (!trackId) return [];
   return posts.filter(post=>post.trackId===trackId && post.id!==currentId);
 }
 
-export function initTrackSheet({feed,posts,base,demo}) {
+export function initTrackSheet({feed,posts,base}) {
+  let adminDemoOpen=false;
   const dialog=document.createElement('dialog');
   dialog.className='track-sheet';
   dialog.setAttribute('aria-labelledby','track-sheet-title');
@@ -64,6 +56,7 @@ export function initTrackSheet({feed,posts,base,demo}) {
       }
       panel.append(list);
     }
+    adminDemoOpen=isDemo;
     dialog.replaceChildren(panel);
     dialog.scrollTop=0;
     if(!dialog.isConnected)document.body.append(dialog);
@@ -77,5 +70,8 @@ export function initTrackSheet({feed,posts,base,demo}) {
     open({name:post.trackName||post.title,artist:post.trackArtist||'Áudio do post',cover:post.trackCover,license:post.trackLicense},
       relatedTrackPosts(posts,post.trackId,post.id));
   });
-  if(demo===providerDemo.id)open(providerDemo,[],true);
+  return {
+    openAdminDemo(track){if(track?.id==='beautiful-things')open(track,[],true);},
+    closeAdminDemo(){if(adminDemoOpen && dialog.open){dialog.close();dialog.replaceChildren();}adminDemoOpen=false;},
+  };
 }
