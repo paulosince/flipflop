@@ -140,7 +140,7 @@ export function createMagazineReader({comments,voteCount,react,share}){
             ${photo?transcribedPhoto(photo,i!==(fromPage??0)):''}
             <div class="magazine-copy">${paragraphs.slice(i===0?1:0).map((line,j)=>`<p${i===0&&j===0?' class="magazine-lead"':''}>${esc(line)}</p>`).join('')}</div>
           </section>`).join('')}
-          ${mag.source?`<aside class="magazine-copy magazine-transcribed-source"><a class="magazine-inline-source" href="${esc(mag.source)}" target="_blank" rel="noopener noreferrer">Relato original de Laila · ${esc(mag.outlet)} ↗</a></aside>`:''}
+          ${mag.source?`<aside class="magazine-copy magazine-transcribed-source"><a class="magazine-inline-source" href="${esc(mag.source)}" target="_blank" rel="noopener noreferrer">Relato original de Laila · ${esc(mag.outlet)}</a></aside>`:''}
           ${commentSection}
         </article>`;
       }else{
