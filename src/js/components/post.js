@@ -9,23 +9,46 @@ export function renderPost(post, state) {
   const liked = state.liked.includes(post.id);
   const note = state.notes?.[post.id] ?? '';
   const source = post.sourceInfo;
+  const hasText = value => typeof value === 'string' && value.trim().length > 0;
+  const publicUrl = value => {
+    if (!hasText(value)) return '';
+    try {
+      const url = new URL(value);
+      return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+    } catch { return ''; }
+  };
+  const sourceUrl = publicUrl(source?.url);
+  const mainSource = source && (sourceUrl || (hasText(source.work) && hasText(source.author)));
+  const seen = new Set(sourceUrl ? [sourceUrl] : []);
+  const related = [...(post.readings || []),
+    {url:post.source,title:'Fonte original'},
+    {url:post.magazine?.source,title:post.magazine?.outlet || 'Relato original'},
+  ].flatMap(item => {
+    const url = publicUrl(item?.url);
+    if (!url || seen.has(url) || /^https?:\/\/(www\.)?openlibrary\.org\/search(?:[/?#]|$)/i.test(url)) return [];
+    seen.add(url);
+    return [{...item,url}];
+  });
+  const hasSources = Boolean(mainSource || related.length);
   const credit = source?.credit || (post.book || ['cobra','teseu','wald'].includes(post.visual) ? 'Ilustrações editoriais geradas por IA.' : '');
-  const related = (post.readings || []).filter(item => item.url !== source?.url && !item.url.includes('openlibrary.org/search'));
   const sourceTitle = post.turnLabel === 'o livro' ? 'Sobre o livro' : post.turnLabel === 'a pesquisa' ? 'Sobre a pesquisa' : 'Sobre a fonte';
-  const backDetails = source ? `
-    <div class="source-heading"><a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer"><img loading="lazy" class="source-cover" src="${escapeHtml(source.cover)}" alt="Fonte: ${escapeHtml(source.work)}"></a>
-    <div><p>${escapeHtml(source.author)}</p><h3>${escapeHtml(source.work)}</h3></div></div>
+  const sourceCover = mainSource && source.cover ? `<img loading="lazy" class="source-cover" src="${escapeHtml(source.cover)}" alt="">` : '';
+  const backDetails = `
+    ${mainSource ? `
+    <div class="source-heading">
+      ${sourceCover && sourceUrl ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer" aria-label="Consultar ${escapeHtml(source.work || 'a fonte')}">${sourceCover}</a>` : sourceCover}
+      <div${sourceCover?'':' style="grid-column:1/-1"'}><p>${escapeHtml(source.author)}</p><h3>${escapeHtml(source.work || 'Fonte original')}</h3></div>
+    </div>
     ${source.excerpt ? `<h4>Trecho da fonte</h4><blockquote>${escapeHtml(source.excerpt)}${source.excerptCredit ? `<cite>${escapeHtml(source.excerptCredit)}</cite>` : ''}</blockquote>` : ''}
     ${source.about ? `<h4>${sourceTitle}</h4><p>${escapeHtml(source.about)}</p>` : ''}
     ${source.focus ? `<h4>Neste post</h4><p>${escapeHtml(source.focus)}</p>` : ''}
-    <a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">Consultar a fonte ↗</a>
+    ${sourceUrl ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer">Consultar a fonte ↗</a>` : ''}
     ${source.videoUrl ? `<p><a href="${escapeHtml(source.videoUrl)}" target="_blank" rel="noreferrer">Ver a filmagem original ↗</a></p>` : ''}
-    ${related.length ? `<h4>Outras referências</h4>${related.map(item => `<p><a href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">${escapeHtml(item.title)}</a><br>${escapeHtml(item.note)}</p>`).join('')}` : ''}
     ${credit ? `<p class="source-credit">${escapeHtml(credit)}
     ${source.imageSource ? `<a href="${escapeHtml(source.imageSource)}" target="_blank" rel="noreferrer">Imagem original</a>` : ''}
-    ${source.imageLicense ? ` · <a href="${escapeHtml(source.imageLicense)}" target="_blank" rel="noreferrer">Licença da imagem</a>` : ''}</p>` : ''}
-    ${post.audioUrl ? `<small>Trilha · ${escapeHtml(post.trackName)}${post.trackArtist ? ` · ${escapeHtml(post.trackArtist)}` : ''}${post.trackLicense ? ` · <a href="${escapeHtml(post.trackLicense.url)}" target="_blank" rel="noreferrer">${escapeHtml(post.trackLicense.label)}</a>` : ''}</small>` : ''}`
-    : `<h3>${escapeHtml(post.reverseTitle)}</h3><p>${escapeHtml(post.reverseCopy)}</p>`;
+    ${source.imageLicense ? ` · <a href="${escapeHtml(source.imageLicense)}" target="_blank" rel="noreferrer">Licença da imagem</a>` : ''}</p>` : ''}` : ''}
+    ${related.length ? `<h4>${mainSource?'Outras referências':'Referências'}</h4>${related.map(item => `<p><a href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">${escapeHtml(item.title || 'Consultar referência')}</a>${item.note? `<br>${escapeHtml(item.note)}` : ''}</p>`).join('')}` : ''}
+    ${post.audioUrl ? `<small>Trilha · ${escapeHtml(post.trackName)}${post.trackArtist ? ` · ${escapeHtml(post.trackArtist)}` : ''}${post.trackLicense ? ` · <a href="${escapeHtml(post.trackLicense.url)}" target="_blank" rel="noreferrer">${escapeHtml(post.trackLicense.label)}</a>` : ''}</small>` : ''}`;
   const themes = post.themes.map(theme => {
     const hue = [...theme].reduce((hash, char) => (hash * 31 + char.codePointAt(0)) % 360, 0);
     return `<span style="--tag-hue:${hue}">${escapeHtml(theme)}</span>`;
@@ -44,8 +67,7 @@ export function renderPost(post, state) {
     <span class="post-track-info" aria-hidden="true"><span class="post-track-name" title="${escapeHtml(track)}"><span>${escapeHtml(track)}</span></span><span class="post-track-artist" title="${escapeHtml(post.trackArtist || 'Áudio do post')}"><span>${escapeHtml(post.trackArtist || 'Áudio do post')}</span></span></span>
     <span class="post-track-control" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="track-play" d="M8 5v14l11-7z"/><path class="track-pause" d="M8 6v12m8-12v12"/></svg><span class="sound-state">Ouvir</span></span>
   </button>` : '';
-  const sourceLabel = post.turnLabel || (source ? 'fontes' : 'ver verso');
-  const sourceControl = `<button type="button" class="post-source" data-flip="${escapeHtml(post.id)}" aria-label="${source?'Ver fontes: ':''}${escapeHtml(sourceLabel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7"/></svg><span>${escapeHtml(sourceLabel)}</span></button>`;
+  const sourceControl = hasSources ? `<button type="button" class="post-source" data-flip="${escapeHtml(post.id)}" aria-label="Fontes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7"/></svg><span>Fontes</span></button>` : '';
   function scene(slide){
     const label='Abrir post em tela cheia';
     if(slide.editorialPaper)return `<div class="scene-window editorial-paper-window" tabindex="0" role="button" aria-label="${label}"></div>`;
@@ -60,15 +82,15 @@ export function renderPost(post, state) {
     <div class="flip-inner">
       <div class="flip-face flip-front">${scene(slide)}
         <div class="visual-caption${post.imageOnly?' post-tools-only':''}" data-slide-caption>${post.imageOnly ? '' : `<div class="slide-title">${escapeHtml(slide.title)}</div><div class="topic-chips" aria-label="Temas">${themes}</div>${slide.reconstructed ? '<span class="visual-reconstruction-credit">Imagem reconstituída com IA</span>' : ''}<small class="slide-subtitle" id="caption-${escapeHtml(post.id)}-${i}">${escapeHtml(slide.subtitle)}${slide.moreText ? `<span class="slide-more-text" hidden>\n\n${escapeHtml(slide.moreText)}</span>` : ''}</small><button type="button" class="caption-more" data-caption-more aria-expanded="false" aria-controls="caption-${escapeHtml(post.id)}-${i}">mais</button>`}
-          <div class="post-tools">${playerControl}${sourceControl}</div>
+          ${playerControl||sourceControl ? `<div class="post-tools">${playerControl}${sourceControl}</div>` : ''}
         </div>
         <div class="reaction-strip card-social" aria-label="Reações e compartilhamento">${voteButton(1,'Flip')}${voteButton(-1,'Flop')}${comments}${share}</div>
         <span class="visual-count" data-slide-count>${i + 1} / ${post.slides.length}</span>
       </div>
-      <div class="flip-face flip-back">
+      ${hasSources ? `<div class="flip-face flip-back">
         <button class="flip-trigger flip-return" data-flip="${post.id}" aria-label="Voltar para a frente do card">↻<span>voltar</span></button>
         <div class="flip-back-copy">${backDetails}${(post.book || post.format === 'noticia' || post.slides.length > 1) ? '' : `<button class="flop-button" data-flop="${post.id}">Anotar uma ideia</button>`}</div>
-      </div>
+      </div>` : ''}
     </div>
   </div>`;
   const carousel = post.slides.length > 1;
