@@ -7,7 +7,7 @@ export default defineConfig({
     name: 'offline-feed',
     enforce: 'post',
     generateBundle(_, bundle) {
-      const files = [...Object.keys(bundle), 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+      const files = [...Object.keys(bundle), 'manifest.webmanifest', 'icon-weave-192.png', 'icon-weave-512.png'];
       const version = createHash('sha256').update(JSON.stringify(files)).update('range-v1').update(String(bundle['index.html']?.source)).digest('hex').slice(0,16);
       this.emitFile({type:'asset', fileName:'sw.js', source:`
 const cacheName = 'flipflop-' + ${JSON.stringify(version)};

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256">
+  <title>Flip Flop: dois chinelos entrelaçados</title>
+  <defs>
+    <path id="sole" d="M44 71C34 53 39 32 56 25C74 18 91 27 100 44L119 71C129 82 150 79 166 88C191 101 199 125 185 145C172 163 147 172 126 162C107 153 100 134 88 121C72 104 53 88 44 71Z"/>
+    <clipPath id="over"><path d="M0 0H256V137H167L128 166L83 128H0Z"/></clipPath>
+  </defs>
+  <g stroke="#174739" stroke-width="8" stroke-linejoin="round">
+    <use xlink:href="#sole" fill="#63a890"/>
+    <use xlink:href="#sole" transform="rotate(180 128 128)" fill="#8cc3a0"/>
+    <use xlink:href="#sole" fill="#63a890" clip-path="url(#over)"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 90L172 128L128 166L84 128Z M172 128L182 128 M84 128L74 128" stroke="#174739" stroke-width="20"/>
+    <path d="M128 90L172 128L128 166 M172 128L182 128" stroke="#ffd267" stroke-width="11"/>
+    <path d="M128 166L84 128L128 90 M84 128L74 128" stroke="#ffb344" stroke-width="11"/>
+  </g>
+</svg>
