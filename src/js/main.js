@@ -18,6 +18,7 @@ import {initAmbient} from './feed/ambient.js';
 import {createAccountUI} from './auth/account-ui.js';
 import {createAdminMusic} from './auth/admin-music.js';
 import {createPostActions} from './posts/actions.js';
+import {createVideoDemo} from './posts/video-demo.js';
 import {initPwa} from './core/pwa.js';
 import {revealFeed} from './core/launch.js';
 import {createReader} from './feed/reader.js';
@@ -68,8 +69,14 @@ const magazineComments=initComments({feed,rpc,user,showToast,login,inline:true})
 const tracks=initTrackSheet({feed,posts,base:import.meta.env.BASE_URL});
 const adminMusic=createAdminMusic({rpc,tracks,button:document.querySelector('#admin-music-test'),
   demo:sharedParams.get('musica'),showToast,closeAccount(){document.querySelector('#auth-modal').hidden=true;}});
+const videoDemo=import.meta.env.VITE_FLIPFLOP_BETA==='true'?createVideoDemo({
+  feed,scroller,player,showToast,
+  goHome(){setView('home');setFilter('all');},
+  onPosts(items){controller.setLocalPosts(items.map(item=>({...item,localVideo:true})),()=>videoDemo.attachVideos());}
+}):null;
 const account=createAccountUI({reading,showToast,onUser(next){
   currentUser=next;
+  void videoDemo?.accountChanged(next);
   adminMusic.accountChanged(next);
   votes.accountChanged(next);
   magazineComments.refresh();

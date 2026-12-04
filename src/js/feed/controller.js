@@ -4,6 +4,7 @@ import {arrangeDeck} from './deck-layout.js';
 import {renderPost} from '../components/post.js';
 export function createFeedController({feed,posts,sharedPost,slides,getState,voteCount,syncLikes,player,showInbox}) {
   const warmImages=createImageWarmup(feed);
+  let localPosts=[], onVideosRendered=()=>{};
   function renderFeed(state, animate = false) {
     if (animate && feed.children.length) {
       feed.classList.add('is-leaving');
@@ -12,6 +13,7 @@ export function createFeedController({feed,posts,sharedPost,slides,getState,vote
   }
   function paintFeed(state) {
     let list = selectPosts({posts,sharedPost,state,voteCount});
+    if(state.view==='home'&&state.filter!=='audio')list=[...localPosts,...list];
     const empty = {flips:'Nenhum post com mais Flips por aqui.',flops:'Nenhum post com mais Flops por aqui.',saved:'Você ainda não guardou nenhum post.'};
     feed.innerHTML = list.length ? list.map(post => renderPost(post,state)).join('') : `<div class="empty-state"><h3>${empty[state.view] || 'Nenhum post por aqui.'}</h3><button class="pill-button" data-view="home">Voltar ao início</button></div>`;
     feed.classList.remove('is-leaving');
@@ -20,6 +22,7 @@ export function createFeedController({feed,posts,sharedPost,slides,getState,vote
     player.sync();
     syncLikes();
     player.pauseIfMissing();
+    onVideosRendered();
   }
   function bindSlidePositions() {
     feed.querySelectorAll('[data-deck]').forEach(deck => arrangeDeck(deck, slides.get(deck.dataset.deck) || 0));
@@ -45,5 +48,5 @@ export function createFeedController({feed,posts,sharedPost,slides,getState,vote
     if(state.view==='messages')showInbox();
     renderFeed(state, animate);
   }
-  return {paintFeed,renderFeed,applyView};
+  return {paintFeed,renderFeed,applyView,setLocalPosts(posts,bind){localPosts=posts;onVideosRendered=bind;paintFeed(getState());}};
 }

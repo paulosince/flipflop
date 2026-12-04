@@ -4,6 +4,14 @@ const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => (
 const duration = (seconds = 0) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
 export function renderPost(post, state) {
+  if(post.localVideo){
+    return `<article class="post-card local-video-post" data-id="${escapeHtml(post.id)}"><section class="deck">
+      <div class="card-frame"><div class="deck-stack"><div class="post-visual local-video-visual">
+        <div class="local-video-card"><div class="local-video-copy"><span class="demo-label">Vídeo · no seu aparelho</span><h2>${escapeHtml(post.title)}</h2>${post.caption?`<p>${escapeHtml(post.caption)}</p>`:''}</div>
+        <video data-local-video playsinline controls preload="metadata" src="${escapeHtml(post.url)}" aria-label="${escapeHtml(post.title)}"></video></div>
+      </div></div></div>
+    </section></article>`;
+  }
 
   const saved = state.saved.includes(post.id);
   const liked = state.liked.includes(post.id);

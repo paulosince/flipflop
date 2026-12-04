@@ -45,7 +45,7 @@
   <div class="refresh-indicator" hidden aria-label="Atualizando" role="status"><i aria-hidden="true"></i></div>
   <header class="topbar">
     <a class="brand topbar-brand" href="#inicio" aria-label="Flip Flop, início"><img class="brand-mark" src="src/assets/flipflop-camera-128.png" alt=""><span>flip flop</span></a>
-    <div class="topbar-actions"><button type="button" class="header-account" data-account aria-haspopup="dialog">Entrar</button></div>
+    <div class="topbar-actions"><button type="button" id="create-video-demo" hidden aria-haspopup="dialog" aria-label="Criar post"><span aria-hidden="true">+</span><span>Criar</span></button><button type="button" class="header-account" data-account aria-haspopup="dialog">Entrar</button></div>
   </header>
   <div class="app-shell">
     <main class="main-content" id="inicio">
@@ -76,6 +76,17 @@
     </div>
     <form id="share-recipient" hidden><label>E-mail da conta no Flip Flop<input type="email" name="email" required autocomplete="email"></label><button>Enviar post</button></form>
     <p id="share-status" role="status"></p><a id="share-download" download hidden>Salvar imagem do card</a>
+  </dialog>
+  <dialog id="video-demo-editor" aria-labelledby="video-demo-title">
+    <header><div><span class="demo-label">Beta privado · somente neste aparelho</span><h2 id="video-demo-title">Criar post</h2></div><button data-close-editor type="button" aria-label="Fechar editor">×</button></header>
+    <form>
+      <label>Vídeo da sua galeria<input type="file" name="video" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" required></label>
+      <video playsinline controls preload="metadata" hidden aria-label="Prévia do vídeo"></video>
+      <label>Título<input name="title" required maxlength="80" placeholder="O que você quer mostrar?"></label>
+      <label>Legenda <span>(opcional)</span><textarea name="caption" maxlength="240" rows="2"></textarea></label>
+      <p role="status" aria-live="polite"></p>
+      <button type="submit" disabled>Publicar no meu feed de teste</button>
+    </form>
   </dialog>
   <audio id="audio-player" preload="none"></audio>
   <script type="module" src="src/js/main.js"></script>

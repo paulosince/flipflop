@@ -1,8 +1,9 @@
+import {proxyBetaAuth} from './auth-proxy.mjs';
 const rpc='https://ep-wandering-cell-bdy7o5ks.apirest.c-8.us-east-2.aws.neon.tech/neondb/rest/v1/rpc/account_role';
 const cookie='__Host-flipflop-session';
 const login='/beta-entrar';
 const flags='; Path=/; Secure; HttpOnly; SameSite=Lax';
-const headers={'cache-control':'private, no-store','x-robots-tag':'noindex, nofollow','referrer-policy':'no-referrer','x-content-type-options':'nosniff'};
+const headers={'cache-control':'private, no-store','x-robots-tag':'noindex, nofollow','referrer-policy':'strict-origin','x-content-type-options':'nosniff'};
 const respond=(body,status=200,extra={})=>new Response(body,{status,headers:{...headers,...extra}});
 const redirect=location=>respond(null,303,{location});
 const memo=new Map(), enc=new TextEncoder();
@@ -93,10 +94,11 @@ async function asset(req,env,u) {
 }
 export function createGate(fetcher=fetch) {return {async fetch(req,env){
   const u=new URL(req.url);
+  if(u.pathname.startsWith('/beta-auth/'))return proxyBetaAuth(req,u,fetcher,headers);
   const token=req.headers.get('cookie')?.split(';').map(s=>s.trim()).find(s=>s.startsWith(cookie+'='))?.slice(cookie.length+1);
   if(u.pathname===login && ['GET','HEAD'].includes(req.method))return respond(req.method==='HEAD'?null:page,200,{
     'content-type':'text/html;charset=utf-8',
-    'content-security-policy':"default-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://ep-wandering-cell-bdy7o5ks.neonauth.c-8.us-east-2.aws.neon.tech; frame-src https://ep-wandering-cell-bdy7o5ks.neonauth.c-8.us-east-2.aws.neon.tech; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
+    'content-security-policy':"default-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
   });
   if(publicBrandFiles.has(u.pathname)&&['GET','HEAD'].includes(req.method))return asset(req,env,u);
   if(['/beta/session','/beta/sair'].includes(u.pathname)){

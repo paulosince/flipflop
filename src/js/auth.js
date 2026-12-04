@@ -1,9 +1,16 @@
 import { createInternalNeonAuth } from '@neon/auth';
 
-const authUrl = import.meta.env.VITE_NEON_AUTH_URL;
+const isBeta = import.meta.env.VITE_FLIPFLOP_BETA === 'true';
+const authUrl = isBeta ? new URL('/beta-auth', location.origin).href : import.meta.env.VITE_NEON_AUTH_URL;
 let session;
 let client = null;
-export const accessToken = () => session?.getJWTToken();
+export async function accessToken() {
+  const token = await session?.getJWTToken();
+  if (!isBeta || /^[\w-]+\.[\w-]+\.[\w-]+$/.test(token ?? '')) return token;
+  if (!currentUser) return null;
+  const {data,error} = await client.token();
+  return error ? null : data?.token ?? null;
+}
 let currentUser = null;
 const listeners = new Set();
 
@@ -32,7 +39,10 @@ export function subscribeAuth(listener) {
 
 export async function signInWithGoogle() {
   if (!client) throw new Error('Neon Auth não está configurado.');
-  const { error } = await client.signIn.social({ provider: 'google', callbackURL: window.location.href });
+  const callbackURL = isBeta
+    ? new URL('/beta-entrar?' + new URLSearchParams({next: location.pathname + location.search}), location.origin).href
+    : location.href;
+  const { error } = await client.signIn.social({ provider: 'google', callbackURL });
   if (error) throw error;
 }
 
