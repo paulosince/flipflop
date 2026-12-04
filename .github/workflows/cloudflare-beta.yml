@@ -56,6 +56,8 @@ jobs:
           test "$status" = 401
           curl --max-time 12 -fsS "$base/beta-entrar" | grep -F 'Continuar com Google' >/dev/null
           # Check the real provider handshake before publishing any application assets.
+          curl -sS --max-time 12 -D "$RUNNER_TEMP/ff-session-check.headers" -o /dev/null "$base/beta-auth/get-session"
+          grep -iE '^(http/|x-beta-auth-stage:)' "$RUNNER_TEMP/ff-session-check.headers"
           session_status="$(curl --max-time 12 -sS -o /dev/null -w '%{http_code}' "$base/beta-auth/get-session")"
           echo "Anonymous session HTTP: $session_status"
           test "$session_status" = 200
