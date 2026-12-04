@@ -1,13 +1,29 @@
 import { defineConfig } from 'vite';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+const base = '/flipflop/';
+const screens = JSON.parse(readFileSync(new URL('./launch-screens.json', import.meta.url), 'utf8'));
+const launchScreens = screens.map(([w, h, d]) => [`launch/camera-${w*d}x${h*d}.png`, w, h, d]);
+const appIcons = ['icon-camera-180.png', 'icon-camera-192.png', 'icon-camera-512.png', 'icon-camera-maskable-512.png'];
 
 export default defineConfig({
-  base: '/flipflop/',
+  base,
   plugins: [{
+    name: 'ios-launch-images',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        return html.replace('<!-- FLIPFLOP_IOS_LAUNCH -->', launchScreens.map(([file, w, h, d]) =>
+          `<link rel="apple-touch-startup-image" href="${base}${file}" media="screen and (device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${d}) and (orientation: portrait)">`
+        ).join('\n  '));
+      },
+    },
+  }, {
     name: 'offline-feed',
     enforce: 'post',
     generateBundle(_, bundle) {
-      const files = [...Object.keys(bundle), 'manifest.webmanifest', 'icon-weave-192.png', 'icon-weave-512.png'];
+      const files = [...Object.keys(bundle), 'manifest.webmanifest', ...appIcons];
       const version = createHash('sha256').update(JSON.stringify(files)).update('range-v1').update(String(bundle['index.html']?.source)).digest('hex').slice(0,16);
       this.emitFile({type:'asset', fileName:'sw.js', source:`
 const cacheName = 'flipflop-' + ${JSON.stringify(version)};

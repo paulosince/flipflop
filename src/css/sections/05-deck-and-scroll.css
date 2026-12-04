@@ -31,7 +31,7 @@
 }
 .topbar-brand {font-size:24px;font-weight:550;letter-spacing:-.8px}
 .topbar-brand span {position:absolute;left:50%;transform:translateX(-50%)}
-.topbar-brand .brand-mark {transform:scale(1.2);background:transparent;border-radius:0;object-fit:contain}
+.topbar-brand .brand-mark {transform:scale(1.2);background:#fff;border-radius:26%;object-fit:contain}
 body:not(.home-feed) .main-content {padding-top:calc(64px + env(safe-area-inset-top))}
 
 html,body {overscroll-behavior-y:none}
@@ -100,4 +100,4 @@ html:has(.home-feed) {
 html:has(.home-feed){scroll-behavior:auto}
 
 /* The vector symbol has its own clear space. */
-.auth-mark {background:#f7f3e8}
+.auth-mark {background:#fff}

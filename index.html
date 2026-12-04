@@ -3,24 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#b8b1ab">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Um feed de conhecimento, ideias e sons para virar, folhear e guardar.">
   <title>Flip Flop — ideias que viram outras</title>
-  <link rel="icon" type="image/svg+xml" href="src/assets/flipflop-weave.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="src/assets/flipflop-camera-32.png">
+  <meta property="og:image" content="https://paulosince.github.io/flipflop/icon-camera-512.png">
+  <meta property="og:image:alt" content="Câmera nas cores do Brasil, ícone do Flip Flop">
   <link rel="manifest" href="%BASE_URL%manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Flip Flop">
-  <link rel="apple-touch-icon" href="src/assets/flipflop-weave-touch.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%icon-camera-180.png">
+  <!-- FLIPFLOP_IOS_LAUNCH -->
+  <link rel="preload" as="image" href="src/assets/flipflop-camera-launch.png">
+  <style>
+    .boot-splash {display:none}
+    html[data-launch] .boot-splash {position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:white;pointer-events:none;opacity:1}
+    .boot-splash img {display:block;width:154px;height:148px}
+    html[data-launch="fade"] .boot-splash {opacity:0;transition:opacity 280ms cubic-bezier(.21,.64,.25,1)}
+    html[data-launch="fade"] .boot-splash img {transform:scale(.94);transition:transform 280ms cubic-bezier(.21,.64,.25,1)}
+    @media(prefers-reduced-motion:reduce) {html[data-launch] .boot-splash {display:none}}
+  </style>
+  <script>
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          new URLSearchParams(location.search).has('post') ||
+          performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+      const root = document.documentElement;
+      root.dataset.launch = 'show';
+      // Leave the page usable if the main bundle stalls or never arrives.
+      window.setTimeout(() => { delete root.dataset.launch; }, 1200);
+    })();
+  </script>
   <link rel="preconnect" href="https://commons.wikimedia.org">
   <link rel="preconnect" href="https://upload.wikimedia.org">
   <link rel="stylesheet" href="src/css/tokens.css">
   <link rel="stylesheet" href="src/css/app.css">
 </head>
 <body>
+  <div class="boot-splash" aria-hidden="true"><img src="src/assets/flipflop-camera-launch.png" width="154" height="148" alt=""></div>
   <div class="refresh-indicator" hidden aria-label="Atualizando" role="status"><i aria-hidden="true"></i></div>
   <header class="topbar">
-    <a class="brand topbar-brand" href="#inicio" aria-label="Flip Flop, início"><img class="brand-mark" src="src/assets/flipflop-weave.svg" alt=""><span>flip flop</span></a>
+    <a class="brand topbar-brand" href="#inicio" aria-label="Flip Flop, início"><img class="brand-mark" src="src/assets/flipflop-camera-128.png" alt=""><span>flip flop</span></a>
     <div class="topbar-actions"><button type="button" class="header-account" data-account aria-haspopup="dialog">Entrar</button></div>
   </header>
   <div class="app-shell">
@@ -39,7 +63,7 @@
     <button class="mobile-nav-item" data-view="messages"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3-.6L4 20l1.6-4.4A7.4 7.4 0 0 1 5 12a7.5 7.5 0 1 1 15 .5Z"/><path d="M9 12h.01M12.5 12h.01M16 12h.01"/></svg></span><span>Mensagens</span></button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="auth-backdrop" id="auth-modal" hidden><section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="auth-close" data-auth-close aria-label="Fechar">×</button><img class="brand-mark auth-mark" src="src/assets/flipflop-weave.svg" alt=""><p class="eyebrow">UM LUGAR PARA IDEIAS QUE FICAM</p><h2 id="auth-title">Entre no Flip Flop<span>.</span></h2><p>Guarde cards, vire páginas e anote o que ficou com você.</p><button class="google-button" id="google-sign-in"><span class="google-g">G</span> Continuar com Google</button><button class="google-button" id="google-sign-out" hidden>Sair da conta</button><button class="google-button" data-view="saved">Meus guardados e notas</button><button class="google-button" id="reading-preference">Pausar e zerar meu tempo de leitura</button><small class="auth-legal" id="auth-status-copy">Sua estante e suas notas ficam na sua conta.</small></section></div>
+  <div class="auth-backdrop" id="auth-modal" hidden><section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="auth-close" data-auth-close aria-label="Fechar">×</button><img class="brand-mark auth-mark" src="src/assets/flipflop-camera-128.png" alt=""><p class="eyebrow">UM LUGAR PARA IDEIAS QUE FICAM</p><h2 id="auth-title">Entre no Flip Flop<span>.</span></h2><p>Guarde cards, vire páginas e anote o que ficou com você.</p><button class="google-button" id="google-sign-in"><span class="google-g">G</span> Continuar com Google</button><button class="google-button" id="google-sign-out" hidden>Sair da conta</button><button class="google-button" data-view="saved">Meus guardados e notas</button><button class="google-button" id="reading-preference">Pausar e zerar meu tempo de leitura</button><small class="auth-legal" id="auth-status-copy">Sua estante e suas notas ficam na sua conta.</small></section></div>
   <dialog id="share-sheet" aria-labelledby="share-title">
     <div class="share-head"><h2 id="share-title">Compartilhar</h2><button data-close aria-label="Fechar">×</button></div>
     <p id="share-post-title"></p>

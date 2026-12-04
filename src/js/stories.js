@@ -6,7 +6,7 @@ import {createCube} from './interactions/cube.js';
 import {emitReaction} from './interactions/reaction-particles.js';
 import { playReactionSound } from './reaction-sound.js';
 
-export function initStories({feed, slides, voteCount, vote, onPage, notify, onTransition, reader}) {
+export function initStories({feed, slides, voteCount, vote, onPage, notify, onTransition, reader, openingReady}) {
   let drag,last=performance.now();
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const arrival=createArrival({reduced});
@@ -17,7 +17,10 @@ export function initStories({feed, slides, voteCount, vote, onPage, notify, onTr
   if(first && document.body.classList.contains('home-feed') &&
      !document.hidden && feed.closest('.app-shell')?.scrollTop<=1){
     focusedPost=first.dataset.id;
-    arrive(first,true);
+    Promise.resolve(openingReady).then(()=>{
+      if(first.isConnected && !reader.isOpen() && !document.hidden &&
+        feed.closest('.app-shell')?.scrollTop<=1) arrive(first,true);
+    });
   }
 
   const {prepare,cleanup,show,settle}=createCube({slides,reduced,onStart:stopArrival,onTransition,onPage});

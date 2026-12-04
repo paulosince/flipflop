@@ -17,6 +17,7 @@ import {initAmbient} from './feed/ambient.js';
 import {createAccountUI} from './auth/account-ui.js';
 import {createPostActions} from './posts/actions.js';
 import {initPwa} from './core/pwa.js';
+import {revealFeed} from './core/launch.js';
 import {createReader} from './feed/reader.js';
 import {initCaptions} from './posts/caption.js';
 import {initComments} from './social/comments.js';
@@ -91,7 +92,7 @@ reader=createReader({
   getPage:deck=>slides.get(deck.dataset.deck)||0,setPage:positionPage,
   onLayout(){captions.schedule();ambient.schedule();}
 });
-initStories({feed,slides,reader,voteCount:votes.voteCount,notify:showToast,vote:votes.addReaction,onTransition:ambient.transition,onPage:positionPage});
+initStories({feed,slides,reader,openingReady:revealFeed(),voteCount:votes.voteCount,notify:showToast,vote:votes.addReaction,onTransition:ambient.transition,onPage:positionPage});
 if(sharedReaderPage!==null)requestAnimationFrame(()=>{
   const article=Array.from(feed.children).find(el=>el.dataset.id===sharedPost.id);
   if(article)reader.open(article,{fromPage:sharedReaderPage});
