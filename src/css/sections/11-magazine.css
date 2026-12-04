@@ -3,7 +3,6 @@
 .feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image) .visual-caption.is-expanded {
   background:#15181efa;box-shadow:0 -10px 25px #15181e60;
 }
-.feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image) .card-sound {display:none}
 .feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image) .reaction-strip.card-social {gap:1px;bottom:8px}
 .feed .post-card[data-id="a-historia-de-laila"] .flip-front:has(.scene-image) .reaction-strip.card-social button {min-height:34px}
 
@@ -82,7 +81,6 @@ body.immersive-feed .story-bars [data-story-more] {display:none}
 .feed .deck .flip-front:has(.scene-window-cropped) [data-slide-caption]:not(.is-expanded) {
   background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
-.feed .laila-visual .card-sound {display:none}
 .feed .editorial-paper-visual .flip-front {
   display:block;isolation:isolate;background:#f4ede0;color:#282019;
 }

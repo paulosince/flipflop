@@ -1,3 +1,7 @@
+import janelaCover from '../../assets/tracks/janela-acesa.svg';
+import linhaCover from '../../assets/tracks/linha-de-luz.svg';
+import mareCover from '../../assets/tracks/mare-baixa.svg';
+import eixosCover from '../../assets/tracks/entre-eixos.svg';
 import {laila} from './laila.js';
 import { editionA } from './edition-a.js';
 import { editionB } from './edition-b.js';
@@ -281,10 +285,10 @@ const archive = [
 ];
 
 const tracks = [
-  ['janela-acesa', 'Janela acesa'],
-  ['linha-de-luz', 'Linha de luz'],
-  ['mare-baixa', 'Maré baixa'],
-  ['entre-eixos', 'Entre eixos'],
+  ['janela-acesa', 'Janela acesa', janelaCover],
+  ['linha-de-luz', 'Linha de luz', linhaCover],
+  ['mare-baixa', 'Maré baixa', mareCover],
+  ['entre-eixos', 'Entre eixos', eixosCover],
 ];
 
 function dailyPost(story) {
@@ -319,7 +323,13 @@ export const posts = [laila, ...opening, ...mixTopics(older)].map((post, index) 
   const track = post.id === balkh.id ? tracks[2] : tracks[index % tracks.length];
   return {
     ...post, tags: post.themes,
-    audioUrl: import.meta.env.BASE_URL + 'music/' + track[0] + '.mp3',
-    trackName: track[1],
+    // Keep the magazine demo about Laila unscored.
+    ...(post.id===laila.id?{}:{
+      audioUrl: import.meta.env.BASE_URL + 'music/' + track[0] + '.mp3',
+      trackName: track[1],
+      trackArtist: 'Flip Flop',
+      trackCover: track[2],
+      trackLicense: {label:'CC0 1.0',url:import.meta.env.BASE_URL+'music/CC0.txt'},
+    }),
   };
 });

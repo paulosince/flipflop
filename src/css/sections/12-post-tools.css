@@ -1,0 +1,47 @@
+/* The mini player and references follow the caption, leaving the photo and reactions unobstructed. */
+.feed .flip-front [data-slide-caption] .post-tools {
+  display:flex;align-items:stretch;gap:6px;flex:none;margin-top:10px;min-width:0;
+  color:var(--ink);text-shadow:none;font:600 11px/1.12 system-ui,sans-serif;
+}
+.post-track,.post-source {
+  min-height:50px;border:0;border-radius:14px;padding:5px;background:#fffffff2;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  color:var(--ink);transition:background-color .22s,color .22s,transform .22s var(--ease);
+}
+.post-track {display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:5px;flex:1;min-width:0;text-align:left}
+.post-track-cover {display:grid;place-items:center;object-fit:cover;width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent-dark);font-size:16px}
+.post-track-info {display:grid;gap:3px;min-width:0}
+.post-track-info > span {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.post-track-info > span > span {display:inline-block}
+.post-track-artist {font-size:10px;font-weight:500;color:#525348}
+.post-track-control {display:grid;justify-items:center;gap:2px;min-width:37px;padding-inline:2px;color:var(--accent-dark);font-size:9px}
+.post-track-control svg,.post-source svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.post-track-control .track-play {fill:currentColor;stroke-width:0}
+.post-track-control .track-pause {display:none;stroke-width:2.7}
+.post-track[aria-pressed="true"] {background:var(--accent-soft)}
+.post-track[aria-pressed="true"] .track-play {display:none}
+.post-track[aria-pressed="true"] .track-pause {display:block}
+.post-source {display:grid;place-content:center;justify-items:center;gap:3px;padding-inline:8px;max-width:40%;text-align:center;background:var(--accent-yellow-soft);color:var(--accent-yellow-dark)}
+.post-source:only-child {display:flex;align-items:center;gap:6px;max-width:none;padding-inline:13px}
+.post-source:active,.post-track:active {transform:scale(.97)}
+.post-source:focus-visible,.post-track:focus-visible {outline:2px solid #304918;outline-offset:-3px}
+.post-track[aria-pressed="true"] .post-track-info [data-scroll-track] {text-overflow:clip}
+.post-track[aria-pressed="true"] [data-scroll-track] > span {animation:track-scroll 6s ease-in-out infinite alternate}
+@keyframes track-scroll {
+  0%,18% {transform:translateX(0)}
+  82%,100% {transform:translateX(var(--track-shift))}
+}
+@media(prefers-reduced-motion:reduce){
+  .post-source,.post-track {transition:none}
+  .post-track[aria-pressed="true"] .post-track-info [data-scroll-track] {text-overflow:ellipsis}
+  .post-track[aria-pressed="true"] [data-scroll-track] > span {animation:none}
+}
+/* Let the image breathe above the caption without weakening text contrast at the foot. */
+.feed .flip-front:has(.scene-image)::after,
+.feed .deck .flip-front:has(.scene-image)::after {
+  background:linear-gradient(to top,rgb(14 17 18/.68),rgb(14 17 18/.48) 27%,rgb(14 17 18/.12) 52%,transparent 70%);
+}
+.feed .flip-front:has(.scene-image) .visual-caption :is(.slide-title,.slide-subtitle) {
+  text-shadow:0 1px 4px #0009,0 2px 18px #0009;
+}
+.feed .editorial-paper-visual .flip-front .visual-caption :is(.slide-title,.slide-subtitle) {text-shadow:none}

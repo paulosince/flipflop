@@ -6,7 +6,7 @@ export function initAmbient({feed,scroller,onFocus}) {
   document.body.prepend(ambient);
   const header = document.querySelector('.topbar');
   const colorBands = new WeakMap();
-  let tone=[184,177,171], targetTone=tone.slice(), toneFrame=0,lastToneTime=0;
+  let tone=[251,250,247], targetTone=tone.slice(), toneFrame=0,lastToneTime=0;
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   function paintTone(now){
     toneFrame=0;
@@ -52,7 +52,7 @@ export function initAmbient({feed,scroller,onFocus}) {
     const top = rect.top + (rect.height-height)/2;
     const band = Math.max(0,Math.min(23,Math.floor(24*(y-top)/height)));
     const rgb = colors.slice(band*4,band*4+3);
-    setTone(Array.from(rgb,n=>Math.round(255*.28+n*.72)));
+    setTone(Array.from(rgb,n=>Math.round(250*.90+n*.10)));
   }
   feed.addEventListener('load',event => {
     if (event.target.matches?.('.scene-image')) scheduleAmbient();

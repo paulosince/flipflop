@@ -12,7 +12,6 @@
 .feed .deck .flip-front:has(.scene-image) .visual-caption {
   box-sizing:border-box;width:100%;max-width:none;margin:0;bottom:54px;
   padding:12px 7%;border-radius:0;background:transparent;color:white;text-shadow:none;
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
 }
 
 .deck-stack {perspective:1200px}
@@ -45,7 +44,6 @@
 body:not(.home-feed) .main-content {padding-top:calc(64px + env(safe-area-inset-top))}
 
 html,body {overscroll-behavior-y:none}
-html {background:#51473f}
 .refresh-indicator {position:fixed;z-index:20;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translate(-50%,var(--pull,0px));pointer-events:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#222a;backdrop-filter:blur(12px)}
 .refresh-indicator[hidden]{display:none}
 .refresh-indicator i {width:19px;height:19px;border:2px solid #fff6;border-top-color:white;border-right-color:white;border-radius:50%;transform:rotate(var(--angle,0deg))}
@@ -56,7 +54,7 @@ html {background:#51473f}
 .card-frame {position:relative;width:min(90.5vw,520px);margin-inline:auto}
 .card-frame .deck-stack {width:100%}
 .card-frame:has(.post-visual.show-back:not([inert])) :is(.harbor-sound,.side-votes,.story-controls) {visibility:hidden}
-.harbor-sound{position:absolute;z-index:2;inset:84px auto auto 12px;height:34px;white-space:nowrap;padding:9px 12px;border:1px solid #ffffff8a;border-radius:99px;background:#14242bcc;color:white;backdrop-filter:blur(10px);font:600 12px/1.2 system-ui}
+.harbor-sound{position:absolute;z-index:2;inset:84px auto auto 12px;height:34px;white-space:nowrap;padding:9px 12px;border:1px solid #ffffff8a;border-radius:99px;background:#fffffff0;color:var(--ink);backdrop-filter:blur(10px);font:600 12px/1.2 system-ui}
 .harbor-sound[aria-pressed=true]{background:#fff;color:#18373c}
 
 .feed .deck .post-visual .flip-back .flip-return {left:12px;right:auto;top:12px}

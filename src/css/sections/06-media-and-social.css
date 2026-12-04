@@ -1,15 +1,7 @@
 /* Ambient backdrop, media controls and social surfaces. */
-html {background:#f4ebe2}
-.ambient {opacity:.9;filter:blur(max(90px,13vmax))}
+.ambient {opacity:.19;filter:blur(max(90px,13vmax))}
 .topic-chips {display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}
 .topic-chips span {display:inline-block;border-radius:999px;padding:3px 8px;font:650 12px/1.2 system-ui,sans-serif;letter-spacing:0;color:hsl(var(--tag-hue) 46% 20%);background:hsl(var(--tag-hue) 68% 86%)}
-.card-sound,.feed .deck .flip-front .flip-trigger {
-  position:absolute;bottom:8px;min-height:36px;background:#ffffff18;border:1px solid #ffffff70;
-  border-radius:99px;padding:5px 12px;color:white;font:600 14px/1 system-ui,sans-serif;
-}
-.card-sound {left:6%}
-.card-sound[aria-pressed=true] {background:#f5f1ea;color:#253641}
-.feed .deck .flip-front .flip-trigger span,.feed .deck .flip-return span {font-size:13px}
 .feed .deck .visual-count {top:12px;right:12px;bottom:auto;background:#1e2833ba;font-size:12px}
 .feed .deck .flip-back {background:#fffbf5;color:#292737}
 .feed .deck .flip-back:before,.feed .deck .flip-back:after {display:none}
@@ -23,11 +15,10 @@ html {background:#f4ebe2}
 .feed .deck .flip-back-copy .source-credit {font-size:14px;color:#505557}
 .feed .deck .flip-back-copy a {color:#255361}
 
-.feed .deck .flip-front :is(.flip-trigger,.card-sound) {color:white;background:transparent;border-color:currentColor}
 
 .flip-back-copy blockquote cite {display:block;margin-top:6px;color:#4a585b;font:500 13px/1.4 system-ui}
 
-html,body {background:var(--ambient-tone,#b8b1ab)}
+html,body {background:var(--ambient-tone,#fbfaf7)}
 .card-social {position:absolute;z-index:3;bottom:5px;left:50%;transform:translateX(-50%);display:flex;color:#fff}
 .card-social button {display:flex;align-items:center;justify-content:center;gap:3px;min-width:40px;min-height:44px;padding:0 4px;background:none;color:inherit;font-size:12px}
 .card-social svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
@@ -42,7 +33,7 @@ html,body {background:var(--ambient-tone,#b8b1ab)}
 .inbox-post {margin:8px 0;width:100%;text-align:left;justify-items:start}.inbox-post small {font-weight:400}
 #route-state:not([hidden]) {max-width:600px;margin:auto;padding:16px 24px;color:#292737}
 .share-options button:disabled {opacity:.55}
-@media(max-width:360px){.card-social button{min-width:32px}.card-social{left:49%}.card-sound,.feed .deck .flip-front .flip-trigger{padding-inline:7px}}
+@media(max-width:360px){.card-social button{min-width:32px}.card-social{left:49%}}
 .card-social [data-vote][aria-pressed="true"] svg {fill:none;stroke:#ffdc8f;stroke-width:3}
 
 .feed .deck-stack .post-visual[inert] {visibility:hidden}
@@ -53,9 +44,7 @@ html,body {background:var(--ambient-tone,#b8b1ab)}
 .story-bars button {flex:1;min-width:0;height:32px;background:none;padding:0 2px}
 .story-bars i {display:block;height:4px;border-radius:8px;background:#0007;box-shadow:0 0 0 1px #fff6;overflow:hidden}
 .story-bars i::after {content:'';display:block;height:100%;background:var(--accent-yellow);transform-origin:left;transform:scaleX(var(--fill,0))}
-.story-pause {background:#191923ab;color:white;width:34px;height:32px;border-radius:50%;font-size:15px}
-.feed .deck .flip-front .card-sound,.feed .deck .flip-front .flip-trigger {top:43px;bottom:auto;background:#181920b8;min-height:34px;border-color:#ffffff60;z-index:4}
-.feed .deck .flip-front .card-sound {left:12px}
+.story-pause {background:#fffffff0;color:var(--ink);width:34px;height:32px;border-radius:50%;font-size:15px;font-variant-emoji:text}
 .feed .deck .flip-front .flip-trigger {right:12px}
 .feed .card-social {bottom:5px;left:6%;right:6%;transform:none;align-items:center;justify-content:space-between;pointer-events:none}
 .feed .card-social button {pointer-events:auto}

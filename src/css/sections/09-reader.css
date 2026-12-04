@@ -54,10 +54,6 @@ body.immersive-feed .feed .deck-stack > .post-visual {
 }
 body.immersive-feed .feed .deck-stack.paging > .post-visual > .flip-inner {clip-path:none;border-radius:0}
 body.immersive-feed .feed .story-controls {top:calc(env(safe-area-inset-top) + 54px)}
-body.immersive-feed .feed .flip-front :is(.card-sound,.flip-trigger),
-body.immersive-feed .feed .deck .flip-front :is(.card-sound,.flip-trigger) {
-  top:calc(env(safe-area-inset-top) + 92px);bottom:auto;z-index:4;
-}
 body.immersive-feed .feed .harbor-sound {top:calc(env(safe-area-inset-top) + 133px)}
 body.immersive-feed .feed .flip-front [data-slide-caption] {
   padding-bottom:calc(20px + env(safe-area-inset-bottom));max-height:65%;

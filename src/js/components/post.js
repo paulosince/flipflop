@@ -24,7 +24,7 @@ export function renderPost(post, state) {
     ${credit ? `<p class="source-credit">${escapeHtml(credit)}
     ${source.imageSource ? `<a href="${escapeHtml(source.imageSource)}" target="_blank" rel="noreferrer">Imagem original</a>` : ''}
     ${source.imageLicense ? ` · <a href="${escapeHtml(source.imageLicense)}" target="_blank" rel="noreferrer">Licença da imagem</a>` : ''}</p>` : ''}
-    <small>Trilha · ${escapeHtml(post.trackName)} · <a href="${import.meta.env.BASE_URL}music/CC0.txt" target="_blank" rel="noreferrer">CC0 1.0</a></small>`
+    ${post.audioUrl ? `<small>Trilha · ${escapeHtml(post.trackName)}${post.trackArtist ? ` · ${escapeHtml(post.trackArtist)}` : ''}${post.trackLicense ? ` · <a href="${escapeHtml(post.trackLicense.url)}" target="_blank" rel="noreferrer">${escapeHtml(post.trackLicense.label)}</a>` : ''}</small>` : ''}`
     : `<h3>${escapeHtml(post.reverseTitle)}</h3><p>${escapeHtml(post.reverseCopy)}</p>`;
   const themes = post.themes.map(theme => {
     const hue = [...theme].reduce((hash, char) => (hash * 31 + char.codePointAt(0)) % 360, 0);
@@ -37,6 +37,15 @@ export function renderPost(post, state) {
   const share = `<button class="card-share" data-share="${post.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>`;
   const comments = `<button class="card-comments" type="button" data-comments="${escapeHtml(post.id)}" aria-label="Comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L3 21l1.8-5.8a8.5 8.5 0 1 1 16.2-3.7Z"/></svg></button>`;
   const progress = post.slides.length > 1 ? `<div class="story-controls"><div class="story-bars" aria-label="Páginas">${post.slides.map((_, page) => `<button data-page="${page}"${page>=FEED_CUBE_LIMIT?' data-after-feed':''} aria-label="Página ${page+1} de ${post.slides.length}"><i style="--fill:0"></i></button>`).join('')}${post.slides.length>FEED_CUBE_LIMIT?`<button type="button" class="story-more" data-story-more aria-label="Continuar a leitura no card ${FEED_CUBE_LIMIT+1}">…</button>`:''}</div><button class="story-pause" data-story-pause aria-label="Pausar avanço automático">Ⅱ</button></div>` : '';
+  const track = post.trackName || post.title;
+  const trackLabel = post.trackArtist ? `${track}, de ${post.trackArtist}` : track;
+  const playerControl = post.audioUrl ? `<button type="button" class="post-track" data-play="${escapeHtml(post.id)}" data-track-label="${escapeHtml(trackLabel)}" aria-label="Ouvir ${escapeHtml(trackLabel)}" aria-pressed="false">
+    ${post.trackCover ? `<img class="post-track-cover" src="${escapeHtml(post.trackCover)}" alt="" loading="lazy" draggable="false">` : '<span class="post-track-cover" aria-hidden="true">♫</span>'}
+    <span class="post-track-info" aria-hidden="true"><span class="post-track-name" title="${escapeHtml(track)}"><span>${escapeHtml(track)}</span></span><span class="post-track-artist" title="${escapeHtml(post.trackArtist || 'Áudio do post')}"><span>${escapeHtml(post.trackArtist || 'Áudio do post')}</span></span></span>
+    <span class="post-track-control" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="track-play" d="M8 5v14l11-7z"/><path class="track-pause" d="M8 6v12m8-12v12"/></svg><span class="sound-state">Ouvir</span></span>
+  </button>` : '';
+  const sourceLabel = post.turnLabel || (source ? 'fontes' : 'ver verso');
+  const sourceControl = `<button type="button" class="post-source" data-flip="${escapeHtml(post.id)}" aria-label="${source?'Ver fontes: ':''}${escapeHtml(sourceLabel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7"/></svg><span>${escapeHtml(sourceLabel)}</span></button>`;
   function scene(slide){
     const label='Abrir post em tela cheia';
     if(slide.editorialPaper)return `<div class="scene-window editorial-paper-window" tabindex="0" role="button" aria-label="${label}"></div>`;
@@ -50,11 +59,11 @@ export function renderPost(post, state) {
   const visual = (slide, i) => `<div class="post-visual ${post.visual}-visual${slide.editorialPaper?' editorial-paper-visual':''}" data-post-visual="${post.id}" data-index="${i}">
     <div class="flip-inner">
       <div class="flip-face flip-front">${scene(slide)}
-        ${post.imageOnly ? '' : `<div class="visual-caption" data-slide-caption><div class="slide-title">${escapeHtml(slide.title)}</div><div class="topic-chips" aria-label="Temas">${themes}</div>${slide.reconstructed ? '<span class="visual-reconstruction-credit">Imagem reconstituída com IA</span>' : ''}<small class="slide-subtitle" id="caption-${escapeHtml(post.id)}-${i}">${escapeHtml(slide.subtitle)}${slide.moreText ? `<span class="slide-more-text" hidden>\n\n${escapeHtml(slide.moreText)}</span>` : ''}</small><button type="button" class="caption-more" data-caption-more aria-expanded="false" aria-controls="caption-${escapeHtml(post.id)}-${i}">mais</button></div>`}
-        <button class="card-sound" data-play="${post.id}" aria-label="Tocar ${escapeHtml(post.trackName)}" aria-pressed="false"><span aria-hidden="true">♫</span> <span class="sound-state">Ouvir</span></button>
+        <div class="visual-caption${post.imageOnly?' post-tools-only':''}" data-slide-caption>${post.imageOnly ? '' : `<div class="slide-title">${escapeHtml(slide.title)}</div><div class="topic-chips" aria-label="Temas">${themes}</div>${slide.reconstructed ? '<span class="visual-reconstruction-credit">Imagem reconstituída com IA</span>' : ''}<small class="slide-subtitle" id="caption-${escapeHtml(post.id)}-${i}">${escapeHtml(slide.subtitle)}${slide.moreText ? `<span class="slide-more-text" hidden>\n\n${escapeHtml(slide.moreText)}</span>` : ''}</small><button type="button" class="caption-more" data-caption-more aria-expanded="false" aria-controls="caption-${escapeHtml(post.id)}-${i}">mais</button>`}
+          <div class="post-tools">${playerControl}${sourceControl}</div>
+        </div>
         <div class="reaction-strip card-social" aria-label="Reações e compartilhamento">${voteButton(1,'Flip')}${voteButton(-1,'Flop')}${comments}${share}</div>
         <span class="visual-count" data-slide-count>${i + 1} / ${post.slides.length}</span>
-        <button class="flip-trigger" data-flip="${post.id}" aria-label="Flip: ver o outro lado do card">↻<span>${escapeHtml(post.turnLabel || 'flip')}</span></button>
       </div>
       <div class="flip-face flip-back">
         <button class="flip-trigger flip-return" data-flip="${post.id}" aria-label="Voltar para a frente do card">↻<span>voltar</span></button>
